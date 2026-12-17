@@ -1,10 +1,9 @@
 /* circles keep moving; headline, user and picture sit inside the green panel */
 .lg .lxd{animation:lgmove var(--md,5s) var(--d,0s) ease-in-out infinite}
-.lg .lxc{animation:lgbob 3.6s ease-in-out infinite}
-.lg.play .lxc{animation:lgpop .7s .95s cubic-bezier(.34,1.56,.64,1) both,lgbob 3.6s 1.7s ease-in-out infinite}
+.lg.play .lxc{animation:lgpop .7s .95s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes lgbob{50%{translate:0 -12px;scale:1.04}}
 .lg .lxl{padding:28px 0 16px}
-.lg .lxh2{position:relative;z-index:1;padding:0 24px 30px;text-align:center;color:#fff}
+.lg .lxh2{position:relative;z-index:1;padding:0 24px 62px;text-align:center;color:#fff}
 .lg .lxh2 h2{margin:0;font:800 30px/1.1 'Baloo 2','Nunito',sans-serif;color:#fff}
 .lg .lxh2 p{margin:8px 0 0;font-size:14px;font-weight:700;color:#d6f0df}
 .lg.play .lxh2{animation:lgup .55s 1.35s both}
@@ -17,7 +16,7 @@
 .gp .lkl,.gp .lkm,.gp .spu{position:relative;z-index:1}
 .gp .lxt{font-size:34px}
 #sp .gp .spu{margin:0;gap:14px;font-size:24px;color:#fff}
-#sp .gp .spav,#lk .gp .lkav{width:clamp(130px,24dvh,190px);height:auto;aspect-ratio:1;border:10px solid #d6f0df;background:#fff;color:#12513a;font-size:46px;animation:lgbob 3.6s ease-in-out infinite}
+#sp .gp .spav,#lk .gp .lkav{width:clamp(130px,24dvh,190px);height:auto;aspect-ratio:1;border:10px solid #d6f0df;background:#fff;color:#12513a;font-size:46px;animation:none}
 #lk .gp .lkl i{display:none}
 #lk .gp .spn,#lk .gp .tgl,#lk .gp h1,#lk .gp .lkhi,#lk .gp .lkem{color:#fff}
 #lk .gp .spn{font-size:34px}
@@ -40,3 +39,15 @@
 #gsk .gcd .wrw .row{justify-content:flex-end;align-items:center}
 #gsk .gcd .wrw #wq{flex:none;width:96px;height:34px;min-height:0;padding:0 14px;border:0;border-radius:99px;background:#1d6a50;font-size:14px}
 #gsk .gcd .wrw #wqs{flex:none;height:34px;min-height:0;width:auto;padding:0 16px;border-radius:99px;background:#ffd23f;color:#17301f;font-size:13px}
+
+.lg .lxd7{display:none}
+/* date strip: the yellow bar stays in the middle and the dates slide over it */
+header .stw .sw{position:relative;isolation:isolate}
+header .stw .sw::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(300%/7 + 1px);width:calc(100%/7 - 2px);border-radius:16px;background:var(--sun)}
+:root:root #tt .stw .dy.sel.dy{background:transparent!important;border-color:transparent!important;transition:none!important}
+/* Daily goal, Eaten, Burned: identical boxes and text */
+.gcd .hsum>div{box-sizing:border-box;flex:0 0 40px;height:40px;min-height:40px;max-height:none!important;width:100%}
+.gcd .hsum>div .mu{font-size:13px!important}.gcd .hsum>div b{font-size:16px!important;font-weight:800}
+/* calorie card part-way through the fold */
+#gsk.fold.pull .gcd .gtop{max-height:calc(var(--th,0px)*var(--open))!important;opacity:var(--open);padding-top:calc(18px*var(--open))!important;padding-bottom:calc(18px*var(--open))!important;overflow:hidden!important;transition:none!important}
+#gsk.fold.pull .gcd .gcl{max-height:calc(64px*(1 - var(--open)))!important;opacity:calc(1 - var(--open));transition:none!important}

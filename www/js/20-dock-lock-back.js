@@ -50,13 +50,14 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
  const clipJournal=()=>{if(journal)journal.style.setProperty('--journal-clip',
   Math.max(0,c.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(c).marginBottom)||0)-journal.getBoundingClientRect().top)+'px')};
  /* Both directions use the same timed CSS transition, independent of scroll speed. */
- const paint=()=>{const y=scrollY,up=y<lastY&&!window.fUp,down=y>lastY,touring=!!document.getElementById('tour');
-  if(on===null||touring){on=touring?false:atJournal(y);c.classList.add('gm');sn.classList.add('settled');
-   c.classList.toggle('fold',on);sn.classList.toggle('on',on);void card.offsetHeight;
-   c.classList.remove('gm');sn.classList.remove('settled')}
-  else if(on&&up&&!atJournal(y)){on=false;c.classList.remove('settled','fold');sn.classList.remove('settled','on')}
-  else if(!on&&down&&atJournal(y)){on=true;c.classList.remove('settled');sn.classList.remove('settled');c.classList.add('fold');sn.classList.add('on')}
-  lastY=y;clipJournal()};
+ /* The fold follows the scroll position, so the card gets smaller while it moves. */
+ const paint=()=>{const touring=!!document.getElementById('tour'),
+   start=journal?Math.max(0,journalTop-openH-(parseFloat(getComputedStyle(c).marginBottom)||0)-stickyTop):0,
+   p=touring||!canFold||!foldH?0:Math.min(1,Math.max(0,(scrollY-start)/foldH)),mid=p>0&&p<1;
+  c.classList.toggle('fold',p>0);c.classList.toggle('pull',mid);c.style.setProperty('--open',1-p);
+  sn.classList.toggle('on',p>0);sn.classList.toggle('pull',mid);
+  sn.style.height=mid?Math.max(0,openH-card.offsetHeight)+'px':'';
+  on=p===1;clipJournal()};
  c.onclick=e=>{if(c.classList.contains('fold')&&!e.target.closest('button,input'))scrollTo({top:0,behavior:'smooth'})};
  dockSync.f=paint;
  dockSync.r=()=>{if((document.querySelector('.dlg')&&innerWidth===measuredW)||(innerWidth===measuredW&&innerHeight===measuredH))return;measure();paint()};
