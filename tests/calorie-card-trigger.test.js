@@ -167,11 +167,10 @@ test('folding adds no empty space below the journal, only enough height to stay 
   assert.equal(app.pageFloor(), '848px');
 });
 
-test('a page too short to stay folded keeps the card open instead of padding the page', () => {
+test('a short journal that scrolls still folds the card', () => {
   const app = harness(true, 1050);
-  assert.equal(app.pageFloor(), '0px');
-  app.scroll(206);
-  assert.equal(app.folded(), false);
+  app.scroll(1000);
+  assert.equal(app.folded(), true);
 });
 
 test('clips journal entries below the pinned card through bottom-to-top scrolling', () => {

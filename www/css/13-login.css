@@ -45,7 +45,7 @@
 /* entrance: the green fills top to bottom, then the logo springs up from nothing */
 .lg.play .lxbg{animation:lgfill .9s cubic-bezier(.65,0,.35,1) both}
 .lg.play .lxt{animation:lgup .5s .75s cubic-bezier(.2,.7,.2,1) both}
-.lg.play .lxd{animation:lgpop .55s var(--d,.9s) cubic-bezier(.34,1.56,.64,1) both,lgmove var(--md,2.6s) calc(var(--d,.9s) + .75s) cubic-bezier(.45,0,.25,1) 1}
+.lg.play .lxd{animation:lgpop .55s var(--d,.9s) cubic-bezier(.34,1.56,.64,1) both,lgmove var(--md,5s) calc(var(--d,.9s) + .55s) ease-in-out infinite}
 .lg .lxd1{--d:.85s;--mx:16px;--my:20px;--ms:1.08}.lg .lxd2{--d:.95s;--mx:-18px;--my:14px;--ms:1.1}.lg .lxd3{--d:1.05s;--mx:14px;--my:-22px;--ms:1.2}
 .lg .lxd4{--d:1s;--mx:-12px;--my:18px;--ms:1.25}.lg .lxd5{--d:.9s;--mx:20px;--my:-12px;--ms:1.1}.lg .lxd6{--d:1.1s;--mx:-20px;--my:-16px;--ms:1.06}
 .lg .lxd7{--d:1.15s;--mx:-14px;--my:-18px;--ms:1.3}.lg .lxd8{--d:1.2s;--mx:12px;--my:16px;--ms:1.4}.lg .lxd9{--d:1s;--mx:18px;--my:-14px;--ms:1.1}

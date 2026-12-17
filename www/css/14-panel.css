@@ -1,0 +1,42 @@
+/* circles keep moving; headline, user and picture sit inside the green panel */
+.lg .lxd{animation:lgmove var(--md,5s) var(--d,0s) ease-in-out infinite}
+.lg .lxc{animation:lgbob 3.6s ease-in-out infinite}
+.lg.play .lxc{animation:lgpop .7s .95s cubic-bezier(.34,1.56,.64,1) both,lgbob 3.6s 1.7s ease-in-out infinite}
+@keyframes lgbob{50%{translate:0 -12px;scale:1.04}}
+.lg .lxl{padding:28px 0 16px}
+.lg .lxh2{position:relative;z-index:1;padding:0 24px 30px;text-align:center;color:#fff}
+.lg .lxh2 h2{margin:0;font:800 30px/1.1 'Baloo 2','Nunito',sans-serif;color:#fff}
+.lg .lxh2 p{margin:8px 0 0;font-size:14px;font-weight:700;color:#d6f0df}
+.lg.play .lxh2{animation:lgup .55s 1.35s both}
+
+/* startup and lock screens */
+#sp,#lk{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));justify-content:flex-start;align-items:stretch;overflow-y:auto}
+#lk .lkc{max-width:none;gap:0}
+.lg.gp{position:relative;flex:1 0 auto;align-self:stretch;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+ padding:calc(env(safe-area-inset-top,0px) + 36px) 24px 36px;color:#fff}
+.gp .lkl,.gp .lkm,.gp .spu{position:relative;z-index:1}
+.gp .lxt{font-size:34px}
+#sp .gp .spu{margin:0;gap:14px;font-size:24px;color:#fff}
+#sp .gp .spav,#lk .gp .lkav{width:clamp(130px,24dvh,190px);height:auto;aspect-ratio:1;border:10px solid #d6f0df;background:#fff;color:#12513a;font-size:46px;animation:lgbob 3.6s ease-in-out infinite}
+#lk .gp .lkl i{display:none}
+#lk .gp .spn,#lk .gp .tgl,#lk .gp h1,#lk .gp .lkhi,#lk .gp .lkem{color:#fff}
+#lk .gp .spn{font-size:34px}
+#sp>.tgl{flex:none;margin:22px 24px 0;font:800 24px/1.2 'Baloo 2','Nunito',sans-serif;color:var(--tx)}
+#sp>.spt{margin:10px auto 0;padding:0 24px}
+#sp>.spb{justify-content:center;margin-top:18px}
+#lk .lkf{flex:none;width:auto;padding:22px 24px 0}
+#lk .lkb{background:#ffd23f!important;color:#17301f;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.22)!important}
+#lk .lkb svg{color:#17301f}
+@media (prefers-reduced-motion:reduce){.lg .lxd,.lg .lxc,.lg.play .lxc,#lk .gp .lkav{animation:none}}
+
+/* calorie card folds into a slim bar while the journal scrolls */
+#gsk .gcd .gtop{max-height:calc(var(--th,600px) + 120px)!important;overflow:hidden!important;transition:max-height .5s ease,padding .5s ease,opacity .35s ease}
+#gsk.fold .gcd .gtop{max-height:0!important;padding-top:0;padding-bottom:0;opacity:0;pointer-events:none}
+#gsk .gcd .gcl{background:var(--forest);border-radius:20px}
+#gsk.fold .gcd .gcl{max-height:64px!important}
+#gsk .gcd .gci{padding:12px 18px}
+#gsk.gm .gcd .gtop{transition:none}
+/* small weight input bar */
+#gsk .gcd .wrw .row{justify-content:flex-end;align-items:center}
+#gsk .gcd .wrw #wq{flex:none;width:96px;height:34px;min-height:0;padding:0 14px;border:0;border-radius:99px;background:#1d6a50;font-size:14px}
+#gsk .gcd .wrw #wqs{flex:none;height:34px;min-height:0;width:auto;padding:0 16px;border-radius:99px;background:#ffd23f;color:#17301f;font-size:13px}

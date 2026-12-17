@@ -44,7 +44,7 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
      Then no slack has to be added below the content (which showed up as empty space at the
      end of the journal); a short page simply keeps the card open. */
   const trig=journal?journalTop+journalInset-stickyTop-openH/2:64;
-  canFold=docH-foldH-innerHeight>=trig+4;
+  canFold=journal?docH>innerHeight:docH-foldH-innerHeight>=trig+4;
   R.style.setProperty('--doc-h',(canFold?Math.ceil(trig+innerHeight+4):0)+'px')};
  const atJournal=y=>canFold&&(journal?journalTop-y+journalInset<=stickyTop+openH/2:y>64);
  const clipJournal=()=>{if(journal)journal.style.setProperty('--journal-clip',
