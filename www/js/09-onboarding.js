@@ -31,7 +31,7 @@ const sexSel=(id,v)=>{v=v==='f'?'f':'m';return `<div class="sxs" role="radiogrou
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(!b)return;const h=document.getElementById(b.dataset.sx);if(!h)return;h.value=b.dataset.v;
  b.parentNode.querySelectorAll('[data-sx]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});h.dispatchEvent(new Event('change',{bubbles:true}))});
 function obSync(){let ob=document.getElementById('ob');
- if(S.profile&&!cloudChoice){if(document.body.classList.contains('onb')){document.body.classList.remove('onb');if(ob)ob.remove();OB=null;tab='today';sec=null;PD=null;sub='log';scrollTo({top:0,behavior:'instant'});render(true)}return}
+ if(S.profile&&!cloudChoice){if(document.body.classList.contains('onb')){document.body.classList.remove('onb');if(ob)ob.remove();OB=null;tab='today';sec=null;PD=null;sub='log';scrollTo({top:0,behavior:'instant'});render(true);applyTheme()}return}
  document.body.classList.add('onb');
  if(!ob){ob=document.createElement('div');ob.id='ob';document.body.appendChild(ob)}
  if(!OB){OB={s:S.user&&GS&&GS.ready?0:-1,d:{name:'',sex:'m',a:'',h:'',w:'',tw:'',act:1.375,goal:'lose',pace:.5}};obRender()}
@@ -54,7 +54,10 @@ function obForgetGuess(){if(OB&&OB.d&&!OB.d.nameSet)OB.d.name=''}
 function guessFirstName(u){if(!u)return'';let n=String(u.name||'').trim().split(/\s+/)[0]||'';
  if(!n){const m=String(u.email||'').split('@')[0].match(/^[A-Za-z\u00C0-\u024F]+/);n=m?m[0]:''}
  return n?(n[0].toUpperCase()+n.slice(1)).slice(0,30):''}
-function obRender(){const ob=document.getElementById('ob');if(!ob||!OB)return;const d=OB.d,s=OB.s;
+/* the yellow primary button is kept for a future 'Create account' (own sign-up); off for now so Google is the one real sign-in and skipping stays a quiet link */
+const OB_CREATE=false;
+function obRender(){obRender0();applyTheme()}
+function obRender0(){const ob=document.getElementById('ob');if(!ob||!OB)return;const d=OB.d,s=OB.s;
  if(s===0&&!d.name&&!d.nameSet)d.name=guessFirstName(S.user);
  clearInterval(welT);welT=0;
  if(cloudChoice||s===-1){
@@ -65,14 +68,14 @@ function obRender(){const ob=document.getElementById('ob');if(!ob||!OB)return;co
    [g,st,sk].forEach(x=>{if(x)x.disabled=cloudBusy});return}
   const play=!welSeen&&AN&&!matchMedia('(prefers-reduced-motion:reduce)').matches;welSeen=1;
   const G='<svg class="glg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-  const hero='<div class="lxh"><div class="lxbg"><i class="lxd lxd1"></i><i class="lxd lxd2"></i><i class="lxd lxd3"></i></div><div class="lxt">Nourish</div><div class="lxl"><div class="lxc">'+AVO+'</div></div></div>';
+  const hero='<div class="lxh"><div class="lxbg"><i class="lxd lxd1"></i><i class="lxd lxd2"></i><i class="lxd lxd3"></i><i class="lxd lxd4"></i><i class="lxd lxd5"></i><i class="lxd lxd6"></i><i class="lxd lxd7"></i><i class="lxd lxd8"></i><i class="lxd lxd9"></i></div><div class="lxt">Nourish</div><div class="lxl"><div class="lxc">'+AVO+'</div></div></div>';
   const bottom=cloudChoice
    ?'<div class="lxb"><h2>Welcome back.</h2><p>We found a Nourish backup for '+esc(S.user.email)+'. Restoring replaces the data on this device.</p>'
     +'<button type="button" class="wgo" id="obg">Restore backup</button>'
     +'<button type="button" class="wlk" id="obskip">Not now (keep backup unchanged)</button>'
     +'<div class="mu" id="obsy" role="status">'+esc(syncMsg)+'</div></div>'
    :'<div class="lxb"><h2>Good food,<br>steady habits.</h2><p>Log meals in a sentence. Watch your week grow.</p>'
-    +'<button type="button" class="wgo" id="obstart">Get started</button>'
+    +(OB_CREATE?'<button type="button" class="wgo" id="obstart">Create account</button>':'')
     +'<button type="button" class="gbtn" id="obg">'+G+'<span>'+(S.user?'Check for backup':'Sign in with Google')+'</span></button>'
     +'<button type="button" class="wlk" id="obskip">Continue without an account</button>'
     +'<div class="mu" id="obsy" role="status">'+esc(syncMsg)+'</div></div>';

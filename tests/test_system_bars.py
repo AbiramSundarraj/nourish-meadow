@@ -36,6 +36,7 @@ class SystemBarsTest(unittest.TestCase):
 class SystemBarsCheck {
   int barTop, barBottom;
   boolean barDark;
+  Boolean statusDark = null;
   final Window window = new Window();
   final Resources resources = new Resources();
   final Bridge bridge = new Bridge();
@@ -121,6 +122,12 @@ class SystemBarsCheck {
           check(WindowCompat.controller.lightStatus == !dark);
           check(WindowCompat.controller.lightNav == !dark);
           if (api >= 29) check(!w.navContrast && !w.statusContrast);
+          /* login screen: a dark green status bar gets light icons whatever the theme; the nav bar icons stay with the theme */
+          app.statusDark = Boolean.TRUE;
+          app.applyBars();
+          check(WindowCompat.controller.lightStatus == false);
+          check(WindowCompat.controller.lightNav == !dark);
+          app.statusDark = null;
         }
       }
     }

@@ -31,6 +31,8 @@ public class MainActivity extends BridgeActivity {
   /* Remembered so a rotation can re-apply them without asking the page. */
   private int barTop = 0xFFFDFEFC, barBottom = 0xFFF2F1FC;
   private boolean barDark = false;
+  /* null: status icons follow barDark; set only by the login screen's green status bar */
+  private Boolean statusDark = null;
 
   /* The navigation bar sits UNDER the app's tab bar in portrait, so it takes the
      tab bar colour. Turned sideways Android moves it to the SIDE of the screen,
@@ -56,7 +58,7 @@ public class MainActivity extends BridgeActivity {
         w.setStatusBarContrastEnforced(false);
       }
       WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, w.getDecorView());
-      c.setAppearanceLightStatusBars(!barDark);
+      c.setAppearanceLightStatusBars(!(statusDark != null ? statusDark.booleanValue() : barDark));
       c.setAppearanceLightNavigationBars(!barDark);
     } catch (RuntimeException e) {
       android.util.Log.e("NourishTheme", "Could not apply system bar colours", e);
@@ -77,6 +79,7 @@ public class MainActivity extends BridgeActivity {
           barTop = dark ? 0xFF16151D : 0xFFFDFEFC;
           barBottom = dark ? 0xFF22202D : 0xFFF2F1FC;
           barDark = dark;
+          statusDark = null;
           applyBars();
         }
       });
@@ -90,6 +93,22 @@ public class MainActivity extends BridgeActivity {
             barTop = android.graphics.Color.parseColor(status);
             barBottom = android.graphics.Color.parseColor(nav);
             barDark = dark;
+            statusDark = null;
+          } catch (Exception e) {}
+          applyBars();
+        }
+      });
+    }
+    /* same, with the status bar icon tone set apart from the navigation bar (statusDark: dark bar, so light icons) */
+    @android.webkit.JavascriptInterface
+    public void setBarsX(final String status, final String nav, final boolean dark, final boolean sDark) {
+      runOnUiThread(new Runnable() {
+        public void run() {
+          try {
+            barTop = android.graphics.Color.parseColor(status);
+            barBottom = android.graphics.Color.parseColor(nav);
+            barDark = dark;
+            statusDark = Boolean.valueOf(sDark);
           } catch (Exception e) {}
           applyBars();
         }

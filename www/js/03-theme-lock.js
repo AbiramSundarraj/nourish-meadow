@@ -8,7 +8,9 @@ function applyTheme(barsOnly){const m=themeMode(),r=document.documentElement;if(
  /* while the bottom menu is folded away (scrolling down), the system navigation bar takes the page colour */
  try{const bg=getComputedStyle(r).getPropertyValue('--bg').trim(),spl=!!document.querySelector('#sp:not(.out),#wl:not(.out),#ob,#lk.show'),B=document.body,
    gone=!!B&&B.classList.contains('ibh')&&!B.classList.contains('kb');
-  if(N.setBars&&/^#[0-9a-f]{6}$/i.test(bg)){const nv=spl||gone?bg:(dark?'#17301f':'#ffffff'),k=bg+nv+dark;if((!barsOnly||k!==applyTheme.k)&&!(barsOnly&&navFade.on)){applyTheme.k=k;navFade.c=nv;N.setBars(bg,nv,dark)}}
+  if(N.setBars&&/^#[0-9a-f]{6}$/i.test(bg)){const nv=spl||gone?bg:(dark?'#17301f':'#ffffff'),lg=!!document.querySelector('#ob .obw.lg'),st=lg?'#12513a':bg,k=st+nv+dark+lg;if((!barsOnly||k!==applyTheme.k)&&!(barsOnly&&navFade.on)){applyTheme.k=k;navFade.c=nv;
+   /* login screen: the status bar takes the hero's green and gets light icons; older builds without setBarsX still get the colour */
+   if(N.setBarsX)N.setBarsX(st,nv,dark,lg||dark);else N.setBars(st,nv,dark)}}
   else if(N.setDark&&!barsOnly)N.setDark(dark)}catch(e){}}
 /* the menu folds away over about half a second; the system navigation bar fades to the page colour (or back) in step with it from the very first frame,
    instead of jumping once the fold has finished */
