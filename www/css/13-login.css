@@ -1,0 +1,45 @@
+/* Nourish · Meadow login screen: forest hero fills from the top, then the logo pops in */
+#ob:has(.obw.lg){padding:0;background:var(--bg)!important}
+#ob .obw.wel.lg{display:flex;flex-direction:column;width:100%;max-width:480px;min-height:100dvh;margin:0 auto;padding:0;position:relative;overflow:hidden;color:var(--tx)}
+.lg .lxh{position:relative;flex:1 1 auto;min-height:300px;display:flex;flex-direction:column;align-items:center;
+ padding-top:calc(env(safe-area-inset-top,0px) + 44px)}
+.lg .lxbg{position:absolute;inset:0;background:#12513a;border-radius:0 0 48px 48px;overflow:hidden}
+.lg .lxd{position:absolute;border-radius:50%}
+.lg .lxd1{left:-60px;top:-50px;width:200px;height:200px;background:#1d6a50}
+.lg .lxd2{right:-40px;top:23%;width:120px;height:120px;background:#ffd23f}
+.lg .lxd3{left:30px;top:60%;width:46px;height:46px;background:#c6e77a}
+.lg .lxt{position:relative;z-index:1;margin:0;padding:0;color:#fff;font:800 26px/1.2 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-align:center}
+.lg .lxl{position:relative;z-index:1;flex:1;display:flex;align-items:flex-start;justify-content:center;width:100%;padding:36px 0 28px}
+.lg .lxc{width:clamp(150px,min(60vw,27dvh),230px);aspect-ratio:1;border-radius:50%;background:#d6f0df;display:flex;align-items:center;justify-content:center}
+.lg .lxc svg{width:74%;height:auto;display:block;overflow:visible}
+.lg .lxb{flex:none;padding:28px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+.lg .lxb h2{margin:0;font:800 30px/1.1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;color:var(--tx)}
+.lg .lxb p{margin:10px 0 0;color:#61776a;font-size:14px;font-weight:700;line-height:1.4}
+:root[data-theme=dark] .lg .lxb p{color:var(--mu)}
+.lg .wgo{display:block;width:100%;margin:26px 0 0;padding:15px;border:0;border-radius:99px;background:#ffd23f;color:#17301f;
+ box-shadow:0 4px 0 rgba(0,0,0,.22)!important;font:800 18px 'Baloo 2','Nunito',sans-serif;text-align:center}
+.lg .wgo:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 rgba(0,0,0,.22)!important}
+.lg .wgo:disabled{opacity:.5}
+#ob .lg .gbtn{display:flex;width:100%;max-width:none;height:50px;margin:12px 0 0;border-radius:99px;background:#e3e5e8;color:#1f1f1f;border:1px solid #9aa0a6;font-size:15px;font-weight:800}
+#ob .lg .gbtn .glg{width:18px;height:18px}
+#ob .lg .wlk{display:block;width:100%;margin:14px 0 0;padding:4px;background:none;box-shadow:none;color:#61776a;font-size:13px;font-weight:800}
+:root[data-theme=dark] #ob .lg .wlk{color:var(--mu)}
+#ob .lg .wlk:disabled{opacity:.4}
+#ob .lg #obsy{text-align:center;margin-top:8px;font-size:12px;min-height:0;line-height:1.4}
+@media (max-height:640px){.lg .lxb{padding-top:18px}.lg .lxb h2{font-size:26px}.lg .wgo{margin-top:16px;padding:12px}}
+
+/* entrance: the green fills top to bottom, then the logo springs up from nothing */
+.lg.play .lxbg{animation:lgfill .9s cubic-bezier(.65,0,.35,1) both}
+.lg.play .lxt{animation:lgup .5s .75s cubic-bezier(.2,.7,.2,1) both}
+.lg.play .lxd{animation:lgpop .55s cubic-bezier(.34,1.56,.64,1) both}
+.lg.play .lxd1{animation-delay:.85s}.lg.play .lxd2{animation-delay:.95s}.lg.play .lxd3{animation-delay:1.05s}
+.lg.play .lxc{animation:lgpop .7s .95s cubic-bezier(.34,1.56,.64,1) both}
+.lg.play .lxc svg{animation:lgav .75s 1.2s cubic-bezier(.34,1.56,.64,1) both}
+.lg.play .lxb>*{animation:lgup .55s cubic-bezier(.2,.7,.2,1) both}
+.lg.play .lxb>:nth-child(1){animation-delay:1.35s}.lg.play .lxb>:nth-child(2){animation-delay:1.43s}
+.lg.play .lxb>:nth-child(3){animation-delay:1.51s}.lg.play .lxb>:nth-child(4){animation-delay:1.59s}
+.lg.play .lxb>:nth-child(5){animation-delay:1.67s}.lg.play .lxb>:nth-child(6){animation-delay:1.75s}
+@keyframes lgfill{from{clip-path:inset(0 0 100% 0 round 0 0 48px 48px)}to{clip-path:inset(0 0 0 0 round 0 0 48px 48px)}}
+@keyframes lgpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes lgav{from{transform:scale(0) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes lgup{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}

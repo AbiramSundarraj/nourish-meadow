@@ -30,10 +30,7 @@ If Android refuses an update because its signing key differs, the old app must b
 The app asks for your fingerprint, face or screen lock when it opens and after 30 seconds in the background. Turn it off in Settings > App settings. If the phone has no screen lock set, the app opens without asking.
 
 # First launch and My foods
-- On first launch a welcome screen greets you with **Hey there / Welcome to Nourish**, then a
-  carousel of four illustrated cards (logging, trends, habits, weight) that advances on its own
-  every few seconds, stops as soon as you swipe, and has a dot per card. Under it are
-  **Sign in with Google**, **Continue offline**, and a short grid of what the app does. Sign-in
+- On first launch the login screen plays a short entrance: the forest-green hero fills from the top, then the avocado logo pops in, then **Get started**, **Sign in with Google** and **Continue without an account** rise into place (skipped when animations are off or the phone prefers reduced motion). **Get started** and **Continue without an account** open the short profile setup. Sign-in
   checks for a backup before uploading anything. If found, the same screen shows one card asking to restore; choose **Restore backup** to restore your profile and data and open the Calorie tab without setup or the new-user tour. **Not now** signs out and leaves the cloud backup unchanged. With no backup (or offline), complete the short profile setup, then take the new-user tour. Existing users are not asked to set up again.
 - Foods the app does not know are looked up by the AI (when AI lookup is on in Settings > App settings). The app then asks to save the food with its nutrition. Saved foods live in Profile > My foods, sync with Google, and are used before any AI call next time.
 - Foods saved without AI (offline, or entered by hand) are marked "not checked". They are cross-checked with the AI automatically once AI lookup is on and the phone is online, and the numbers in the library and in logs that used them are updated.
