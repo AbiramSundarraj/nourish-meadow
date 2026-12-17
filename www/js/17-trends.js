@@ -1,0 +1,43 @@
+/* Nourish · Trends view */
+function vGraphs(){const days=[];for(let i=gR-1;i>=0;i--)days.push(shift(todayS,-i));
+ /* each day keeps the goal it had, so a new weigh-in does not rewrite the past */
+ const TD=days.map(d=>targets(d)),T=TD[TD.length-1];
+ const tt=days.map(d=>totals(d)),n=days.length,W=320,H=140,L=32,R=8,bw=(W-L-R)/n,base=H-18,ph=H-36,bx=i=>L+i*bw+bw/2,bwid=Math.min(18,bw*.55);
+ const axis=days.map((d,i)=>`<text x="${bx(i)}" y="${H-4}" text-anchor="middle" font-size="8" fill="var(--mu)"${d===todayS?' font-weight="700"':''}>${gR===7?new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'narrow'}):(i%5===0?+d.slice(8):'')}</text>`).join('');
+ const grid=(mx,f)=>[0,.5,1].map(k=>{const y=base-k*ph;return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--ln)" stroke-width=".6"/>${k?`<text x="${L-5}" y="${y+3}" text-anchor="end" font-size="7.5" fill="var(--mu)">${f(mx*k)}</text>`:''}`}).join('');
+ const defs=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac2)"/><stop offset="1" style="stop-color:var(--ac)"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ft)"/><stop offset="1" style="stop-color:var(--rd)"/></linearGradient></defs>`;
+ const GC=days.map((d,i)=>TD[i]?TD[i].cal:0),tg=T?T.cal:0;
+ const mx=Math.max(Math.ceil(Math.max(...GC.map(v=>v*1.15),...tt.map(x=>x.cal),1)/500)*500,500);let cb='';
+ tt.forEach((x,i)=>{const h=x.cal/mx*ph;if(h>0){cb+=`<rect class="gb" x="${bx(i)-bwid/2}" y="${base-h}" width="${bwid}" height="${h}" rx="${Math.min(5,bwid/2)}" fill="${x.cal>GC[i]+x.b?'var(--rd)':'var(--ac)'}" opacity="${days[i]===todayS?1:.8}"/>`;if(gR===7)cb+=`<text x="${bx(i)}" y="${base-h-3}" text-anchor="middle" font-size="7.5" fill="var(--mu)">${r0(x.cal)}</text>`}});
+ const step=(vals,max)=>vals.map((v,i)=>`M${(L+i*bw).toFixed(1)} ${(base-v/max*ph).toFixed(1)}H${(L+(i+1)*bw).toFixed(1)}`).join('');
+ const gp=step(GC,mx);
+ const ty=base-tg/mx*ph,gt='goal '+r0(tg),gw=gt.length*4.3+12,calSvg=`<svg class="tch" data-gk="cal" viewBox="0 0 ${W} ${H}">${defs}${grid(mx,v=>r0(v))}${cb}<path d="${gp}" fill="none" stroke="var(--cd)" stroke-width="2.4" opacity=".9"/><path d="${gp}" fill="none" stroke="var(--ac)" stroke-width=".9" stroke-dasharray="3 3"/><rect x="${W-R-gw}" y="${ty-14}" width="${gw}" height="11" rx="5.5" fill="var(--cd)" stroke="var(--ac)" stroke-width=".7"/><text x="${W-R-gw/2}" y="${ty-6.2}" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--ac)">${gt}</text>${axis}</svg>`;
+ const m2=Math.max(Math.ceil(Math.max(...tt.map(x=>x.p+x.c+x.f),1)/50)*50,50);let mb='';
+ tt.forEach((x,i)=>{let y=base;[[x.p,'var(--pr)'],[x.c,'var(--cb)'],[x.f,'var(--ft)']].forEach(([v,c])=>{const h=v/m2*ph;if(h>1){y-=h;mb+=`<rect class="gb" x="${bx(i)-bwid/2}" y="${y}" width="${bwid}" height="${h-1}" rx="2" fill="${c}"/>`}})});
+ const macSvg=`<svg class="tch" data-gk="mac" viewBox="0 0 ${W} ${H}">${grid(m2,v=>r0(v)+'g')}${mb}${axis}</svg>`;
+ const FG=days.map((d,i)=>TD[i]?TD[i].fb:25),fg=T?T.fb:25;
+ const m3=Math.max(Math.ceil(Math.max(...FG.map(v=>v*1.2),...tt.map(x=>x.fb))/10)*10,10);let fbb='';
+ tt.forEach((x,i)=>{const h=x.fb/m3*ph;if(h>0){fbb+=`<rect class="gb" x="${bx(i)-bwid/2}" y="${base-h}" width="${bwid}" height="${h}" rx="${Math.min(5,bwid/2)}" fill="var(--fbc)" opacity="${x.fb>=FG[i]?1:.55}"/>`;if(gR===7)fbb+=`<text x="${bx(i)}" y="${base-h-3}" text-anchor="middle" font-size="7.5" fill="var(--mu)">${r0(x.fb)}</text>`}});
+ const fy=base-fg/m3*ph,ft='goal '+r0(fg)+' g',fw=ft.length*4.3+12,fbSvg=`<svg class="tch" data-gk="fb" viewBox="0 0 ${W} ${H}">${grid(m3,v=>r0(v)+'g')}${fbb}<path d="${step(FG,m3)}" fill="none" stroke="var(--fbc)" stroke-width=".9" stroke-dasharray="3 3"/><rect x="${W-R-fw}" y="${fy-14}" width="${fw}" height="11" rx="5.5" fill="var(--cd)" stroke="var(--fbc)" stroke-width=".7"/><text x="${W-R-fw/2}" y="${fy-6.2}" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--fbc)">${ft}</text>${axis}</svg>`;
+ const SG=days.map((d,i)=>TD[i]?TD[i].su:25),sgl=T?T.su:25;
+ const m4=Math.max(Math.ceil(Math.max(...SG.map(v=>v*1.2),...tt.map(x=>x.su))/10)*10,10);let sub='';
+ tt.forEach((x,i)=>{const h=x.su/m4*ph;if(h>0){sub+=`<rect class="gb" x="${bx(i)-bwid/2}" y="${base-h}" width="${bwid}" height="${h}" rx="${Math.min(5,bwid/2)}" fill="${x.su>SG[i]?'var(--rd)':'var(--sgc)'}"/>`;if(gR===7)sub+=`<text x="${bx(i)}" y="${base-h-3}" text-anchor="middle" font-size="7.5" fill="var(--mu)">${r0(x.su)}</text>`}});
+ const sy=base-sgl/m4*ph,st='limit '+r0(sgl)+' g',sw=st.length*4.3+12,suSvg=`<svg class="tch" data-gk="su" viewBox="0 0 ${W} ${H}">${grid(m4,v=>r0(v)+'g')}${sub}<path d="${step(SG,m4)}" fill="none" stroke="var(--sgc)" stroke-width=".9" stroke-dasharray="3 3"/><rect x="${W-R-sw}" y="${sy-14}" width="${sw}" height="11" rx="5.5" fill="var(--cd)" stroke="var(--sgc)" stroke-width=".7"/><text x="${W-R-sw/2}" y="${sy-6.2}" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--sgc)">${st}</text>${axis}</svg>`;
+ const wk=Object.keys(S.weights).sort().filter(k=>k>=days[0]&&k<=todayS),tw=S.profile&&S.profile.tw;let wl='<div class="mu">Log weight on at least two days to see a trend.</div>',dw='–';
+ const pre=Object.keys(S.weights).sort().filter(k=>k<days[0]).pop(),cs=[];{let last=pre?S.weights[pre]:null;days.forEach((d,i)=>{if(S.weights[d])last=S.weights[d];if(last!=null)cs.push({i,v:last,l:!!S.weights[d]})})}
+ if(wk.length&&cs.length>1){const v=cs.map(c=>c.v),a=Math.min(...v,tw||1e9)-.5,b=Math.max(...v,tw||0)+.5,y=w=>base-(w-a)/(b-a)*ph,xy=cs.map(c=>[bx(c.i),y(c.v)]),lp=xy[xy.length-1],zl=days.map((d,i)=>S.weights[d]?'':`<text x="${bx(i)}" y="${base-4}" text-anchor="middle" font-size="7.5" fill="var(--mu)" opacity=".9">0</text>`).join('');
+  wl=`<svg class="tch" data-gk="wt" viewBox="0 0 ${W} ${H}">${grid(1,()=>'')}${tw?`<line x1="${L}" x2="${W-R}" y1="${y(tw)}" y2="${y(tw)}" stroke="var(--cb)" stroke-width=".9" stroke-dasharray="3 3"/>${(()=>{const t='target '+tw,w=t.length*4.3+12;return `<rect x="${W-R-w}" y="${y(tw)-14}" width="${w}" height="11" rx="5.5" fill="var(--cd)" stroke="var(--cb)" stroke-width=".7"/><text x="${W-R-w/2}" y="${y(tw)-6.2}" text-anchor="middle" font-size="7.5" font-weight="600" fill="var(--cb)">${t}</text>`})()}`:''}${areaLine(xy,base,'wg2')}${dots(xy.filter((_,j)=>cs[j].l))}${zl}<text x="${lp[0]}" y="${lp[1]-6}" text-anchor="middle" font-size="8" fill="var(--tx)">${r1(v[v.length-1])}</text>${axis}</svg>`;
+  const df=v[v.length-1]-v[0];dw=(df>0?'+':'')+r1(df)+' kg'}
+ GD={days,tt,L,bw,base,H,W,tg,fg:T?fg:0,gc:GC,gf:FG,gs:SG,sl:T?sgl:0,wv:days.map((_,i)=>cs.find(c=>c.i===i)||null)};
+ const ed=tt.filter(x=>x.cal>0),avg=ed.length?r0(ed.reduce((s,x)=>s+x.cal,0)/ed.length):0,avb=r0(tt.reduce((s,x)=>s+x.b,0)/n);
+ const tl=(l,v)=>`<div class="tile"><div class="mu">${l}</div><b>${v}</b></div>`,ch=(t,r)=>`<div class="row sp"><h2>${t}</h2><span class="mu" style="font-size:11px">${r}</span></div>`;
+ const lg=[['Protein','var(--pr)'],['Carbs','var(--cb)'],['Fat','var(--ft)']].map(x=>`<span><span class="dot" style="background:${x[1]}"></span>${x[0]}</span>`).join('');
+ const li=tt.map((x,i)=>i).filter(i=>tt[i].cal>0),lg2=li.map(i=>tt[i]),ph2=li.filter(i=>TD[i]&&tt[i].p>=TD[i].pr*.9).length,fh2=li.filter(i=>TD[i]&&tt[i].fb>=TD[i].fb).length,ov=li.filter(i=>tt[i].cal>GC[i]+tt[i].b).length,fmtN=v=>r0(v).toLocaleString('en-US');
+ const wsum=!lg2.length?`No food logged in the last ${n} days.`:`You logged food on <b>${lg2.length} of ${n}</b> days and averaged <b>${fmtN(avg)} kcal</b>${T?` against a ${fmtN(tg)} kcal goal`:''}. ${T?`Protein goal reached on <b>${ph2} of ${lg2.length}</b> days, fiber goal on <b>${fh2} of ${lg2.length}</b>. `:''}${ov?`<b>${ov}</b> ${ov>1?'days':'day'} over budget. `:'No days over budget. '}${dw!=='–'?`Weight <b>${dw}</b>.`:''}`;
+ return `<div class="seg"><button data-r="7" class="${gR===7?'on':''}">7 days</button><button data-r="30" class="${gR===30?'on':''}">30 days</button></div>
+ <div class="card wsum"><h2>Last ${n} days</h2><p>${wsum}</p></div>
+ <div class="tri tl3" style="margin:8px 0 4px">${tl('Avg eaten',avg+' kcal')}${tl('Avg burned',avb+' kcal')}${tl('Weight',dw)}</div>
+ <div class="card">${ch('Calories','red = over budget')}${gro('cal')}${calSvg}</div>
+ <div class="card">${ch('Macros','grams per day')}${gro('mac')}${macSvg}<div class="row mu" style="gap:14px;margin-top:4px;font-size:11px">${lg}</div></div>
+ <div class="card">${ch('Fiber','grams per day · solid = goal reached')}${gro('fb')}${fbSvg}</div>
+ <div class="card">${ch('Added sugar','grams per day · red = over limit')}${gro('su')}${suSvg}</div>`}

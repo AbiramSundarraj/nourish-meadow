@@ -1,0 +1,21 @@
+node_modules/
+/android/
+*.apk
+*.aab
+nourish-apk-project*.zip
+
+__pycache__/
+*.pyc
+npm-debug.log*
+/.idea/
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+# The Android workflow requires this specific debug key for consistent APK signing.
+*.keystore
+*.jks
+!/keystore/debug.keystore

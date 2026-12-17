@@ -1,0 +1,88 @@
+/* Nourish · Header row, food labels, calendar streak pills, habits and health styling */
+/* =====================================================================
+   v10: bug fixes + new features
+   ===================================================================== */
+/* no forced page height: the page only scrolls when its content is taller than the screen */
+body{min-height:0!important}
+/* header: date strip and Log/Trends toggle share one flex row, so the toggle can never cover a date */
+header{display:flex!important;align-items:center;gap:8px}
+#tt{flex:1;min-width:0}
+#lt{position:relative!important;right:auto!important;top:auto!important;flex:none}
+header.hlt .stw{margin-right:0!important}header.hlt .ttl{padding-right:0!important}
+/* calorie card fold: text stays fully opaque while it shrinks; rows are clipped away, not faded to white */
+#gsk .wtop{opacity:clamp(0,(1 - var(--b,0))*2.5,1)}
+#gsk .hsum>div:not(:first-child){opacity:clamp(0,(1 - var(--b,0))*5,1)}
+#gsk .mq .mql{opacity:clamp(0,(1 - var(--a,0))*5,1)}
+#gsk .hero2 .ring div .mu{opacity:clamp(0,(1 - var(--c,0))*2.5,1)}
+#gsk .hsum .l1a{opacity:1}#gsk .hsum .l1b{opacity:0}
+#gsk.l1s .hsum .l1a{opacity:0}#gsk.l1s .hsum .l1b{opacity:1}
+/* macro tips live in the macro pop-up only (.mptp), not on the calorie card */
+.mptp{font-size:12.5px;color:var(--tx);background:var(--sf);border-radius:10px;padding:8px 10px;margin:10px 2px 0}
+/* food label chip */
+.flb{display:inline-flex;align-items:center;gap:3px;font-size:11px;line-height:1.5;padding:0 7px;border-radius:99px;color:color-mix(in srgb,var(--fl,var(--ac)) 75%,var(--tx));background:color-mix(in srgb,var(--fl,var(--ac)) 13%,transparent);white-space:nowrap}
+/* meal sections: emoji in the heading, total at the bottom in the same style as the macro text */
+.mlt .mle0{margin-right:6px;font-size:13px}
+.mlf{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mu);padding:7px 0 10px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
+.mlf b{font-weight:500;color:var(--tx)}
+.ents .mlf+.mlh{padding-top:6px}
+/* meal picker in the edit form: every meal on one line, sized to the screen */
+.mpc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:6px 2px!important;border-radius:12px!important;font-size:clamp(8.5px,2.5vw,11px)!important;line-height:1.1}
+.mpc span{font-size:clamp(14px,4.2vw,17px)}.mpc small{font-size:inherit;max-width:100%;text-align:center;overflow-wrap:anywhere}
+/* calendar: goal streak pills (one pill per week, one box per day) */
+.gsv{margin:10px 2px 2px;padding-top:10px;border-top:1px solid var(--ln)}
+.gsh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mu)}
+.gsh b{font-size:18px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums}.gsh small{font-size:11px;font-weight:400;color:var(--mu)}
+.gpr{display:flex;gap:6px;margin:8px 0 6px}
+.gpw{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;height:22px;padding:3px;border-radius:99px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+.gpw i{display:block;border-radius:3px;background:transparent}
+.gpw i:first-child{border-radius:99px 3px 3px 99px}.gpw i:last-child{border-radius:3px 99px 99px 3px}
+.gpw .gok{background:linear-gradient(180deg,color-mix(in srgb,var(--pr) 80%,#fff),var(--pr))}
+.gpw .gov{background:color-mix(in srgb,var(--rd) 40%,transparent)}
+.gpw .gn{background:color-mix(in srgb,var(--mu) 12%,transparent)}
+.gpw .gfu{background:repeating-linear-gradient(135deg,transparent 0 2px,color-mix(in srgb,var(--mu) 14%,transparent) 2px 3px)}
+.gpw .gx{visibility:hidden}
+.glg{margin:0 0 6px}.glg .gok{background:var(--pr)}.glg .gov{background:color-mix(in srgb,var(--rd) 40%,transparent)}
+.gpw .gt{box-shadow:0 0 0 1.5px var(--ac)}
+.gsf{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)}
+/* habits: sections, schedule picker, finished habits greyed out */
+.hsec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.hsec span:last-child{letter-spacing:0;font-variant-numeric:tabular-nums}
+#app>.hsec~.hsec{margin-top:18px}
+.hemp{padding:6px 2px 14px;font-size:13px}
+.card.hc.hfin{filter:grayscale(.85);opacity:.62}
+.card.hc.hfin .bar i{background:var(--mu)!important}
+.hbd{margin-left:8px;font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:1px 8px;border-radius:99px;background:var(--sf);color:var(--mu);box-shadow:inset 0 0 0 1px var(--ln)}
+.hwd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.hwd button{aspect-ratio:1;max-height:40px;padding:0;border-radius:50%;background:var(--sf);color:var(--mu);box-shadow:none;font-size:13px;font-weight:600;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.hwd button.on{background:color-mix(in srgb,var(--ac) 16%,var(--cd));color:var(--ac);border-color:var(--ac)}
+.hne{margin-top:14px;gap:12px}.hne b{font-size:14px;font-weight:500}.hne .mu{font-size:12px}
+/* health check-in */
+.hks{font-size:12px;margin:-4px 0 6px}
+.hkr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}.hks+.hkr,.hh+.hkr{border-top:0}
+.hke{width:30px;height:30px;flex:none;border-radius:10px;background:var(--sf);display:flex;align-items:center;justify-content:center;font-size:15px}
+.hkn{flex:1;min-width:0;font-size:14.5px;font-weight:500}
+.hyn{flex:none;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1px var(--ln)}
+.hyn button{background:none;box-shadow:none;color:var(--mu);border-radius:4px;padding:5px 10px;min-width:36px;font-size:12px;line-height:18px;font-weight:500;letter-spacing:.01em;transition:background .2s,color .2s}
+.hyn.bad button.on.y{background:color-mix(in srgb,var(--rd) 20%,var(--cd));color:var(--rd)}
+.hyn.good button.on.y{background:color-mix(in srgb,var(--pr) 22%,var(--cd));color:color-mix(in srgb,var(--pr) 80%,var(--tx))}
+.hyn button.on.n{background:var(--cd);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hyn.tgl button{padding:4px 8px;font-size:11px}.hyn.tgl button.on.y{background:var(--cd);color:var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hka{padding-top:10px;border-top:1px solid var(--ln)}
+.hlg2{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mu);margin:-2px 0 6px}.hlg2 i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px var(--ln)}
+.hpr{padding:9px 0;border-top:1px solid var(--ln)}.hlg2+.hpr{border-top:0}
+.hpn{font-size:13.5px;font-weight:500}.hpr .mu{font-size:11.5px}.hpr .mu b{color:var(--tx);font-weight:600}
+.hpc{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin-top:6px}
+.hpc i,.hlg2 i{aspect-ratio:1;border-radius:3px;background:transparent}
+.hpc i{box-shadow:inset 0 0 0 1px var(--ln)}
+.pb{background:color-mix(in srgb,var(--rd) 70%,transparent)!important;box-shadow:none!important}
+.pg{background:var(--pr)!important;box-shadow:none!important}
+.pn{background:color-mix(in srgb,var(--mu) 22%,transparent)!important;box-shadow:none!important}
+.hpc i.pc{outline:1.5px solid var(--ac);outline-offset:1px}
+/* Sex selector: two tiles side by side */
+.sxs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.sxs button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px;border-radius:12px;background:var(--sf);color:var(--mu);box-shadow:none;border:1.5px solid transparent;font-size:13.5px;font-weight:500;letter-spacing:0;transition:background .2s,color .2s,border-color .2s}
+.sxs button svg{width:16px;height:16px;flex:none}
+.sxs button.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--cd))}
+body[data-tab=profile] .sxs button{min-height:38px}
+/* the card pins where it starts; a page-coloured band above it hides the journal sliding underneath */
+#gsk::before{content:"";position:absolute;left:-12px;right:-12px;bottom:100%;height:40px;background:var(--bg);pointer-events:none}

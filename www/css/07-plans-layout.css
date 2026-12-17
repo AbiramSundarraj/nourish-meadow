@@ -1,0 +1,309 @@
+/* Nourish · Plans, one-column layout and edges, landscape and small phones, focus, tour */
+/* =====================================================================
+   v13 — plan calories + all-plans sheet, late-night meals,
+   search bar width, landscape and large-screen layout
+   ===================================================================== */
+
+/* ---- the input bar now matches the calorie card exactly (was 20px narrower) ---- */
+#ib{padding-left:8px;padding-right:8px}
+#ib .hint{padding:0 10px}
+
+/* ---- meals eaten outside normal hours are flagged ---- */
+.mlh.mlu .mlt{color:var(--rd)}
+/* meal names are soft rounded section headings; food names below them are bold */
+.mlh{padding-top:18px!important;padding-bottom:4px!important}
+.mlh:first-child{padding-top:6px!important}
+.mlh>span.mlt{display:inline-flex;align-items:center;font-family:"Quicksand",ui-rounded,"Nunito","SF Pro Rounded",system-ui,sans-serif;font-size:18px;font-weight:600;line-height:1.2;color:var(--tx);letter-spacing:0;text-transform:capitalize}
+.mlh>.mlt .mle0{font-size:17px;margin-right:8px}
+.mlh.mlu>span.mlt{color:var(--rd)}
+.mlh>.mlt .unh{font-family:system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:0}
+.en{font-weight:400!important}.en .mu,.en .tmi{font-weight:400!important}
+.unh{display:inline-block;margin-left:8px;padding:1px 7px 2px;border-radius:99px;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+ color:var(--rd);background:color-mix(in srgb,var(--rd) 13%,transparent)}
+
+/* ---- plan card: totals and the planned menu ---- */
+.plan-kcal{flex:none;font-size:12px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.plan-kcal.est{color:var(--mu);background:color-mix(in srgb,var(--mu) 12%,transparent)}
+.plan-menu{margin:10px 0 2px}
+.plrow{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-top:1px solid var(--ln)}
+.plrow:first-child{border-top:0}
+.pse{flex:none;width:20px;text-align:center;font-size:14px;line-height:1.3}
+.plrt{flex:1;min-width:0}
+.plrt b{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.plrt span{display:block;font-size:13.5px;color:var(--tx);overflow-wrap:anywhere}
+.plrc{flex:none;font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums;padding-top:11px}
+.plrc b{color:var(--tx);font-weight:600}
+.plrow.odd .plrt b{color:var(--rd)}
+
+/* ---- the all-plans sheet: slides in from the right, its pages slide left ---- */
+.plsh{position:fixed;inset:0;z-index:10000;display:flex;justify-content:flex-end}
+.plshs{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .28s ease}
+.plsh.open .plshs{opacity:1}
+.plshp{position:relative;display:flex;flex-direction:column;width:min(440px,100%);height:100%;background:var(--bg);color:var(--tx);
+ box-shadow:-14px 0 40px rgba(0,0,0,.26);transform:translateX(100%);transition:transform .34s cubic-bezier(.2,.84,.26,1)}
+.plsh.open .plshp{transform:none}
+.plsh.out .plshp{transform:translateX(100%)}
+.plsh.out .plshs{opacity:0}
+body.nomo .plshp,body.nomo .plshs{transition:none!important}
+@media (prefers-reduced-motion:reduce){.plshp,.plshs{transition:none!important}}
+.plshh{display:flex;align-items:center;gap:8px;flex:none;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 10px;border-bottom:1px solid var(--ln)}
+.plshh h2{flex:1;margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plshb{flex:none;width:30px;height:30px;padding:0;border-radius:9px;border:1px solid var(--ln);background:none;color:var(--tx);font-size:17px;line-height:1;box-shadow:none}
+.plshb[hidden]{display:none}
+.plshp:focus{outline:none}
+.plshc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));position:relative}
+.plshv{animation:plin .3s cubic-bezier(.2,.84,.26,1) both}
+@keyframes plin{from{opacity:0;transform:translateX(var(--px,26px))}}
+body.nomo .plshv{animation:none}
+@media (prefers-reduced-motion:reduce){.plshv{animation:none}}
+
+/* ---- one saved plan in the list ---- */
+.plcard{display:block;width:100%;text-align:left;margin:0 0 10px;padding:13px 14px;border:1px solid var(--ln);border-radius:16px;
+ background:var(--cd);color:var(--tx);box-shadow:0 2px 10px rgba(0,0,0,.05);transition:border-color .2s,transform .14s}
+.plcard:active{transform:scale(.985)}
+.plcard.on{border-color:color-mix(in srgb,var(--ac) 55%,var(--ln))}
+.plcard .plct{display:flex;align-items:center;gap:10px}
+.plcard .plct b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.plchip{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--sf);color:var(--mu);white-space:nowrap}
+.plchip.odd{color:var(--rd);background:color-mix(in srgb,var(--rd) 11%,transparent)}
+.plmeta{margin-top:8px;font-size:11.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plempty{padding:28px 6px;text-align:center;color:var(--mu);font-size:13px}
+.pldh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.pldh b{flex:1;min-width:0;font-size:17px}
+.plnote{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--sf);font-size:12.5px;color:var(--mu)}
+.plsum{display:flex;gap:8px;margin:12px 0 2px}
+.plsum>div{flex:1;padding:9px 10px;border-radius:12px;background:var(--sf);text-align:center}
+.plsum .mu{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.plsum b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* ---- plan editor: one box per part of the day ---- */
+.pslots{display:grid;gap:8px;margin:12px 0 4px}
+.pslot{padding:10px 12px 8px;border:0;border-radius:14px;background:var(--sf);box-shadow:inset 0 0 0 1px transparent;
+ transition:background .25s ease,box-shadow .25s ease;animation:plslot .38s cubic-bezier(.2,.84,.26,1) both;animation-delay:calc(var(--i,0)*40ms)}
+.pslot:focus-within{background:color-mix(in srgb,var(--ac) 7%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 55%,transparent)}
+.pslot.has{background:color-mix(in srgb,var(--ac) 5%,var(--sf))}
+.pslh{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.pslh .psn{flex:1;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.pslh .psc{font-size:11.5px;color:var(--ac);font-variant-numeric:tabular-nums;animation:plfade .25s ease both}
+.pslh .psc:empty{display:none}
+/* the slot sits on a card, so the field needs no underline of its own (that was the double line) */
+.pslot textarea{width:100%;min-height:34px;padding:4px 0;border:0;font-size:14px;letter-spacing:0;text-transform:none;resize:none;transition:height .2s ease}
+.pslot.odd .pslh .psn{color:var(--rd)}
+.pslots.plclr .pslot{animation:plclr .45s cubic-bezier(.2,.84,.26,1) both;animation-delay:calc(var(--i,0)*35ms)}
+.plpop{animation:plfade .3s ease both}
+#planslots+.plan-total,#plandlg .plan-total{transition:background .25s}
+#plantot{transition:opacity .2s}
+@keyframes plslot{from{opacity:0;transform:translateY(8px)}}
+@keyframes plclr{0%{opacity:.25;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes plfade{from{opacity:0;transform:translateY(3px)}}
+body.nomo .pslot,body.nomo .pslots.plclr .pslot,body.nomo .plpop,body.nomo .psc{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pslot,.pslots.plclr .pslot,.plpop,.psc{animation:none!important}}
+#plandlg .plan-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sf);font-size:13px}
+#plandlg .plan-total b{font-size:16px;font-variant-numeric:tabular-nums}
+
+/* ---- one column, and it always fills the screen ----
+   Every card, bar and menu is sized from --appw, so they all line up:
+   a card is (--appw - 16px) wide, because top-level cards pull out 10px
+   either side of main's 18px padding. --appw is the whole viewport at every
+   size, so a tablet or a sideways phone shows one full-width column instead
+   of a narrow strip floating in the middle. Wider screens get a little more
+   breathing room at the edges instead of a narrower column. ---- */
+:root{--appw:100%}
+header,main,#qt{max-width:var(--appw)}
+#calw .cal,#tp .tpc,#dp .dpc,#ob .obw{width:min(calc(var(--appw) - 16px),calc(100% - 16px));max-width:none}
+#tp .tpc,#dp .dpc,#ob .obw{margin-left:auto;margin-right:auto}
+.plshp{width:min(var(--appw),100%)}
+/* ---- one edge for everything ----
+   Top-level cards pull 10px out of main's gutter, so every card edge sits at
+   --edge (--gut - 10px). The calorie card, header, input bar, habit bar, dock and
+   Food search / Compare all measure from that same edge, leaving only a small gap
+   at the screen edge. ---- */
+:root{--gut:18px;--gpull:10px;--edge:calc(var(--gut) - var(--gpull))}
+@media (min-width:640px){:root{--gut:28px}}
+@media (min-width:980px){:root{--gut:42px}}
+main{padding-left:var(--gut);padding-right:var(--gut)}
+header{padding-left:var(--edge);padding-right:var(--edge)}
+#ib,#hb{padding-left:calc(var(--edge) + env(safe-area-inset-left,0px));padding-right:calc(var(--edge) + env(safe-area-inset-right,0px))}
+/* the bar already measures from the edge: no second, conflicting cap */
+#ib>*,#hb button{max-width:none}
+#dock .dkc{max-width:none;margin-left:var(--edge);margin-right:var(--edge)}
+#app>.gsk{margin-left:calc(0px - var(--gpull))!important;margin-right:calc(0px - var(--gpull))!important}
+#fsdlg{padding-left:var(--edge);padding-right:var(--edge)}
+#fsdlg .dlgb{max-width:none}
+/* ---- landscape phones: give the short viewport back to the content ---- */
+@media (orientation:landscape) and (max-height:560px){
+ main{padding:8px 18px 4px}
+ :root{--gut:18px}
+ #ib{padding-top:8px}
+ .plshh{padding-top:10px}
+ .plshc{padding-top:8px}
+ .plrow{padding:5px 0}
+ #qt{display:none}
+}
+/* ---- very small phones ---- */
+@media (max-width:340px){
+ #ib{padding-left:6px;padding-right:6px}
+ .plrt span{font-size:13px}
+ .plshh{padding-left:10px;padding-right:10px}
+ .plshc{padding-left:10px;padding-right:10px}
+}
+/* ---- the swap between portrait and landscape is animated, not abrupt ---- */
+body.orot header,body.orot main,body.orot nav,body.orot #ib{transition:max-width .42s cubic-bezier(.2,.84,.26,1),padding .42s cubic-bezier(.2,.84,.26,1)}
+@media (prefers-reduced-motion:reduce){body.orot header,body.orot main,body.orot nav,body.orot #ib{transition:none}}
+
+/* ---- finish: focus, touch targets, typography ---- */
+:root{--input-focus:color-mix(in srgb,var(--ac) 45%,var(--ln))}
+/* a visible ring for keyboard and switch-access users, never on mouse taps */
+:where(button,input,select,textarea,summary,[tabindex]):focus-visible{
+ outline:2px solid var(--ac);outline-offset:2px;border-radius:10px}
+/* underlined fields show focus with their own underline; an outline box on top drew a second line at the bottom */
+:where(input,select,textarea):focus-visible{outline:none;border-radius:0}
+:is(.food-edit,.fsi) :is(input,button):focus-visible{outline-offset:-2px}
+:where(button,input,select,textarea,summary,[tabindex]):focus:not(:focus-visible){outline:none}
+/* nothing flashes grey on tap: the app draws its own press states */
+button,a,[role=button],[role=switch],[role=tab],[role=radio],.item.fc,.srow,.sgr{-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--ac) 28%,transparent);color:var(--tx)}
+/* a disabled control is dimmed, never close to invisible */
+button:disabled{opacity:.45;cursor:not-allowed}
+/* small round icon buttons keep a finger-sized hit area without growing visually */
+.ic{position:relative}
+.ic::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* figures line up column-wise instead of shuffling as they count up */
+.kv,.gsh b,.mlh span:last-child,.sgr .sgt span,.hgt,.ring text,.dkc{font-variant-numeric:tabular-nums}
+/* prose stops at a readable measure even when the card runs the whole screen */
+.sgr .sgt span,.sgn{max-width:68ch}
+h1,h2,h3,.sgr .sgt b{text-wrap:balance}
+p,.sgr .sgt span,.sgn,.mu{text-wrap:pretty}
+
+/* ---- the display cutout and the system bars in landscape ----
+   Sideways, Android puts its gesture bar / nav bar and the camera cutout down
+   one SIDE of the screen, not the bottom. The page is full width now, so it
+   reaches them: without these insets the left strip sits under a translucent
+   system scrim and reads as a blurred band in the wrong colour.
+   html carries the page colour so the inset strip is never bare. ---- */
+html{background:var(--bg)}
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* fixed elements are placed against the viewport, so they need their own insets.
+   #ib and #hb get theirs with the gutter rule above, which comes later. */
+nav{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* sheets stay full-bleed; their contents move in off the cutout instead */
+#tp .tpc,#dp .dpc{padding-left:calc(18px + env(safe-area-inset-left,0px));padding-right:calc(18px + env(safe-area-inset-right,0px))}
+#msh .dpc{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
+.dlg{padding-left:calc(24px + env(safe-area-inset-left,0px));padding-right:calc(24px + env(safe-area-inset-right,0px))}
+.plshp{padding-right:env(safe-area-inset-right,0px)}
+
+/* ---- settings: a flat list, not a stack of cards ----
+   A small label above each group, hairline rules between rows, no boxes. ---- */
+.sgh{margin:20px 2px 7px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--mu)}
+.sgh:first-child{margin-top:4px}
+.sgl{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.sgr{display:flex;align-items:center;gap:14px;padding:13px 2px;border-top:1px solid var(--ln)}
+.sgr:first-child{border-top:0}
+.sgr>.sgt{flex:1;min-width:0}
+.sgr .sgt b{display:block;font-size:15px;font-weight:500;line-height:1.3}
+.sgr .sgt span{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--mu)}
+.sgr>.sgv{flex:none;display:flex;align-items:center;gap:8px}
+.sgr.col{display:block}
+.sgr.col>.sgt{margin-bottom:10px}
+.sgr .sgf{display:block;width:100%;margin:0}
+.sgr input:not([type=checkbox]){width:100%;margin:0}
+.sgr .sv,.sgr .x{padding:8px 16px;font-size:13px;border-radius:99px}
+.sgn{padding:9px 2px 13px;font-size:12.5px;line-height:1.45;color:var(--mu)}
+body[data-tab=profile] .sgl{background:none}
+
+/* ---- the meal picker in the entry editor: all seven meals on ONE row ----
+   It was a 6-column grid holding 7 meals, so Midnight always wrapped onto a
+   second line. One column per meal, sized from the list itself. ---- */
+.mpk{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;flex-wrap:nowrap!important}
+.mpc{padding:7px 1px!important;font-size:clamp(7.5px,2.1vw,11px)!important}
+/* names shrink to fit rather than snapping mid-word ("Breakfas / t") */
+.mpc small{overflow-wrap:normal!important;word-break:keep-all;hyphens:none;white-space:normal}
+.mpc span{font-size:clamp(13px,3.6vw,18px)}
+/* room to spare: bigger type rather than more columns */
+@media (min-width:640px){.mpk{gap:7px!important}.mpc{padding:9px 6px!important;font-size:12px!important}.mpc span{font-size:19px}}
+
+/* ---- guided tour: a dimmed screen with one thing lit up at a time ---- */
+#tour{position:fixed;inset:0;z-index:12000;color:var(--tx)}
+#tour .trs{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:14px;pointer-events:none;
+ box-shadow:0 0 0 9999px rgba(12,10,22,.68);transition:left .36s cubic-bezier(.2,.84,.26,1),top .36s cubic-bezier(.2,.84,.26,1),width .36s cubic-bezier(.2,.84,.26,1),height .36s cubic-bezier(.2,.84,.26,1)}
+#tour .trs::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 80%,transparent);opacity:0;transition:opacity .3s}
+#tour:not(.nos) .trs::after{opacity:1}
+#tour .trc{position:absolute;left:50%;top:50%;width:min(336px,calc(100vw - 28px));box-sizing:border-box;
+ background:var(--bg);border-radius:18px;padding:15px 16px 12px;box-shadow:0 20px 48px rgba(0,0,0,.36),0 0 0 1px var(--ln);
+ transition:left .36s cubic-bezier(.2,.84,.26,1),top .36s cubic-bezier(.2,.84,.26,1)}
+#tour .trn{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:7px}
+#tour .trn i{flex:1;height:3px;border-radius:2px;background:var(--ln);overflow:hidden}
+#tour .trn i b{display:block;height:100%;border-radius:2px;background:var(--ac);transition:width .36s cubic-bezier(.2,.84,.26,1)}
+#tour h3{margin:0 0 5px;font-size:16.5px;line-height:1.25}
+#tour p{margin:0;font-size:13.5px;line-height:1.5;color:var(--tx)}
+#tour p em{font-style:normal;font-weight:500;color:var(--tx);background:color-mix(in srgb,var(--ac) 15%,transparent);border-radius:5px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#tour .trb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}
+#tour .trb button{flex:none;font-size:13px;padding:8px 14px;border-radius:99px}
+#tour .trb .trk{background:none;box-shadow:none;border:0;color:var(--mu);padding:8px 2px;font-size:12px}
+#tour .trb .trp{background:none;color:var(--tx);box-shadow:none;border:1px solid var(--ln)}
+#tour .trb .trx{background:var(--ac);color:var(--cd);border:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tour .trb .trx{color:#0f1f17}}
+:root[data-theme="dark"] #tour .trb .trx{color:#0f1f17}
+body.nomo #tour .trs,body.nomo #tour .trc,body.nomo #tour .trn i b{transition:none!important}
+@media (prefers-reduced-motion:reduce){#tour .trs,#tour .trc,#tour .trn i b{transition:none!important}}
+/* ---- the tour card never outgrows the screen ----
+   It is a column: the step counter and the buttons are pinned, only the text
+   scrolls. Whatever the step says, Back and Next stay on screen. ---- */
+/* ---- the spotlight itself ----
+   Darker surround, a thicker accent ring, a soft halo, and one slow pulse when
+   the step lands, so the eye goes to the right thing straight away. The cutout
+   takes its corner radius from the element it is lighting up. ---- */
+#tour .trs{box-shadow:0 0 0 9999px rgba(10,8,20,.78)!important;
+ border-radius:var(--trr,14px)!important}
+#tour .trs::after{box-shadow:0 0 0 2.5px var(--ac),0 0 0 7px color-mix(in srgb,var(--ac) 26%,transparent),
+ 0 0 26px 6px color-mix(in srgb,var(--ac) 34%,transparent)!important}
+#tour:not(.nos) .trs{animation:trpulse 1.5s cubic-bezier(.3,.7,.3,1) 1}
+@keyframes trpulse{0%{box-shadow:0 0 0 9999px rgba(10,8,20,.78),0 0 0 0 color-mix(in srgb,var(--ac) 55%,transparent)}
+ 70%{box-shadow:0 0 0 9999px rgba(10,8,20,.78),0 0 0 14px transparent}
+ 100%{box-shadow:0 0 0 9999px rgba(10,8,20,.78),0 0 0 0 transparent}}
+body.nomo #tour .trs,.nos #tour .trs{animation:none!important}
+@media (prefers-reduced-motion:reduce){#tour .trs{animation:none!important}}
+/* with nothing to point at the card is simply centred, so no ring is drawn */
+#tour.nos .trs{box-shadow:0 0 0 9999px rgba(10,8,20,.72)!important;animation:none!important}
+
+#tour .trc{display:flex;flex-direction:column;max-height:calc(100dvh - 20px);
+ max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 28px)}
+#tour .trn,#tour .trb{flex:none}
+#tour .trt{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tour .trb{position:sticky;bottom:0;background:var(--bg);padding-bottom:2px}
+body.touring #ib{transform:none!important;opacity:1!important}
+body.touring :is(header,#app,nav,#ib,#hb),
+body.touring :is(header,#app,nav,#ib,#hb) *{animation:none!important;transition:none!important}
+@media (orientation:landscape) and (max-height:560px){
+ #tour .trc{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 14px)}
+ #tour h3{font-size:14.5px}#tour p{font-size:12.5px;line-height:1.42}
+}
+@media (max-height:520px){#tour .trc{width:min(420px,calc(100vw - 28px));padding:10px 14px 8px}#tour h3{font-size:14.5px;margin-bottom:3px}#tour p{font-size:12.5px;line-height:1.4}#tour .trb{margin-top:8px}#tour .trb button{padding:6px 12px}#tour .trn{margin-bottom:5px}}
+
+#planrecalc{transition:opacity .2s,background .2s}#planrecalc:disabled{opacity:.6}
+#planrecalc.spin{animation:plpulse 1.1s ease-in-out infinite}
+@keyframes plpulse{50%{opacity:.45}}
+body.nomo #planrecalc.spin{animation:none}
+
+/* saved plans only scroll up and down: nothing inside may move or widen sideways */
+.plshc,#plandlg .dlgb{overflow-x:hidden;touch-action:pan-y}
+.plsh .plsum{gap:5px}
+.plsh .plsum>div{min-width:0;padding:9px 2px}
+.plsh .plsum .mu{display:block;font-size:9.5px;letter-spacing:.02em}
+
+/* ---- apply a plan to specific dates or days of the week ---- */
+.plap{margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
+.plaph{margin-bottom:8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.plapm{display:flex;gap:6px}
+.plapm .pl{flex:1;min-width:0;padding:7px 6px;text-align:center}
+.plap .pl.on{background:var(--ac);color:var(--cd)}
+.plapd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.plapd .pl{min-width:0;padding:8px 0;text-align:center;font-size:12px}
+.plapn{margin-top:10px;font-size:11.5px}
+.plapr{display:flex!important;align-items:center;gap:8px;letter-spacing:0;text-transform:none;font-size:12px}
+.plapr input{width:auto;padding:0;border:0;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--ac)}
+.plap .plchip{display:inline-flex;align-items:center;gap:4px}
+.plap .plchip button{padding:0 2px;border:0;background:none;box-shadow:none;color:inherit;font-size:14px;line-height:1}
+.plap [hidden]{display:none}
+.plap select{padding:8px 0}

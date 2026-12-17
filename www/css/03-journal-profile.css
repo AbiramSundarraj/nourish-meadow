@@ -1,0 +1,252 @@
+/* Nourish · Profile page and the calm journal layer, summary card fold, meal sections, pop-ups */
+/* =====================================================================
+   Profile page (kept from the redesign) + calm "journal" layer.
+   Original palette and look everywhere else.
+   ===================================================================== */
+:root{--r:20px;--hero:linear-gradient(135deg,var(--ac),var(--ac2));
+ --sh1:0 1px 2px rgba(40,35,90,.04),0 6px 20px -10px rgba(60,50,140,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh1:0 8px 24px -12px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--sh1:0 8px 24px -12px rgba(0,0,0,.6)}
+
+/* page titles (Profile, Trends) */
+.ttl{font-size:20px!important;font-weight:600;letter-spacing:-.02em!important;text-transform:none!important;color:var(--tx)!important}
+
+/* ---------- profile ---------- */
+html body[data-tab=profile] .card,html body[data-tab=profile] details.card{background:var(--cd)!important;box-shadow:var(--sh1),0 0 0 1px var(--ln)!important;border-radius:var(--r)!important;margin:0 0 12px!important;padding:16px!important;border:0!important}
+
+/* ---------- journal: the day's entries read as one calm list ---------- */
+.wgf{flex-wrap:nowrap!important;gap:6px!important}.wgf .chips{flex-wrap:nowrap!important;min-width:0;gap:4px!important}
+.wgf .ch{white-space:nowrap;padding:4px clamp(5px,1.8vw,9px)!important;font-size:clamp(10px,3vw,12px)!important}
+.wga{flex:none;gap:2px!important}.wga .x{padding:4px 6px;font-size:clamp(11px,3.2vw,13px)}.wga .sv{padding:6px clamp(10px,3.2vw,14px)!important}
+.stats>div,.tl3 .tile{min-width:0;overflow:hidden}
+.stats .mu,.tl3 .tile .mu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,3.1vw,13px)!important}
+.tl3 .tile b{display:block}.stats>div{white-space:nowrap}.stats>div>.mu:not(:first-child){display:inline;font-size:clamp(9px,2.8vw,12px)!important}
+.stats b,.tl3 .tile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(13px,4.4vw,19px)!important}
+.tl3 .tile{padding:9px clamp(7px,2.4vw,12px)}
+.gsk .stats b{font-size:clamp(14px,4.8vw,20px)!important}
+/* scroll: the summary card is pushed up into the header and shrinks; the compact bar grows out of it (driven by scroll, transform/opacity only) */
+.gsk .gcd{transform-origin:50% 0;will-change:transform,opacity}
+#dock{transition:none!important;opacity:0;transform-origin:50% 0;padding:0 8px;will-change:transform,opacity}
+#dock.show{pointer-events:auto}
+#dock .dkc{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:18px;cursor:pointer;box-shadow:0 0 0 1px var(--ln),0 10px 24px -8px rgba(40,35,90,.22)}
+.dkr{flex:none;width:44px;height:44px}.dkr svg{width:44px;height:44px;transform:rotate(-90deg)}
+.dkb{flex:1;min-width:0}.dkb b{font-size:14px}.dkb .row .mu{font-size:12px}
+#dock .dkc .tri.mm{margin-top:6px;gap:8px}#dock .mm .mu{font-size:clamp(9.5px,2.9vw,11px)}
+.ents .item.fc .ic{width:24px!important;height:24px!important;border-radius:7px}.ents .item.fc .ic svg{width:13px!important;height:13px!important;opacity:.45}.ents .cact{gap:4px;margin:0 -4px -2px auto}.ents .cact .ic{position:relative}.ents .cact .ic::after{content:'';position:absolute;inset:-8px -4px}
+/* recent foods */
+.rfc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}.rfc::-webkit-scrollbar{display:none}
+.rfb{flex:none;background:var(--cd);color:var(--tx);border:1px solid var(--ln);box-shadow:0 1px 3px rgba(30,30,60,.06);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.rfb span{color:var(--mu);font-weight:400}.rfb:active{border-color:var(--ac);color:var(--ac)}
+body[data-tab=today]{padding-bottom:196px}
+/* meal sections */
+.mlh{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-size:12px;font-weight:600;color:var(--tx);letter-spacing:.02em}.mlh span:last-child{color:var(--mu);font-weight:500;font-variant-numeric:tabular-nums}
+.ents>.mlh:first-child{padding-top:4px}
+.ents .mlh+.item.ec{border-top:0!important}
+/* swipe to delete, tap to edit */
+.ents .cact{display:none!important}
+.ents .item.fc{position:relative;overflow:hidden;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ents .item.fc .vw{position:relative;z-index:1;background:var(--cd)}
+.ents .item.fc::after{content:"Delete";position:absolute;top:0;bottom:0;right:0;width:var(--sw,0px);z-index:0;pointer-events:none;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--rd) 55%,var(--cd));color:#fff;font-size:13px;font-weight:600;opacity:0;transition:background .15s}
+.ents .item.fc .ew{position:relative;z-index:1}
+.ents .item.fc.swp:not(.editing)::after{opacity:1}.ents .item.fc.arm::after{background:var(--rd)}
+.ents .item.fc.editing{cursor:auto}
+.swh{text-align:center;font-size:11px;color:var(--mu);margin-top:8px;opacity:.8}
+#ut{position:fixed;left:50%;z-index:40;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:10px 10px 10px 16px;border-radius:14px;background:var(--tx);color:var(--bg);font-size:13.5px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+#ut.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#ut span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#ut button{flex:none;background:none;box-shadow:none;color:var(--ac2);font-weight:700;padding:6px 10px;font-size:13.5px}
+/* weekly summary */
+.wsum p{margin:0;font-size:14px;line-height:1.55;color:var(--tx)}.wsum b{font-weight:600;font-variant-numeric:tabular-nums}
+.ents{position:relative;margin:4px -10px 0!important;padding:4px 14px 6px!important;background:var(--cd);border-radius:var(--r);box-shadow:0 0 0 1px var(--ln),0 2px 8px rgba(30,40,35,.05)}
+.ents::before{content:"";display:block;padding:6px 0 0}
+.item.ec,.item.ec:first-child{background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:12px 0 10px!important;border-top:1px solid var(--ln)!important}
+.ents>.item.ec:first-of-type{border-top:0!important}
+.item.ec.fc.editing{background:color-mix(in srgb,var(--ac) 5%,var(--cd))!important;border-radius:14px!important;margin:4px -8px!important;padding:12px 8px!important;box-shadow:inset 0 0 0 1px var(--ac)!important}
+.item.ec.fc.editing+.item.ec{border-top-color:transparent!important}
+.en{font-weight:500}
+.kv .kc{font-weight:500}
+.aih{text-align:center;padding:12px 8px 2px;line-height:1.45}
+
+/* summary card: pins under the date row and collapses as the journal rises into it (no gap) */
+#gsk{position:sticky!important;z-index:14}
+#gsk .gcd{position:relative;overflow:hidden;transition:box-shadow .25s}
+#gsk.pin .gcd{box-shadow:0 0 0 1px var(--ln),0 10px 24px -10px rgba(40,35,90,.28)!important}
+.gfl{transform-origin:50% 0;will-change:transform,opacity}
+.gmn{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;gap:12px;padding:0 14px;opacity:0;pointer-events:none;cursor:pointer;will-change:transform,opacity}
+.gmn .tri.mm{margin-top:6px;gap:8px}.gmn .mm .mu{font-size:clamp(9.5px,2.9vw,11px)}.gmn .bar{margin-top:3px}
+#dock{display:none!important}
+/* tighter meal headings */
+.mlh{padding:10px 0 0}.ents .mlh+.item.ec{padding-top:6px!important}
+/* Google sign-in button (Google branding: white, grey outline, G logo, Roboto medium) */
+.gbtn{transition:background .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;height:44px;padding:0 16px;border-radius:22px;background:#f7f9fd;color:#1f1f1f;border:1px solid #d3dbe8;box-shadow:none;font:500 14px/1 Roboto,"Google Sans",Arial,sans-serif;letter-spacing:.01em}
+.gbtn:active{background:#eaeff8;transform:none}.gbtn .glg{width:18px;height:18px;flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gbtn{background:#2f333b;color:#e8eaed;border-color:#4a5262}}
+:root[data-theme="dark"] .gbtn{background:#2f333b;color:#e8eaed;border-color:#4a5262}
+/* standard icon sizes across the app: 14 small actions, 18 controls, 20 bottom menu */
+:root{--i-s:14px;--i-m:18px;--i-n:20px}
+nav .ni svg{width:var(--i-n)!important;height:var(--i-n)!important}
+#lt button svg,.bk svg,.sb #add svg,.ck svg,.thm button svg,.tchip svg,.psum .chv,#lk svg.x{width:var(--i-m)!important;height:var(--i-m)!important}
+.ic svg,.ic.rm svg,.ib2 .ic svg,.item.fc .ic svg,.ents .item.fc .ic svg{width:var(--i-s)!important;height:var(--i-s)!important}
+.ic,.ic.rm,.ib2 .ic,.ib2 .ic.rm{width:28px!important;height:28px!important}
+.bk{width:32px!important;height:32px!important}
+.ck{width:32px!important;height:32px!important}
+.sb #add{width:36px!important;height:36px!important}
+.thm button{padding:10px 6px!important}
+.he{font-size:16px!important}
+
+/* date picker sheet */
+.dpb{margin-top:6px!important;font-size:14px!important}
+#dp{position:fixed;inset:0;z-index:56;pointer-events:none}#dp.show{pointer-events:auto}
+#dp .dps{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s}#dp.show .dps{opacity:1}
+#dp .dpc{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 18px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.7,.2,1);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+#dp.show .dpc{transform:none}
+#dp .dph{display:flex;flex-direction:column;gap:2px;padding:0 2px 10px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+#dp .dph b{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}#dp .dph span{font-size:22px;font-weight:300}
+#dp .dpm{padding:2px 0 4px;font-size:14px;font-weight:600}#dp .dpm .g{font-size:20px;padding:2px 12px;color:var(--tx)}
+#dp .cg .cd{padding:0;height:40px;font-size:14px;border-radius:12px}#dp .cd:disabled{opacity:.3}
+#dp .cd.sel{background:var(--ac);color:#fff}
+#dp .dpf{display:flex;align-items:center;gap:6px;margin-top:10px}#dp .dpf .x{font-size:14px;color:var(--ac);font-weight:600}#dp .dpf .sv{padding:9px 20px;font-size:14px}
+@media (prefers-reduced-motion:reduce){#dp .dpc,#dp .dps{transition:none}}
+
+/* one card width everywhere: every top-level card spans the content area plus 10px each side */
+#app>.card,#app>details.card,#app>.hcal,#app>.tl3,#app>.gsk,#app>.ents{margin-left:-10px!important;margin-right:-10px!important}
+#app>.tl3{margin-top:0!important;margin-bottom:12px!important}
+
+/* dark mode: dark text on the light purple accent for contrast */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.sv,#e_s,#ws,#ps,#dp .cd.sel,.dy.td,.dy.td b,.dy.td span,#hb button,.sb #add){color:#0f1f17!important}}
+:root[data-theme="dark"] :is(.sv,#e_s,#ws,#ps,#dp .cd.sel,.dy.td,.dy.td b,.dy.td span,#hb button,.sb #add){color:#0f1f17!important}
+
+/* summary on scroll (v3): card scrolls normally; a compact bar slides down from behind the date row as the card leaves */
+#gsk{position:static!important}#gsk .gcd{height:auto!important}
+header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#dock{display:block!important;position:fixed;left:0;right:0;z-index:15;padding:6px 8px 0;background:linear-gradient(var(--bg),var(--bg)) top/100% 8px no-repeat;opacity:1!important;visibility:hidden;pointer-events:none;transition:none!important;will-change:transform}
+#dock.show{visibility:visible}#dock.on{pointer-events:auto}
+#dock .dkc{max-width:464px;margin:0 auto;background:var(--cd)}
+
+/* fiber */
+:root{--fbc:#6da544;--sgc:#d2578f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fbc:#9dd36f;--sgc:#f08cb8}}
+:root[data-theme="dark"]{--fbc:#9dd36f;--sgc:#f08cb8}
+.tri.mm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.mm .mu{overflow:hidden;text-overflow:ellipsis}
+
+/* compact calorie card: at most ~35% of the screen */
+.gsk .wtop{margin-bottom:8px!important}
+.hero2{display:flex;align-items:center;gap:14px}
+.hero2 .ring{width:clamp(68px,calc(var(--card-vh,1vh)*10.5),88px);margin:0;flex:none}
+.hero2 .ring .big{font-size:clamp(19px,calc(var(--card-vh,1vh)*3.1),25px)!important;font-weight:300}
+.hero2 .ring div .mu{font-size:10px;margin-top:1px}
+.hsum{flex:1;min-width:0;display:grid;gap:clamp(2px,calc(var(--card-vh,1vh)*.6),6px);font-size:13px}
+.hsum>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsum .mu{font-size:12px;margin-right:5px}.hsum .sep{margin:0 6px}
+.hsum b{font-weight:600;font-variant-numeric:tabular-nums}
+.mq4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:clamp(8px,calc(var(--card-vh,1vh)*1.4),14px)}
+.mq{min-width:0}
+.mq .mql{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mq .bar{margin-top:5px;height:5px;border-radius:5px}.mq .bar i{border-radius:5px}
+.mq .mqv{font-size:11.5px;margin-top:4px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}.mq .mqv b{font-weight:600}
+
+/* calorie card folds as the journal pushes it (v4). --a: macro labels, --b: summary lines + weight row, --c: ring + padding */
+#gsk{position:sticky!important;z-index:14}
+#dock{display:none!important}
+#gsk .gcd{overflow:hidden;padding-top:calc(14px - 6px*var(--c,0))!important;padding-bottom:calc(14px - 6px*var(--c,0))!important}
+#gsk.pin .gcd{box-shadow:0 0 0 1px var(--ln),0 10px 24px -10px rgba(40,35,90,.28)!important}
+#gsk .wtop{max-height:none;opacity:calc(1 - var(--b,0)*1.6);overflow:hidden;margin-bottom:calc(8px*(1 - var(--b,0)))!important}
+#gsk.fb .wtop{max-height:calc(34px*(1 - var(--b,0)))}
+#gsk.fold .wtop{pointer-events:none}
+.hsum .l1{display:grid}.hsum .l1>span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsum .l1b{opacity:0}
+#gsk .hsum .l1a{opacity:calc(1 - var(--c,0)*2)}#gsk .hsum .l1b{opacity:calc(var(--c,0)*2 - 1)}
+.l1b .mu{margin:0 0 0 2px}
+.hero2{--rw0:clamp(68px,calc(var(--card-vh,1vh)*10.5),88px);--bf0:clamp(19px,calc(var(--card-vh,1vh)*3.1),25px)}
+#gsk .hero2 .ring{width:calc(var(--rw0) - (var(--rw0) - 44px)*var(--c,0))}
+#gsk .hero2 .ring .big{font-size:calc(var(--bf0) - (var(--bf0) - 14px)*var(--c,0))!important}
+#gsk .hero2 .ring div .mu{max-height:calc(12px*(1 - var(--c,0)));opacity:calc(1 - var(--c,0)*2);overflow:hidden}
+#gsk .hsum{gap:calc(clamp(2px,calc(var(--card-vh,1vh)*.6),6px)*(1 - var(--b,0)))}
+#gsk .hsum>div:not(:first-child){max-height:calc(20px*(1 - var(--b,0)));opacity:calc(1 - var(--b,0)*1.6)}
+#gsk .mq4{margin-top:calc(clamp(8px,calc(var(--card-vh,1vh)*1.4),14px) - 4px*var(--a,0))}
+#gsk .mq .mql{max-height:calc(16px*(1 - var(--a,0)));opacity:calc(1 - var(--a,0)*1.6)}
+#gsk .mq .bar{margin-top:calc(5px*(1 - var(--a,0)))}
+#gsk.cmp{cursor:pointer}
+
+/* fold v5: the sticky wrapper keeps the full height so the journal never re-lays out; only the card inside changes size */
+#gsk{pointer-events:none}#gsk .gcd{pointer-events:auto;contain:layout paint;will-change:height}
+#gsk .hero2 *,#gsk .mq4 *,#gsk .hsum *{transition:none!important}
+/* meal headings: change the meal */
+.mlt{display:inline-flex;align-items:center;gap:2px}
+.mle{background:none!important;box-shadow:none!important;color:var(--mu);padding:0;width:26px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;position:relative}
+.mle svg{width:13px;height:13px;opacity:.7}.mle::after{content:'';position:absolute;inset:-8px -6px}.mle:active{background:var(--sf)!important}
+.mpk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mpc{background:var(--sf);color:var(--tx);box-shadow:none;border:1px solid transparent;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:500}
+.mpc.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,var(--cd))}
+#msh{position:fixed;inset:0;z-index:56;pointer-events:none}#msh.show{pointer-events:auto}
+#msh .dps{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s}#msh.show .dps{opacity:1}
+#msh .dpc{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+#msh.show .dpc{transform:none}
+#msh .dph{padding:0 6px 8px}#msh .dph b{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.msr{display:flex;align-items:center;gap:12px;width:100%;background:none;box-shadow:none;color:var(--tx);border-radius:12px;padding:12px;font-size:15px;font-weight:500;text-align:left}
+.msr span{width:28px;text-align:center;font-size:18px}.msr.on{background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}
+
+/* entry time */
+.chp.tmc{color:var(--mu);font-size:11.5px}
+/* meal picker: centered pop-up */
+#msh .dpc{top:50%;left:50%;right:auto;bottom:auto;width:min(340px,calc(100% - 40px));max-width:none;margin:0;border-radius:20px;padding:16px 12px 10px;transform:translate(-50%,-46%) scale(.96);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1.1),opacity .2s ease;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+#msh.show .dpc{transform:translate(-50%,-50%);opacity:1}
+.en .tmi{font-size:12px;font-weight:400;color:var(--mu);white-space:nowrap}
+
+/* no visible scrollbars anywhere (scrolling still works) */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* bottom space = height of the fixed controls (set by padSync), so scrolling stops at the quote */
+body,body[data-tab=today]{padding-bottom:var(--pb,150px)!important}
+body.kb{padding-bottom:55vh!important}
+#qt{padding-bottom:4px;margin-bottom:0}
+
+/* the input bar, habit bar and bottom menu are one unit: while scrolling down they all
+   slide down by the same distance (--dkh, the unit's height, set by padSync) and come back together */
+#ib,#hb,nav{transform:translate3d(0,calc(var(--dkh,220px)*var(--ibp,0)),0);opacity:calc(1 - var(--ibp,0));will-change:transform,opacity;backface-visibility:hidden;transition:transform .66s cubic-bezier(.33,.86,.3,1),opacity .45s ease}
+/* while the finger is scrolling the bars track it exactly; the transition above only runs when they settle */
+body.ibm :is(#ib,#hb,nav){transition:none}
+body.ibh:not(.kb) :is(#ib,#hb,nav){pointer-events:none!important}
+body.kb :is(#ib,#hb,nav),body.touring :is(#ib,#hb,nav){--ibp:0}
+body.ibh:not(.kb) :is(#ib,nav)>*{pointer-events:none!important}
+.nomo #hb,.nomo #ib,.nomo nav{transition:none}
+
+/* ---- edit form: delete actions ---- */
+.eac{align-items:center;gap:6px;margin-top:10px}
+.edd{display:inline-flex;align-items:center;gap:5px;color:var(--rd)!important;font-size:13.5px;padding-left:4px}
+.edd svg,.edl svg{width:16px;height:16px}
+.egr{display:flex;align-items:flex-end;gap:4px}.egr .eg{flex:1;min-width:0}
+.eg.food-edit{grid-template-columns:minmax(0,1fr)}
+.food-edit input{padding-inline:4px}
+.edl{flex:none;width:34px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--rd)!important;margin-bottom:2px}
+.ents .item.fc{touch-action:manipulation}
+/* ---- macro ideas pop-up (shares the centred #msh dialog) ---- */
+.mq[data-mq]{cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.mq[data-mq]:active{transform:scale(.96)}
+#msh .mpp{padding:16px 14px 12px}
+.mph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mph .mpe{width:38px;height:38px;border-radius:12px;background:var(--sf);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.mph div{flex:1;display:flex;flex-direction:column}.mph b{font-size:16px;font-weight:600}.mph .mu{font-size:12.5px}
+.mpx{width:32px;height:32px;padding:0;border-radius:50%;font-size:14px;color:var(--mu)!important}
+.mpp .bar{height:6px;border-radius:6px}.mpp .bar i{border-radius:6px}
+.mpm{font-size:13px;line-height:1.45;color:var(--tx);margin:10px 2px 8px}
+.mps{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:1px!important}
+.mps small{font-size:11.5px;color:var(--mu);font-weight:400}
+.mps.dim{opacity:.55}
+.mpf{font-size:11.5px;color:var(--mu);text-align:center;margin:8px 0 2px}
+#msh .mpp{max-height:86vh;overflow-y:auto;overscroll-behavior:contain}
+.mps{padding:9px 12px!important}
+.mps span{width:auto!important;text-align:left!important;font-size:14.5px!important}
+.ei .edd{font-size:14px!important;font-weight:500;padding:8px 6px!important;height:auto!important}
+.ei .edd svg,.ei .edl svg{width:16px!important;height:16px!important;flex:none}
+.ei .eac button{font-size:12.5px!important;padding:6px 10px!important;min-height:0!important;height:auto!important;line-height:1.3}
+.ei .eac #e_s{padding:7px 16px!important;border-radius:9px}
+.ei .eac .edd{padding-left:2px!important;gap:4px}.ei .eac .edd svg{width:14px!important;height:14px!important}
+/* ---- start screens: flat page colour at the edges so they meet the system bars; the glow stays in the middle ---- */
+#wl,#sp{background:radial-gradient(closest-side at 50% 42%,color-mix(in srgb,var(--ac) 16%,transparent),transparent) center/140% 70% no-repeat,var(--bg)!important}
+#ob{background:var(--bg)!important}
+#wl .wlg,#sp .wlg{box-shadow:0 12px 30px rgba(107,92,246,.42)}
+
+#ut.msg{padding:12px 16px;width:max-content;pointer-events:none}

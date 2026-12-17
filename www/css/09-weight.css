@@ -1,0 +1,65 @@
+/* Nourish · Weight tab: one big number, a progress line, then trend, BMI and the target editor */
+.wxc{padding-top:6px}
+.wxl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.wxv{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.wxv b{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wxv span{font-size:15px;color:var(--mu)}
+.wxdl{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--mu) 12%,transparent);color:var(--mu)}
+.wxdl.ok{background:color-mix(in srgb,var(--pr) 14%,transparent);color:color-mix(in srgb,var(--pr) 80%,var(--tx))}
+.wxdl.off{background:color-mix(in srgb,var(--cb) 16%,transparent);color:color-mix(in srgb,var(--cb) 70%,var(--tx))}
+.wxp{display:flex;align-items:flex-end;gap:12px;margin:22px 0 4px}
+.wxe{flex:none;display:flex;flex-direction:column;gap:1px;font-variant-numeric:tabular-nums}
+.wxe span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.wxe b{font-size:15px;font-weight:500}
+.wxe.r{text-align:right}
+.wxr{position:relative;flex:1;min-width:0;padding-bottom:7px}
+.wxr .bar{height:8px;border-radius:8px;margin:0}.wxr .bar i{border-radius:8px}
+.wxk2{position:absolute;bottom:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:3px solid var(--ac);box-sizing:border-box;transition:left .6s cubic-bezier(.2,.7,.2,1)}
+.wxn0{margin:18px 0 4px;font-size:12.5px;color:var(--mu)}
+.wxts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.wxt{padding:10px 8px;border-radius:14px;background:var(--sf);text-align:center}
+.wxt span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
+.wxt b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+/* BMI */
+.wxbv{display:flex;align-items:center;justify-content:space-between}
+.wxbv b{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.wxg{position:relative;display:grid;grid-template-columns:14fr 26fr 20fr 40fr;gap:3px;height:8px;margin:18px 0 8px}
+.wxg i{display:block;border-radius:8px}
+.wxg i:nth-child(1){background:#6aa5e8}.wxg i:nth-child(2){background:#5cc99a}.wxg i:nth-child(3){background:#eab463}.wxg i:nth-child(4){background:#e57c6c}
+.wxg b{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:var(--tx);box-shadow:0 0 0 2px var(--bg)}
+.wxs2{position:relative;height:14px;font-size:11px;color:var(--mu)}.wxs2 span{position:absolute;transform:translateX(-50%)}.wxs2 span:first-child{transform:none}.wxs2 span:last-child{transform:translateX(-100%)}
+.wxh2{margin-top:10px;font-size:12.5px}.wxh2 b{color:var(--tx);font-weight:500}
+/* target editor */
+.wxg2 .tgv input{border-bottom:0;background:var(--sf);border-radius:12px;padding:6px 0}
+.wxg2 .tgv input{width:84px!important;font-size:24px!important}
+
+.wxtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wxdl{flex:none;font-size:11.5px;padding:3px 10px}
+.wxr{padding-bottom:0}.wxr .bar{height:10px}
+.wxp{align-items:center}
+
+/* target weight lives inside the Current weight card: summary row + a plan editor that opens in place */
+.wxtg{margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.wxtr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wxtt span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
+.wxtt b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.wxtr .x{padding:8px 18px;font-size:13px;border-radius:99px}
+.wxtg #twi{font-size:12.5px;line-height:1.45;margin-top:8px}
+.wxed{display:block}
+.wxed .tgs{margin-top:4px}
+.wxtg #twi{text-align:left}
+.wxed .tgs{display:flex;align-items:center;justify-content:center;gap:6px;background:none;border-radius:0;padding:0;margin-top:4px}
+.wxed .tgs .st{flex:none;width:44px;padding:8px 0;border-radius:12px;background:var(--sf);color:var(--tx);font-size:13px;font-weight:500;box-shadow:none}
+.wxed .tgv{margin:0 4px}
+.wxtr #twp{background:color-mix(in srgb,var(--ac) 13%,var(--bg));color:var(--ac);font-weight:600;box-shadow:none}
+/* progress: the full orange-to-green gradient is revealed from the start up to your current weight */
+.wxr .bar i{animation:wxf .9s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes wxf{from{clip-path:inset(0 100% 0 0 round 8px)}}
+.na .wxr .bar i,body.nomo .wxr .bar i{animation:none!important}
+
+/* BMI scale: one straight line (must come after the rules above) */
+.wxc~.card .wxg,.wxb .wxg{gap:0!important}
+.wxc~.card .wxg i,.wxb .wxg i{border-radius:0!important}
+/* rounded outer ends only, so the scale still reads as one bar */
+.wxc~.card .wxg i:first-of-type,.wxb .wxg i:first-of-type{border-radius:99px 0 0 99px!important}
+.wxc~.card .wxg i:last-of-type,.wxb .wxg i:last-of-type{border-radius:0 99px 99px 0!important}

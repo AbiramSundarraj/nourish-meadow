@@ -1,0 +1,160 @@
+/* Nourish · Flat cards, two-part calorie card, calendar sheet, landscape */
+/* =====================================================================
+   v11: flat cards, a two part calorie card, one calendar look everywhere
+   ===================================================================== */
+/* ---- nothing casts a shadow any more: cards are plain, with a hairline edge ---- */
+.card,.card.hc,.hcal,.ents,.item.ec,.item.ec:first-child,.tile,.rfb,.sb,.sb:focus-within,
+#gsk .gcd,#gsk.pin .gcd,#dock .dkc,.wlf>div,#tp .tpc,#dp .dpc,#msh .dpc,.dlgb,#calw .cal,
+.sub button.on,.sub .pi,#lt .pi,.ck.on,.gpw,.hyn,.hyn button.on,.hyn button.on.n,.hyn.tgl button.on.y,
+button,.sv,.pl,#e_s,#ws,#ps,#hb button,.thm button,.op,.mpc,.hbd,#wlgo,#ut,
+html body[data-tab=profile] .card,html body[data-tab=profile] details.card{box-shadow:none!important}
+.card,.card.hc,.hcal,#gsk .gcd,#dock .dkc,
+html body[data-tab=profile] .card,html body[data-tab=profile] details.card{box-shadow:0 0 0 1px var(--ln)!important}
+#tp .tpc,#dp .dpc,#msh .dpc,.dlgb,#calw .cal{box-shadow:0 0 0 1px var(--ln)!important}
+.item.ec,.item.ec:first-child{box-shadow:none!important}
+.item.ec.fc.editing{box-shadow:inset 0 0 0 1px var(--input-focus)!important}
+.sb{box-shadow:0 0 0 1px var(--ln)!important}.sb:focus-within{box-shadow:0 0 0 1px var(--input-focus)!important}
+.rfb{box-shadow:0 0 0 1px var(--ln)!important;border:0}
+.hyn,.gpw{box-shadow:inset 0 0 0 1px var(--ln)!important}
+/* ---- journal: a plain list, not a boxed card ----------------------------
+   A bordered card that scrolls under the pinned calorie bar gets its outline
+   sliced, so its left/right hairlines dangle in the gap with no top corner.
+   With no box of its own there is nothing to cut: the row dividers and the
+   meal headings carry the structure instead. ------------------------------ */
+.ents{background:var(--bg)!important;border-radius:0!important;box-shadow:none!important}
+.ents .item.fc .vw{background:var(--bg)!important}
+/* ---- calorie card: a faint tint of its own, a shade lighter than the bottom bar ---- */
+:root{--gcb:#f8f7fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gcb:#282633}}
+:root[data-theme="dark"]{--gcb:#282633}
+#gsk .gcd{background:var(--gcb)!important}
+
+/* ---- calorie card: the first half slides up and fades out, the second half carries the numbers ---- */
+/* one page-coloured backdrop behind the card: covers its rounded corners, the band above and the gap below,
+   so the journal sliding underneath is never visible at the card's edges */
+#gsk::before{left:-14px;right:-14px;top:-40px;bottom:calc(0px - var(--gap,0px));height:auto;background:var(--bg);pointer-events:none;z-index:0}
+#gsk .gcd{position:relative;z-index:1}
+#gsk .gcd{height:100%;padding:14px!important;overflow:hidden}
+#gsk .gtop{overflow:hidden;height:calc(var(--th,0px)*(1 - var(--p,0)))}
+#gsk .gti{transform:translate3d(0,calc(var(--th,0px)*var(--p,0)*-0.8),0);opacity:clamp(0,1 - var(--p,0)*1.6,1);will-change:transform,opacity}
+#gsk.gm .gtop,#gsk.gm .gcl{height:auto!important}
+#gsk .gcl{display:flex;align-items:center;justify-content:space-between;gap:10px;height:calc(var(--clh,0px)*var(--p,0));overflow:hidden;opacity:clamp(0,(var(--p,0) - .48)*2.9,1);font-size:13.5px;line-height:1.3}
+#gsk .gcl b{font-weight:600;font-variant-numeric:tabular-nums}
+#gsk .gcl .mu{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gsk .hero2 .ring div .mu{height:auto!important}
+#gsk .gtop *,#gsk .gcl *{transition:none!important}
+.nomo #gsk .gti{transition:none!important}
+
+/* ---- calorie numbers: small and quiet ---- */
+.kv .kc{font-size:13px!important;font-weight:500!important;color:var(--mu)!important}
+.kv .mu{font-size:10px!important;margin-right:2px}
+.gp .gtot{font-size:11.5px}
+.gp .gtot b{font-size:12.5px!important;font-weight:500;color:var(--mu)!important}
+.mlh .mlx{font-size:11px;font-weight:400;color:var(--mu);font-variant-numeric:tabular-nums;letter-spacing:0}
+.swh{font-size:10.5px}
+
+/* ---- the calendar: the same sheet as the habit start date, one card wide ---- */
+#calw .cal{width:min(464px,calc(100% - 16px));border-radius:20px;padding:16px 14px 12px;border:1px solid var(--ln);background:var(--bg);max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain}
+#calw .cal .dph{display:flex;flex-direction:column;gap:2px;padding:0 2px 10px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+#calw .cal .dph b{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+#calw .cal .dph span{font-size:22px;font-weight:300}
+#calw .cal .dpm{padding:2px 0 4px;font-size:14px;font-weight:600}
+#calw .cal .dpm .g{font-size:20px;padding:2px 12px;color:var(--tx)}
+#calw .cal .cw span{padding:2px 0 6px}
+#calw .cal .cd{padding:0;height:40px;font-size:14px;border-radius:12px;margin:1px}
+#calw .cal .cd.sel{background:var(--ac);color:#fff;font-weight:600}
+#calw .cal .cd.sel u{background:#fff}
+#calw .cal .dpf{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)}
+#calw .cal .dpf .x{font-size:14px;color:var(--ac);font-weight:600;padding:6px 10px}
+/* the sheet eases down from the date row and lifts away again; tapping the dimmed page does nothing */
+#calw .cal{transform-origin:50% 0;will-change:transform,opacity}
+@keyframes cin2{from{opacity:0;transform:translate(-50%,-30px) scale(.965)}}
+@keyframes cout2{to{opacity:0;transform:translate(-50%,-22px) scale(.98)}}
+#calw .fresh.cal{animation:cin2 .4s cubic-bezier(.16,.86,.22,1) both}
+#calw .fresh.cs{animation:fi .36s ease both}
+#calw.out .cal{animation:cout2 .27s cubic-bezier(.4,.02,.75,.55) both}
+#calw.out .cs{animation:fo .27s ease both}
+/* the bar at the bottom says where the sheet ends and which way it goes away */
+.calgb{width:48px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--tx) 62%,transparent);margin:14px auto 2px}
+/* ---- the date chips read as squares, not tall pills ---- */
+.stw .dy{width:40px;height:40px;padding:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.stw .dy span{font-size:9.5px;line-height:1.25}
+.stw .dy b{font-size:15px;line-height:1.15}
+/* ---- the filled chip means today and nothing else; the day you are looking at is
+   outlined instead, in the same colour as its own text ---- */
+.stw .dy.td{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+.stw .dy.td b,.stw .dy.td span{color:#fff!important}
+.stw .dy.sel:not(.td){background:none!important;border-width:1.5px;border-color:currentColor!important;color:var(--tx)!important}
+.stw .dy.sel:not(.td) b,.stw .dy.sel:not(.td) span{color:var(--tx)!important}
+.stw .dy.sel:not(.td) b{font-weight:600}
+#calw .cs{touch-action:none}
+html.calo,html.calo body{overflow:hidden!important;overscroll-behavior:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #calw .cal .cd.sel{color:#0f1f17!important}}
+:root[data-theme="dark"] #calw .cal .cd.sel{color:#0f1f17!important}
+
+/* ---- goal streak: one long pill for the whole month, on the Profile page ---- */
+.gpr{gap:0}
+.gpw{gap:1px;height:24px}
+.gpw .gt{box-shadow:inset 0 0 0 1.5px var(--ac)!important}
+#calw .cal .gsv{margin:12px 2px 0;padding-top:10px}
+#calw .cal .gsh b{font-size:17px}
+
+/* ---- yes / no answers slide instead of jumping ---- */
+.hyn{position:relative;isolation:isolate}
+.hyn .hsl{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:4px;background:var(--sf);z-index:-1;
+ transition:transform .36s cubic-bezier(.2,.86,.3,1.08),opacity .22s ease,background-color .3s ease}
+.hyn[data-i="1"] .hsl{transform:translateX(100%)}
+.hyn[data-i="-1"] .hsl{opacity:0;transform:scale(.55)}
+.hyn.bad[data-i="0"] .hsl{background:color-mix(in srgb,var(--rd) 12%,var(--cd))}
+.hyn.good[data-i="0"] .hsl{background:color-mix(in srgb,var(--pr) 12%,var(--cd))}
+.hyn.tgl[data-i="0"] .hsl{background:color-mix(in srgb,var(--rd) 12%,var(--cd))}
+.hyn.tgl[data-i="1"] .hsl{background:color-mix(in srgb,var(--pr) 12%,var(--cd))}
+.hyn button,.hyn button.on,.hyn button.on.y,.hyn button.on.n,.hyn.tgl button.on.y{background:none!important;box-shadow:none!important}
+.hyn button{transition:color .26s ease,transform .2s ease}
+.hyn button:active{transform:scale(.94)}
+.hyn.bad button.on.y{color:var(--rd)}
+.hyn.good button.on.y{color:color-mix(in srgb,var(--pr) 80%,var(--tx))}
+.hyn button.on.n{color:var(--tx)}
+.hyn.tgl button.on.y{color:var(--tx)}
+.nomo .hyn .hsl{transition:none}
+
+/* ---- reminder and provider pickers look like every other picker ---- */
+.sxs.rmn{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sxs.rmn button{flex-direction:column;gap:3px;padding:9px 4px;font-size:11.5px;line-height:1.2;text-align:center}
+.sxs.rmn .rne{font-size:17px;line-height:1}
+#aiPs button span:first-child{font-size:16px}
+
+/* ---- swiping between days ---- */
+@keyframes slx2{from{opacity:0;transform:translate3d(var(--dx,0px),0,0)}}
+#app.sl{animation:slx2 .32s cubic-bezier(.17,.84,.27,1) both}
+
+/* ---- landscape: shorter bars, shorter sheets, nothing clipped ---- */
+@media (orientation:landscape) and (max-height:560px){
+ main{padding:8px 18px}
+ header{padding:4px 12px 4px}.stw{height:38px}.ttl{height:38px;font-size:19px!important}
+ .stw .dy{width:34px;height:34px;border-radius:10px}.stw .dy b{font-size:13.5px}
+ nav button{height:44px!important}nav .ni{width:46px;height:22px;border-radius:11px}
+ nav .ni svg{width:17px!important;height:17px!important}nav .nl{font-size:9.5px!important}
+ #ib,#hb{bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+ #ib{padding-top:10px}
+ .hero2{gap:12px}.hero2 .ring{width:62px}.hero2 .ring .big{font-size:18px!important}
+ .hsum{font-size:12px}.mq4{margin-top:8px}
+ .ring{width:96px}
+ body.kb{padding-bottom:30vh!important}
+ .tpw,.tcol{height:150px}.tpw .tpb{top:53px}.tcol{padding:53px 0}
+ .dlgb,.dlgb.kbb,#msh .mpp{max-height:92vh;overflow-y:auto}
+ #dp .dpc,#msh .dpc,#tp .tpc{max-height:94vh;overflow-y:auto;overscroll-behavior:contain}
+ #calw .cal{top:calc(env(safe-area-inset-top,0px) + 48px);max-height:calc(100vh - 62px)}
+ #calw .cal .cd{height:28px;font-size:13px}
+ #dp .cg .cd{height:30px}
+ .hwd button{max-height:30px}
+ .wlf{grid-template-columns:1fr 1fr}#wl{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+ #wl h1.wlm{font-size:34px}#wl .wlf>div{padding:8px 10px}#wl .wlg,#sp .wlg{width:58px;height:58px}
+ #sp .spt{font-size:17px;margin-top:14px}
+ #ob .obw{padding:14px 20px 18px}#ob h1{font-size:21px;margin:10px 0 4px}
+ .thm button{padding:8px 4px!important}
+}
+@media (orientation:landscape) and (max-height:430px){
+ .hero2 .ring{width:54px}.mq .mql{font-size:10px}
+ .tpw,.tcol{height:106px}.tpw .tpb{top:31px}.tcol{padding:31px 0}
+}

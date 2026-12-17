@@ -1,0 +1,30 @@
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../fonts/baloo-2-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../fonts/baloo-2-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../fonts/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Nunito';font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:'Nunito';font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+:root{--bg:#f2f6ea;--cd:#fff;--tx:#17301f;--mu:#61776a;--ln:#e4ecdc;--ac:#2e9d5b;--ac2:#5fb04a;--pr:#2e9d5b;--cb:#e3a21f;--ft:#ff6b4a;--rd:#d0544a;--sf:#e4ecdc;--input-focus:#2e9d5b;--sun:#ffd23f;--forest:#12513a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f17;--cd:#17301f;--tx:#eaf3e6;--mu:#9bb3a3;--ln:#27442f;--ac:#5fc483;--ac2:#2e9d5b;--sf:#1c3826;--input-focus:#5fc483}}
+:root[data-theme="dark"]{--bg:#0f1f17;--cd:#17301f;--tx:#eaf3e6;--mu:#9bb3a3;--ln:#27442f;--ac:#5fc483;--ac2:#2e9d5b;--sf:#1c3826;--input-focus:#5fc483}
+body,button,input,select,textarea{font-family:'Nunito',system-ui,sans-serif;font-weight:600}
+body{background:var(--bg)}
+h1,h2,h3,.big,.ttl,.spn,.dy b,.stats b,#calw .cal .dph span,.ring b{font-family:'Baloo 2','Nunito',sans-serif;font-weight:800;letter-spacing:0}
+h2,.ttl,label,nav button,#calw .cal .dph b{text-transform:none;letter-spacing:0;font-weight:800}
+h2{font-size:17px;color:var(--tx)}.ttl{font-size:20px;color:var(--tx)}label{font-size:13px}
+main .card{background:var(--cd);border:0;border-radius:24px;padding:16px;margin-bottom:12px}
+main .card:has(.ring){background:var(--forest);color:#fff;border-radius:30px;--tx:#fff;--mu:#c3d8cb;--ln:#1d6a50;--sf:#1d6a50;--ac:#ffd23f}
+button{background:var(--ac);box-shadow:none;font-weight:800}
+.sb #add,#hnew{background:var(--forest);color:#fff}
+.sb,.sub{background:var(--cd);border-color:var(--ln)}.sub button.on{background:var(--sun);color:#17301f}
+nav{background:var(--cd);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav button{background:none;font-size:11px}nav button.on{color:var(--ac)}
+.dy.sel,#calw .cal .cd.sel{background:var(--sun);border-color:var(--sun);color:#17301f;box-shadow:none}
+.dy.sel b,.dy.sel span,#calw .cal .cd.sel u{color:#17301f}
+.bar{height:8px}.spn{color:var(--tx)}

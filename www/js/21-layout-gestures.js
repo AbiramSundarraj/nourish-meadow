@@ -1,0 +1,113 @@
+/* Nourish · Scroll reveal, bottom-bar spacing, calendar and day-swipe gestures */
+/* scroll reveal: hide only what is below the fold at render time, reveal on entry via IntersectionObserver */
+/* habit edit: the card grows/shrinks to its new height, and the form fields cascade in */
+function morphCard(el,h0,cascade){if(!el||!AN||!el.animate)return;const h1=el.offsetHeight;
+ el.classList.remove('rv');
+ if(h0&&Math.abs(h1-h0)>3){el.style.overflow='hidden';const a=el.animate([{height:h0+'px'},{height:h1+'px'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});a.onfinish=a.oncancel=()=>{el.style.overflow=''}}
+ el.animate([{opacity:.4,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});
+ if(cascade)Array.from(el.children).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,delay:90+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+ else{const d=el.querySelector('.bar i');if(d)d.animate([{width:'0%'},{width:getComputedStyle(d).width}],{duration:600,delay:120,easing:'cubic-bezier(.2,.7,.2,1)'})}}
+/* the page ends right where the fixed bottom controls begin, so the last thing you can scroll to (the quote) sits just above them */
+/* target weight editor: folds between nothing and its real height, timed like the calorie card */
+function twFold(open,after){const e=document.getElementById('twe');if(!e)return;
+ const snap=()=>{const c=getComputedStyle(e);return{height:e.offsetHeight+'px',maxHeight:e.offsetHeight+'px',marginTop:c.marginTop,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,opacity:c.opacity,visibility:'visible'}};
+ const shut={height:'0px',maxHeight:'0px',marginTop:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0,visibility:'visible'};
+ const from=e.classList.contains('open')||twFold.a?snap():shut;
+ if(twFold.a){twFold.a.onfinish=null;twFold.a.cancel();twFold.a=null}
+ if(open){fitWeight.off=false;fitWeight()}
+ e.classList.toggle('open',open);
+ const done=()=>{twFold.a=null;fitWeight.off=false;if(after)after();else padSync();
+  if(open){const x=document.getElementById('twe');if(x)x.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+ if(!AN||!e.animate){done();return}
+ const to=open?snap():shut;if(open)to.opacity=1;
+ fitWeight.off=true;
+ twFold.a=e.animate([from,to],{duration:660,easing:'cubic-bezier(.33,.86,.3,1)'});twFold.a.onfinish=done}
+/* Weight tab and the Settings menu: shrink just enough to sit on one screen, then pin it so it cannot drift. A very
+   short screen, or the open target editor, scrolls as usual. */
+function fitWeight(){if(fitWeight.off)return;const R=document.documentElement,a=document.getElementById('app'),nv=document.querySelector('nav');
+ R.classList.remove('wfix');if(!a)return;a.style.zoom='';
+ const pin=tab==='weight'?!twOpen:tab==='profile'&&!sec&&!!S.profile;
+ if(!pin||calOpen||!nv||!a.lastElementChild)return;
+ scrollTo(0,0);const top=a.firstElementChild.getBoundingClientRect().top,need=a.lastElementChild.getBoundingClientRect().bottom-top,
+  z=Math.min(1,(innerHeight-nv.offsetHeight-8-top)/need);
+ if(!(z>=.8))return;if(z<1)a.style.zoom=z;R.classList.add('wfix')}
+addEventListener('resize',()=>{if(tab==='weight')gSync()});
+/* Settings fills in some notes after it is drawn (widget status, sync message): refit once those have settled */
+{let raf=0;const a=document.getElementById('app');if(a&&window.ResizeObserver)new ResizeObserver(()=>{if(tab!=='profile'||sec||fitWeight.off)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const z=a.style.zoom,w=document.documentElement.classList.contains('wfix');fitWeight();if(a.style.zoom!==z||w!==document.documentElement.classList.contains('wfix'))padSync()})}).observe(a)}
+function padSync(){fitWeight();const vis=e=>!!e&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0;let top=innerHeight;
+ /* resting position: ignore the slide-away offset of the bottom controls, even mid-animation */
+ const ty=e=>{const t=getComputedStyle(e).transform;return t&&t!=='none'?new DOMMatrix(t).m42:0},rt=(e,box=e)=>e.getBoundingClientRect().top-ty(box);
+ const ib=document.getElementById('ib');if(vis(ib))[...ib.children].forEach(c=>{if(!c.hidden&&c.offsetHeight&&getComputedStyle(c).display!=='none'){top=Math.min(top,rt(c,ib))}});
+ const hbe=document.getElementById('hb'),hb=document.querySelector('#hb button');if(vis(hbe)&&hb)top=Math.min(top,rt(hb,hbe));
+ const nv=document.querySelector('nav'),nt=vis(nv)?rt(nv):innerHeight;top=Math.min(top,nt);
+ document.documentElement.style.setProperty('--dkh',Math.max(0,Math.ceil(innerHeight-top))+16+'px');
+ let pb=Math.max(0,Math.round(innerHeight-top+10));const hide=vis(nv)||(vis(ib)&&tab==='today')||vis(document.getElementById('hb'));
+ if(hide){const a=document.getElementById('app');let bot=0;if(a)[...a.children].forEach(c=>{const r=c.getBoundingClientRect();if(r.height)bot=Math.max(bot,r.bottom+scrollY)});
+  /* the menu slides away together with the bars, so the page ends just above the screen edge */
+  const small=16;if(bot+small-innerHeight>110)pb=small}
+ /* too short to end at the screen edge: the bars stay put, so no empty space opens where they were */
+ padSync.keep=pb>16;
+ document.documentElement.style.setProperty('--pb',pb+'px')}
+addEventListener('resize',()=>{if(!document.body.classList.contains('kb'))padSync()});
+/* food input bar and bottom menu: crossing a small scroll distance folds or unfolds them in one timed transition,
+   with the same timing as the calorie card, whatever the scroll speed. --ibp is 0 (shown) or 1 (away).
+   body.ibh means "fully away": it drives pointer-events and the system navigation-bar colour, so it is set
+   only once the move has finished. */
+let ibReset=()=>{};
+/* window.fUp: the finger last pushed the page onward. A fast flick can end with the page shortening or bouncing,
+   which moves scrollY backwards on its own; that must not reopen the bars or the calorie card. */
+{let py=0;addEventListener('touchstart',e=>{py=e.touches[0].clientY;window.fUp=false},{passive:true});
+ addEventListener('touchmove',e=>{const y=e.touches[0].clientY;if(Math.abs(y-py)<4)return;window.fUp=y<py;py=y},{passive:true})}
+{let rq=0,ly=scrollY,done=0,dir=0,moved=0,lt=0;const B=document.body,R=document.documentElement;
+ const get=()=>parseFloat(R.style.getPropertyValue('--ibp'))||0;
+ const hid=v=>{if(B.classList.contains('ibh')!==v)B.classList.toggle('ibh',v)};
+ const go=to=>{if(get()===to&&(to===1||!B.classList.contains('ibh')))return;clearTimeout(done);R.style.setProperty('--ibp',to);navFade(to);
+  if(to)done=setTimeout(()=>hid(true),660);else hid(false)};
+ ibReset=()=>{moved=0;go(0)};
+ const ibRun=()=>{rq=0;const y=scrollY,dy=y-ly;ly=y;
+  const busy=B.classList.contains('touring')||B.classList.contains('kb')||(document.activeElement&&document.activeElement.id==='ft');
+  if(busy||y<40||padSync.keep){ibReset();return}
+  if(dy===0||(dy<0&&window.fUp))return;
+  const now=Date.now();
+  /* distance counts per direction, across short pauses, so a slow scroll adds up like a fast one */
+  if((dy>0)!==(dir>0)||now-lt>1500)moved=0;dir=dy;lt=now;moved+=Math.abs(dy);
+  if(moved>=12)go(dy>0?1:0)};
+ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(ibRun)},{passive:true});
+ let was=false;new MutationObserver(()=>{const h=B.classList.contains('ibh')&&!B.classList.contains('kb');if(h!==was){was=h;applyTheme(true)}}).observe(B,{attributes:true,attributeFilter:['class']})}
+/* swipe left = next day, swipe right = previous day (not on journal cards, which swipe to delete, or on charts and inputs) */
+const calTab=()=>!(tab==='profile'||(tab==='today'&&sub==='trends')||(tab==='habits'&&hd));
+function calMonth(n){const d=new Date(calY,calMo+n,1);calY=d.getFullYear();calMo=d.getMonth();calDir=n;render()}
+function openCal(){if(calOpen||!calTab())return;calOpen=true;const d=new Date(day+'T12:00:00');calY=d.getFullYear();calMo=d.getMonth();render()}
+function closeCalAnim(){if(!calOpen||closeCalAnim.b)return;const w=document.getElementById('calw');
+ if(AN&&w&&w.firstChild){closeCalAnim.b=1;w.classList.add('out');setTimeout(()=>{closeCalAnim.b=0;w.classList.remove('out');calOpen=false;render()},270)}else{calOpen=false;render()}}
+/* push the open calendar back up to put it away, the same gesture that pulled it down */
+{let cx=0,cy=0,ct=0,on=false;
+ document.addEventListener('touchstart',e=>{on=false;if(!calOpen||e.touches.length!==1||document.querySelector('.dlg,.plsh'))return;const t=e.target;
+  if(t.closest&&t.closest('button,input,select'))return;on=true;cx=e.touches[0].clientX;cy=e.touches[0].clientY;ct=Date.now()},{passive:true});
+ document.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-cx,dy=t.clientY-cy;
+  if(Date.now()-ct>700)return;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){calMonth(dx<0?1:-1);return}
+  if(dy<-55)closeCalAnim()},{passive:true})}
+let swB=false;
+function slideDay(dir){const a=document.getElementById('app'),nd=shift(day,dir);
+ if(nd>shift(todayS,7))return;
+ const go=()=>{day=nd;wopen=false;slDir=dir;render()};
+ if(!AN||!a.animate||swB)return go();
+ swB=true;const an=a.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d('+(-dir*40)+'px,0,0)'}],{duration:160,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+ const fin=()=>{swB=false;try{an.cancel()}catch(e){}go()};an.onfinish=fin;an.oncancel=()=>{swB=false};setTimeout(()=>{if(swB)fin()},320)}
+{let sx=0,sy=0,st=0,ok=false,pullTop=false;
+ document.addEventListener('touchstart',e=>{ok=false;if(e.touches.length!==1)return;const t=e.target;
+  if(!((tab==='today'&&sub==='log')||tab==='weight'||tab==='health'||(tab==='habits'&&!hd&&!hf)))return;
+  if(t.closest&&t.closest('#tour,#wsv,.tch,.hpc,input,textarea,select,.strip,#ib,nav,#hb,#msh,#hpop,#dp,#lt,.dlg,.plsh,#calw,.editing,#ut,header,#sp,#wl,#ob'))return;
+  if(DP||ed||calOpen||isF(document.activeElement)||document.querySelector('.dlg,.plsh'))return;ok=true;pullTop=scrollY<=2;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+ document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  /* pull down from the top of the Calorie page: open the calendar */
+  if(calTab()&&pullTop&&scrollY<=2&&dy>80&&Math.abs(dx)<dy*.6){openCal();return}
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||Date.now()-st>700)return;
+  slideDay(dx<0?1:-1)},{passive:true})}
+function gSync(){document.body.dataset.tab=tab;padSync();
+ /* re-renders (an AI result, a save) keep the bars where they are; a new tab, or a page too short or too
+    close to the top to scroll them back, brings them back */
+ if(gSync.t!==tab+'/'+sub||padSync.keep||scrollY<40){gSync.t=tab+'/'+sub;ibReset()}
+ const m=document.getElementById('app');if(m)m.style.minHeight='';const hb=Math.round(document.querySelector('header').getBoundingClientRect().bottom);document.documentElement.style.setProperty('--hb',hb+'px');dockSync()}
+{const _r=render;render=function(f){_r(f);gSync();obSync();if(document.getElementById('tour'))trResize()}}

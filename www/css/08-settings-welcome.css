@@ -1,0 +1,238 @@
+/* Nourish · Flat Settings page and the welcome screen */
+/* =====================================================================
+   v12: a flat account-style Settings page, and a welcome screen that
+   introduces the app one card at a time. Both follow the same rules as
+   the rest of the app: hairlines instead of boxes, one column, calm
+   colour, and nothing bolder than it needs to be.
+   ===================================================================== */
+/* ---- Settings: who you are, then a plain list of rows ---- */
+.acch{display:flex;align-items:center;gap:16px;padding:14px 4px 22px}
+.acav{flex:none;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-size:24px;font-weight:700;letter-spacing:.02em}
+.acnm{min-width:0;display:block}
+.acnm b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.acnm>span{display:block;margin-top:3px;font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist{display:block;border-top:1px solid var(--ln)}
+.srow{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:17px 4px;text-align:left;
+ background:none;color:var(--tx);border:0;border-bottom:1px solid var(--ln);border-radius:0;box-shadow:none;
+ font:inherit;font-weight:400;letter-spacing:0;transition:background .2s}
+.srow:active{transform:none;background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.srow:disabled{opacity:.5}
+.sic{flex:none;width:24px;height:24px;color:var(--tx)}
+.sic svg{width:24px;height:24px;display:block}
+.stx{flex:1;min-width:0}
+.stx b{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.stx>span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--mu);overflow-wrap:anywhere}
+.sch{flex:none;width:20px;height:20px;color:var(--mu)}
+.sch svg{width:20px;height:20px;display:block}
+.srow .sgv{flex:none;display:flex;align-items:center}
+#app>.slist,#app>.acch,#app>.acft{margin-left:calc(0px - var(--gpull));margin-right:calc(0px - var(--gpull))}
+body[data-tab=profile] #sy{margin:10px 4px 0;font-size:12px}
+.acft{padding:30px 4px 6px;text-align:center}
+.acft #ver{font-size:12.5px;color:var(--mu)}
+.acft .acl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--mu);font-size:14px;font-weight:600}
+.acft .acl svg{width:22px;height:22px;border-radius:7px;flex:none}
+@media (max-width:360px){.acav{width:58px;height:58px;font-size:21px}.acnm b{font-size:17.5px}
+ .srow{gap:13px;padding:15px 2px}.stx b{font-size:15px}}
+
+/* ---- Welcome: a greeting, a card at a time, then one clear way in ---- */
+#ob .obw.wel{display:block;padding:16px 18px 34px}
+#ob .welh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:6px 2px 20px}
+#ob .welh h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+#ob .welh p{margin:4px 0 0;font-size:14.5px;line-height:1.4;color:var(--mu)}
+#ob .wela svg{width:40px;height:40px;border-radius:12px;display:block;flex:none}
+.welc{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--cd)}
+.wels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+ scrollbar-width:none;-ms-overflow-style:none}
+.wels::-webkit-scrollbar{display:none}
+.welt{flex:0 0 100%;min-width:100%;scroll-snap-align:start}
+.weli{line-height:0}
+.weli svg{width:100%;height:auto;display:block}
+.welt b{display:block;padding:18px 16px 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.welt>span{display:block;padding:7px 16px 20px;font-size:14.5px;line-height:1.45;color:var(--mu);text-wrap:pretty}
+.weld{display:flex;justify-content:center;gap:9px;padding:20px 0 22px}
+.wdt{width:7px;height:7px;min-width:0;padding:0;border-radius:50%;background:var(--ln);box-shadow:none;
+ transition:background .25s,transform .25s}
+.wdt.on{background:var(--ac);transform:scale(1.3)}
+#ob .wel .gbtn{display:flex;width:100%;max-width:none;height:52px;border-radius:26px;font-size:15.5px}
+#ob .wel .wlk{display:block;width:100%;margin:14px 0 0;padding:8px;background:none;box-shadow:none;
+ color:var(--ac);font-size:15px;font-weight:600}
+#ob .wel .wlk:disabled{opacity:.4}
+#ob .wel #obsy{text-align:center;margin-top:10px;font-size:12px;min-height:0;line-height:1.4}
+.welm{margin:16px 0 0;text-align:center;font-size:13px;line-height:1.45;color:var(--mu)}
+.welm b{color:var(--tx);font-weight:600}
+.welp{margin-top:24px;padding:20px 18px;border-radius:18px;text-align:center;background:color-mix(in srgb,var(--ac) 9%,var(--cd))}
+.welpi{display:block;font-size:26px;line-height:1.2}
+.welp h2{margin:8px 0 6px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--tx)}
+.welp p{margin:0;font-size:14px;line-height:1.55;color:var(--tx);text-wrap:pretty}
+.welp small{display:block;margin-top:12px;font-size:12px;line-height:1.5;color:var(--mu);text-wrap:pretty}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .weli{filter:saturate(.74) brightness(.84)}}
+:root[data-theme=dark] .weli{filter:saturate(.74) brightness(.84)}
+@media (max-width:360px){#ob .welh h1{font-size:25px}#ob .obw.wel{padding:14px 14px 28px}
+ .welt b{font-size:17.5px;padding-top:15px}.welt>span{font-size:13.5px}}
+@media (orientation:landscape) and (max-height:560px){
+ #ob .welh{padding-bottom:12px}#ob .welh h1{font-size:23px}
+ .weld{padding:14px 0 16px}#ob .wel .gbtn{height:46px}
+ }
+@media (prefers-reduced-motion:reduce){.wdt{transition:none}}
+
+/* ---- Health pattern rows: touching a small box shows that day's answer without moving anything ----
+   The readout used to start empty and grow a line of text on touch (baseline-aligned, free to wrap),
+   which nudged the row's height. Header and readout now have one fixed height and never wrap. */
+.hpt{height:18px;align-items:center}
+.hpt>.mu{line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpv{height:18px;min-height:18px;line-height:18px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;align-items:center}
+.hpc i{-webkit-tap-highlight-color:transparent;user-select:none}
+
+/* ---- journal meal headings (Breakfast, Lunch, Snacks...) use the plan pop-up's type: the app's own sans-serif, small caps-style labels ---- */
+.mlh>span.mlt{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);line-height:1.3}
+.mlh>.mlt .mle0{font-size:13px;margin-right:7px;letter-spacing:0}
+.mlh.mlu>span.mlt{color:var(--rd)}
+.mlh>.mlt .unh{text-transform:none;letter-spacing:0;margin-left:8px}
+
+/* ---- "Show all plans": the same card pop-up as the plan editor, still sliding in from the right ----
+   --plh is the one height shared by "Plan for the day", the all-plans list and an opened plan, so the card never
+   changes size when moving between them. */
+:root{--plh:88dvh}
+.plsh{justify-content:center;align-items:center;padding:24px calc(24px + env(safe-area-inset-right,0px)) 24px calc(24px + env(safe-area-inset-left,0px))}
+.plsh .plshp{width:100%;max-width:340px;height:var(--plh);max-height:var(--plh);border-radius:18px;overflow:hidden;padding-right:0;
+ box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateX(calc(50vw + 100%))}
+.plsh.open .plshp{transform:none}
+.plsh.out .plshp{transform:translateX(calc(50vw + 100%))}
+.plsh .plshh{padding:16px 16px 10px;border-bottom:0}
+.plsh .plshh h2{font-size:12px}
+.plsh .plshc{padding:2px 16px 18px}
+
+/* ---- food names in the journal: name 13, quantity 11, time 10 ---- */
+.en{font-size:13px}
+.en .mu{font-size:11px}
+.en .tmi{font-size:10px}
+
+/* ---- log-out confirmation ---- */
+.lgw{margin:4px 0 0;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--rd) 9%,transparent);color:var(--tx);font-size:12.5px;line-height:1.5}
+.lgw b{display:block;color:var(--rd);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.lgr{display:flex;gap:10px;margin-top:16px}
+.lgr button{flex:1;padding:11px 8px;border-radius:12px;font-size:14px;font-weight:600}
+.lgc{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+.lgo{background:var(--sf);color:var(--tx);box-shadow:none;transition:background-color .35s ease,color .35s ease,transform .15s}
+.lgo.arm{background:var(--rd);color:#fff}
+body.nomo .lgo{transition:none}
+
+/* ---- sign-in log (App settings) ---- */
+.gll{margin:4px 0 8px;font-size:12px;line-height:1.5;color:var(--mu)}
+.glr{padding:6px 0;border-top:1px solid var(--ln);overflow-wrap:anywhere}
+.glr span{display:block;font-size:10.5px;letter-spacing:.04em;opacity:.8}
+
+/* ---- lock screen: name, who you are, one button ---- */
+/* start / lock screen: brand on top, who is signed in in the middle, one big sign-in button at the bottom */
+#lk{align-items:stretch;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px calc(env(safe-area-inset-bottom,0px) + 28px);
+ /* flat at the top and bottom edges, so the status and navigation bars (the page colour) blend in like on the splash */
+ background:radial-gradient(closest-side at 50% 42%,color-mix(in srgb,var(--ac) 16%,transparent),transparent) center/140% 70% no-repeat,var(--bg)}
+#lk .lkc{width:100%;max-width:380px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0}
+#lk .lkl{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;font-size:24px;font-weight:700;letter-spacing:.01em}
+#lk .lkl i{display:block;width:64px;height:64px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 32%,transparent)}
+#lk .lkl svg{width:100%;height:100%;color:inherit;animation:none;display:block}
+#lk .lkm{display:flex;flex-direction:column;align-items:center;width:100%}
+#lk .lkring{padding:0}
+#lk .lkav{width:116px;height:116px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:color-mix(in srgb,var(--ac) 14%,var(--bg));color:var(--ac);font-size:40px;font-weight:600;letter-spacing:.02em;border:0}
+#lk .lkav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#lk .lkhi{margin-top:22px;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mu)}
+#lk h1{font-size:28px;font-weight:700;letter-spacing:-.01em;margin:6px 0 4px;max-width:100%;overflow-wrap:anywhere}
+#lk .lkem{font-size:14px;color:var(--mu);min-height:20px;margin:0;overflow-wrap:anywhere}
+#lk .lkf{width:100%;display:flex;flex-direction:column;align-items:center}
+#lk .lkb{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 20px;border-radius:20px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#6a5ccf,#8a7ce6);color:#fff;box-shadow:0 12px 28px color-mix(in srgb,var(--ac) 34%,transparent)}
+#lk .lkb svg{width:24px;height:24px;color:#fff;animation:none}
+#lk #lkt{min-height:18px;margin:12px 0 0;font-size:13px;color:var(--rd)}
+#lk .lkh{margin-top:6px;font-size:12px;color:var(--mu)}
+/* exit pop-up: Exit is the highlighted one */
+.exm{margin:6px 0 18px;font-size:14px;line-height:1.45;color:var(--mu)}
+.exc,.exo{flex:1;padding:11px 8px;border-radius:12px;font-size:14px;font-weight:600}
+.exc{background:var(--sf);color:var(--tx);box-shadow:none}
+.exo{background:var(--ac);color:#fff;box-shadow:none}
+
+/* App settings: AI lookup and Sign-in log fold away; no section headings */
+.sdd{margin:14px 0 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.sdd>summary{display:flex;align-items:center;gap:10px;padding:13px 2px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.sdd>summary::-webkit-details-marker{display:none}
+.sdd>summary b{flex:1;font-size:15px;font-weight:500}
+.sdd>summary span{font-size:12.5px;color:var(--mu)}
+.sdd>summary::after{content:"";width:7px;height:7px;border-right:1.6px solid var(--mu);border-bottom:1.6px solid var(--mu);transform:rotate(45deg);margin:0 4px 3px 2px;transition:transform .2s}
+.sdd[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+.sdd>.sgl{border-top:1px solid var(--ln);border-bottom:0}
+.sdd>.gll{margin:0;padding:10px 2px 12px;border-top:1px solid var(--ln)}
+
+/* Theme: compact segmented toggle beside the label, same look as the Today / Trends switch */
+.tgs{display:inline-grid;grid-template-columns:repeat(3,auto);background:var(--sf);border-radius:12px;padding:3px}
+.tgs button{background:none;color:var(--mu);box-shadow:none;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:500;transition:color .2s,background .2s}
+.tgs button.on{background:var(--ac);color:#fff;box-shadow:none!important}
+
+
+/* icon at the left of every App settings option */
+.sgt.hi{display:flex;align-items:center;gap:16px}
+.sgt.hi>.sx{flex:1;min-width:0}
+.sgr .sgt.hi>em.sic,.sdd>summary>em.sic{flex:none;width:24px;height:24px;color:var(--tx);font-style:normal;display:block;margin:0}
+.sgr .sgt.hi>em.sic svg,.sdd>summary>em.sic svg{width:24px;height:24px;display:block}
+.sdd>summary{gap:16px}
+.sdd>summary>em.sic{margin-right:0}
+
+/* startup + lock screens: small logo with the name typed out to its right */
+#sp .spr,#lk .lkl{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px}
+#sp .spr .wlg{width:48px;height:48px;border-radius:14px;box-shadow:0 6px 16px rgba(65,54,128,.32)}
+#sp .spr .wlg svg{border-radius:14px}
+#lk .lkl{gap:12px;font-size:26px}
+#lk .lkl i:first-child{width:44px;height:44px;border-radius:14px;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 30%,transparent)}
+.spn{position:relative;display:inline-block;font-family:"Quicksand",ui-rounded,"Nunito","SF Pro Rounded",system-ui,sans-serif;font-size:34px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--ac);text-align:left}
+#lk .spn{font-size:28px;color:var(--tx)}
+@keyframes spc{50%{opacity:0}}
+#sp .spt{margin-top:30px}
+/* AI lookup and Sign-in log: no lines above and below the fold-away rows */
+.sdd{border-top:0;border-bottom:0}
+
+/* tagline under the logo */
+#lk .lkl{flex-wrap:wrap;row-gap:8px}
+.tgl{flex-basis:100%;margin-top:10px;font-size:14px;font-weight:500;line-height:1.4;text-align:center;color:var(--mu)}
+#lk .tgl{margin-top:0}
+/* the lock covers instantly, without a fade that would let the app show through */
+#lk.show{transition:none}
+/* target weight editor: the fold itself is animated in twFold() from the card's real height */
+.wxed{display:block;overflow:hidden;max-height:0;margin-top:0;visibility:hidden}
+.wxed.open{max-height:none;margin-top:12px;visibility:visible}
+/* BMI scale: one continuous straight line, no separate pills */
+.wxg{gap:0}
+.wxg i{border-radius:0}
+/* All plans: preparation notes */
+.plprep{display:block;margin:12px 0}
+.plprep textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;resize:vertical}
+.plmeta{white-space:pre-wrap;overflow-wrap:anywhere}
+/* All plans: wider panel */
+.plsh{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+.plsh .plshp{max-width:480px}
+/* Weight tab pinned */
+html.wfix,html.wfix body{overflow:hidden!important;overscroll-behavior:none}
+/* Exit and Log out carry the gradient; Cancel stays plain in both pop-ups */
+.dlgb .exo,.dlgb .lgo{background:var(--ac);color:#fff;box-shadow:none}
+.dlgb .lgo.arm{background:var(--rd)}
+.dlgb .lgc{background:var(--sf);color:var(--tx);box-shadow:none}
+/* pop-up headings: normal case and black (light text in dark mode, where black would not show) */
+.dlg .dlgb h2{text-transform:none;letter-spacing:0;font-size:17px;font-weight:600;color:#000}
+:root[data-theme="dark"] .dlg .dlgb h2{color:var(--tx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dlg .dlgb h2{color:var(--tx)}}
+/* startup screen: picture and name */
+#sp .spu{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;font-size:18px}
+#sp .spu+.spt{margin-top:12px}
+#sp .spav{width:88px;height:88px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ac) 14%,var(--bg));color:var(--ac);font-size:30px;font-weight:600}
+#sp .spav img{width:100%;height:100%;object-fit:cover}
+/* Plan for the day: same width as the All plans panel */
+#plandlg.dlg{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+#plandlg .dlgb{max-width:480px;height:var(--plh);max-height:var(--plh)}
+/* Food search / compare pop-up: same width and height as the Plan pop-up */
+#fsdlg.dlg{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+#fsdlg .dlgb{max-width:480px;height:var(--plh);max-height:var(--plh);overflow-x:hidden;overflow-y:auto}
+
+/* welcome screen: why sign in */
+.welj{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln);text-align:center}
+.welj h2{margin:0;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--tx)}
+.welj p{margin:4px 0 14px;font-size:12.5px;line-height:1.45;color:var(--mu)}
+.welf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px;color:var(--mu)}
+.welf i{display:block;margin-bottom:4px;font-size:20px;font-style:normal}
+@media (max-height:640px){.welj p{display:none}.welj{margin-top:8px;padding-top:10px}}

@@ -1,0 +1,207 @@
+/* Nourish · Settings revamp, pill theme buttons, macro headings, calorie warning colour, "Widget Added" */
+
+/* ---- calorie warning colour: yellow for the +400 to -100 kcal band (see balCol in js/07-journal.js) ---- */
+:root{--wn:#c98a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wn:#f2c14e}}
+:root[data-theme="dark"]{--wn:#f2c14e}
+
+/* ---- macro headings (Protein, Carbs, Fat...) are black; the figures under them are untouched.
+   Light text in dark mode, where black would not show ---- */
+.mq .mql{color:#000}
+:root[data-theme="dark"] .mq .mql{color:var(--tx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mq .mql{color:var(--tx)}}
+
+/* ---- theme: pill-shaped buttons in a pill-shaped track ----
+   The track sits on the row's centre line (the shared .tgs rule used to push it 16px down, so it sat lower than the
+   "Theme" label). Three equal columns, and one highlight pill that slides to the chosen option. */
+#thm{position:relative;display:inline-grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0;padding:3px;border-radius:999px;align-self:center}
+#thm button{position:relative;z-index:1;min-width:54px;padding:7px 14px;border-radius:999px;text-align:center;line-height:1.2;background:none;transition:color .3s ease}
+#thm button.on{background:none;color:#fff}
+#thm .tgi{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px - 4px) / 3);border-radius:999px;background:var(--ac);
+  transform:translateX(calc(var(--i,0) * (100% + 2px)));transition:transform .38s cubic-bezier(.3,.8,.25,1)}
+
+/* ---- Goal and Pace (three options): the highlight slides from one option to the next ---- */
+.pkw .opts.c3{position:relative;--g:6px}
+.pkw .opts.c3::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:calc((100% - 2 * var(--g)) / 3);border-radius:10px;
+  background:color-mix(in srgb,var(--ac) 11%,var(--bg));box-shadow:inset 0 0 0 1.5px var(--ac);
+  transform:translateX(calc(var(--i,0) * (100% + var(--g))));transition:transform .38s cubic-bezier(.3,.8,.25,1)}
+.pkw .opts.c3>.op{position:relative;z-index:1}
+.pkw .opts.c3>.op.on{background:none!important;border-color:transparent!important}
+.pkw .opts.c3>.op b{transition:color .3s ease}
+.pkw .opts.c3>.op.v::after{content:"";position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--ac);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.pkw .opts.c3>.op.v.on::after{opacity:1;transform:none}
+/* the page-wide colour cross-fade used while the theme changes (.thx) would cancel the slide: keep both */
+.thx #thm .tgi{transition:transform .38s cubic-bezier(.3,.8,.25,1),background-color .35s ease!important}
+.thx #thm button{transition:color .3s ease!important}
+@media (prefers-reduced-motion:reduce){#thm .tgi,.pkw .opts.c3::before,.pkw .opts.c3>.op.v::after{transition:none}}
+body.nomo #thm .tgi,body.nomo .pkw .opts.c3::before{transition:none}
+
+/* ---- Settings: one rhythm for every group ----
+   Every group (the Profile row, App settings, the fold-away rows, Sign in) is the same thing: one hairline between
+   rows and nothing else (an outer line above and below each group used to double up with its neighbour's), with a
+   fixed gap (--gap) between groups. Rows share one height, one inset and one icon column, and
+   every group is pulled out by the same amount, so icons, titles and the controls on the right line up all the way down. */
+body[data-tab=profile]{--sp:14px;--rowh:56px;--gap:20px}
+body[data-tab=profile] #app>.slist,
+body[data-tab=profile] #app>.sgl,
+body[data-tab=profile] #app>.sdd{
+  margin-left:calc(0px - var(--gpull));margin-right:calc(0px - var(--gpull));margin-top:var(--gap);
+  border:0;background:none}
+body[data-tab=profile] #app>.acch+.slist{margin-top:0}
+body[data-tab=profile] #app>.sdd{margin-bottom:0}
+/* two fold-away rows in a row read as one list */
+body[data-tab=profile] #app>.sdd+.sdd{margin-top:0}
+body[data-tab=profile] #app>.slist+.slist{margin-top:var(--gap)}
+
+/* rows: hairline above every row but the first, none below */
+body[data-tab=profile] .srow{border-bottom:0;padding:8px var(--sp);min-height:var(--rowh);gap:16px}
+body[data-tab=profile] .srow+.srow{border-top:1px solid var(--ln)}
+body[data-tab=profile] .sgr{padding:10px var(--sp);min-height:var(--rowh);gap:12px;border-top:1px solid var(--ln)}
+body[data-tab=profile] .sgr:first-child{border-top:0}
+body[data-tab=profile] .sgr.col{padding:14px var(--sp)}
+body[data-tab=profile] .sdd>summary{padding:8px var(--sp);min-height:var(--rowh);gap:16px}
+body[data-tab=profile] .sgl{border:0}
+body[data-tab=profile] .sdd>.sgl{border-top:1px solid var(--ln);margin:0}
+body[data-tab=profile] .sdd>.gll{margin:0;padding:12px var(--sp) 14px;border-top:1px solid var(--ln)}
+body[data-tab=profile] .sdd>.sgn{padding:10px var(--sp) 14px}
+
+/* one type scale for titles and notes, whichever kind of row it is */
+body[data-tab=profile] .stx b,
+body[data-tab=profile] .sgr .sgt b,
+body[data-tab=profile] .sdd>summary b{font-size:16px;font-weight:500;line-height:1.3}
+body[data-tab=profile] .stx>span,
+body[data-tab=profile] .sgr .sgt span{margin-top:2px;font-size:12.5px;line-height:1.4}
+body[data-tab=profile] .sdd>summary span{font-size:12.5px}
+/* controls on the right sit on the same edge as the chevrons */
+body[data-tab=profile] .sgr>.sgv{gap:8px;justify-content:flex-end}
+body[data-tab=profile] .sch{margin-right:0}
+body[data-tab=profile] .sdd>summary::after{margin:0 4px 3px 2px}
+body[data-tab=profile] .sdd[open]>summary::after{margin:0 4px -3px 2px}
+
+/* header, account note and footer share the row inset */
+body[data-tab=profile] .acch{padding:14px var(--sp) 20px}
+body[data-tab=profile] #app>.acch{margin-left:calc(0px - var(--gpull));margin-right:calc(0px - var(--gpull))}
+body[data-tab=profile] #sy{margin:12px var(--sp) 0}
+body[data-tab=profile] .acft{padding:28px var(--sp) 8px}
+@media (max-width:360px){body[data-tab=profile]{--sp:12px;--rowh:52px;--gap:16px}}
+
+/* ---- "Widget Added" replaces the Add button once the widget is on the home screen ---- */
+.sgr .sv[hidden],.wgd[hidden]{display:none}
+.wgd{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1.2;color:var(--ac);white-space:nowrap}
+.wgd i{flex:none;width:6px;height:11px;margin:-2px 3px 0 1px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+
+/* ---- AI lookup and Sign-in log: dedicated pages, laid out like Profile ---- */
+body[data-tab=profile] #app>.sgl:first-child{margin-top:8px}
+body[data-tab=profile] .sgl>.gll{margin:0;padding:14px var(--sp)}
+body[data-tab=profile] #app>.sgn{padding:12px var(--sp) 0}
+body[data-tab=profile] .sgr.col .row.m{margin-top:12px}
+
+/* ---- first-run "Add the calorie widget" pop-up, and the Settings reminder after "Not now" ---- */
+.wgp{text-align:center}
+.wgp .wgi{width:48px;height:48px;margin:2px auto 10px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.wgp .wgi svg{width:26px;height:26px}
+.wgp h2{margin:0 0 6px}
+.wgp .wgx{margin:0 0 16px;font-size:14px;line-height:1.45;color:var(--mu);text-wrap:pretty}
+.wgp .wgb{justify-content:flex-end;gap:8px}
+.sgr.wrem .sgt span{color:var(--ac)}
+.sgr.wrem .sgt b::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 2px 8px;border-radius:50%;background:var(--ac)}
+
+/* ---- Settings: one continuous list, a line between every row, plain text except the user's name ---- */
+body[data-tab=profile]{--rowh:60px;--gap:0px}
+body[data-tab=profile] #app>.acch{width:calc(100% + 2 * var(--gpull));margin-top:0;margin-bottom:0;text-align:left;background:none;border:0;border-radius:0;box-shadow:none;color:var(--tx);padding:14px var(--sp)}
+body[data-tab=profile] #app>.acch~.slist,
+body[data-tab=profile] #app>.acch~.sgl{margin-top:0;border-top:1px solid var(--ln)}
+body[data-tab=profile] #app>.acch~.slist:has(+#sy),
+body[data-tab=profile] #app>.acch~.slist:has(+.acft){border-bottom:1px solid var(--ln)}
+/* backup status sits at the right end of the Delete backup row */
+body[data-tab=profile] .srow .sst{flex:none;max-width:48%;margin:0;font-size:12px;line-height:1.3;text-align:right;color:var(--mu);overflow-wrap:anywhere}
+body[data-tab=profile] .srow .sst:empty{display:none}
+body[data-tab=profile] .srow,body[data-tab=profile] .sgr:not(.col){padding:10px var(--sp);min-height:var(--rowh);gap:16px}
+body[data-tab=profile] #app,body[data-tab=profile] #app *{font-weight:400!important}
+body[data-tab=profile] #app .acnm b{font-weight:700!important;font-size:17px}
+body[data-tab=profile] .stx b,body[data-tab=profile] .sgr .sgt b{font-size:14px}
+body[data-tab=profile] .stx>span,body[data-tab=profile] .sgr .sgt span,body[data-tab=profile] .acnm>span{font-size:12.5px}
+body[data-tab=profile] #thm button,body[data-tab=profile] .sgr .sv,body[data-tab=profile] .wgd,body[data-tab=profile] .acft .acl{font-size:14px}
+.acav{position:relative;overflow:hidden}
+.acav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body[data-tab=profile] #app>.acch .acnm{flex:1}
+
+/* Delete backup: title and backup status share one straight line */
+body[data-tab=profile] .srow[data-one] .stx{flex:none}
+body[data-tab=profile] .srow[data-one] .stx b{white-space:nowrap}
+/* mirror image: same size, same line box and no margins, so the title and the status sit with equal space above and below */
+body[data-tab=profile] .srow[data-one] .stx b,
+body[data-tab=profile] .srow[data-one] #sy{display:block;margin:0;padding:0;font-size:14px;line-height:20px;align-self:center}
+body[data-tab=profile] .srow[data-one] .sst{flex:1;min-width:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* the lock cover is above every pop-up, so nothing shows through or over it */
+#lk{z-index:10001}
+
+/* backup status line: new words fade in */
+@keyframes syin{from{opacity:0}}
+#sy,#obsy{animation:syin .3s ease backwards}
+@media (prefers-reduced-motion:reduce){#sy,#obsy{animation:none}}
+
+/* meal total sits on the heading line, in the heading's own size and colour */
+.mlh>span.mlk{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mlh.mlu>span.mlk{color:var(--rd)}
+/* widget row: grey, like the backed-up state */
+.wgd{color:var(--mu)}
+
+/* Plan for the day card: real 1px border (a box-shadow ring blurs away on fractional positions), minimise toggle */
+.card.plcd{box-shadow:none!important;border:1px solid var(--ln)!important;padding:12px 13px!important}
+.plcd .hh h2{min-width:0}
+.plmn{display:inline-flex;align-items:center;gap:8px;margin:0;padding:2px 0;background:none;border:0;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.plch{flex:none;width:7px;height:7px;margin-top:-3px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .3s cubic-bezier(.2,.7,.2,1),margin .3s}
+.plcd.min .plch{transform:rotate(-45deg);margin-top:0}
+.plhb{display:flex;gap:6px;flex:none}
+.plsm{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .25s ease;font-size:12.5px}
+.plsm>*{overflow:hidden}
+.plsm,.plsm b{color:var(--mu)}.plsm b{color:var(--tx);font-weight:600}
+.plcd.min .plsm{display:block;grid-template-rows:1fr;opacity:1;margin:-2px 0 0}
+.plbw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .25s ease;opacity:1}
+.plbi{min-height:0;overflow:hidden}
+.plcd.min .plbw{grid-template-rows:0fr;opacity:0}
+.plcd.min .hh{margin-bottom:4px}
+.plsm{display:none}
+@media (prefers-reduced-motion:reduce){.plch,.plbw{transition:none}}
+/* plan list: card plus its Apply button */
+.plcw{margin:0 0 10px;border:1px solid var(--ln);border-radius:16px;background:var(--cd)}
+.plcw .plcard{margin:0;border:0;box-shadow:none;background:none}
+.plcwa{padding:0 14px 12px}
+.plflash{animation:plfl 1.2s ease}
+@keyframes plfl{0%,60%{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 45%,transparent);border-radius:12px}100%{box-shadow:0 0 0 0 transparent}}
+
+/* onboarding icons: line icons in the accent colour */
+.op .oe{color:var(--ac)}
+.oe svg{display:block;width:62%;height:62%}
+.pkw .oe svg{width:100%;height:100%}
+.welf i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:13px;font-size:0;background:color-mix(in srgb,var(--ac) 11%,transparent);color:var(--ac)}
+.welf i svg{width:21px;height:21px}
+.welj h2 .sprk{display:inline-block;vertical-align:-3px;margin-left:2px;color:var(--ac)}
+.welj h2 .sprk svg{display:block;width:17px;height:17px}
+.pkw .oe{color:var(--ac);width:24px;height:24px}
+.pkw .op.v .oe{width:26px;height:26px}
+
+/* add a planned meal to the food log */
+.plrow .pladd{flex:none;display:grid;place-items:center;width:30px;height:30px;min-width:0;margin:1px 0 0 2px;padding:0;border:0;border-radius:50%;box-shadow:none;background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac);cursor:pointer;transition:transform .15s ease,background .2s ease,opacity .2s}
+.pladd svg{display:block;width:16px;height:16px}
+.pladd:active{transform:scale(.9)}
+.pladd.busy{opacity:.45}
+.pladd.on,.pladd.on:disabled{background:transparent;color:var(--mu);opacity:1;cursor:default}
+
+/* totals in the food log: black numbers, "kcal" in normal lower case */
+.mlh>span.mlk{color:var(--tx);text-transform:none;letter-spacing:.02em;font-size:13px}
+.mlh.mlu>span.mlk{color:var(--rd)}
+.gp .gtot b{color:var(--tx)!important}
+
+/* plan card: meal calories, followed toggle and actions */
+.plmk{flex:none;align-self:center;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}.plmk b{color:var(--tx);font-weight:600}
+.plrow .pladd{align-self:center}
+.plfr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.plfl{font-size:12.5px;color:var(--mu)}
+.plfw button{min-width:46px}
+.plfr .plapo{margin-left:auto}
+.plan-actions .plrm{color:var(--rd)}
+@media (prefers-reduced-motion:reduce){.plfw .hsl,.plfw button{transition:none}}
