@@ -86,6 +86,13 @@ const weightText=w=>Number(w).toFixed(2);
    into yellow over the first 150 kcal and stays yellow; below -100 red */
 function balCol(left){if(left>400)return 'var(--ac)';if(left<-100)return 'var(--rd)';
  const y=Math.round(Math.min(1,(400-left)/150)*100);return y>=100?'var(--wn)':`color-mix(in srgb,var(--wn) ${y}%,var(--ac))`}
+/* days in a row with food logged; today only counts once something is logged, so it does not reset in the morning */
+function logStreak(){const has=d=>((S.logs||{})[d]||[]).length>0;let d=has(todayS)?todayS:shift(todayS,-1),n=0;while(has(d)&&n<3650){n++;d=shift(d,-1)}return n}
+/* streak, water and habit chips plus one tip, as in the Meadow design */
+function mChips(t,T){const H=(S.habits||[]).filter(h=>hsch(h,day)),n=logStreak(),w=H.find(h=>/water/i.test(h.name)),c=[];
+ c.push(['#ffe5bd','🔥 '+n+'-day streak']);if(w)c.push(['#d3ebf2','💧 '+hv(w,day)+'/'+w.target+' glasses']);if(H.length)c.push(['#d6f0df','✅ '+H.filter(h=>hdone(h,day)).length+'/'+H.length+' habits']);
+ const tip=!t.cal?'Log your first meal to get started.':t.cal>T.cal+t.b?'Over your goal today. A short walk helps.':t.p<T.pr*.6?'Protein is a little low. Paneer or dal will help!':'You are on track. Keep it up!';
+ return `<div class="mch">${c.map(x=>`<span style="background:${x[0]}">${x[1]}</span>`).join('')}</div><div class="mtip">${tip}</div>`}
 function vToday(){const T=targets(day);if(!T)return'';const t=totals(),budget=T.cal+t.b,left=budget-t.cal,p=S.profile;
  const goal={lose:'Weight loss',maintain:'Maintain',gain:'Weight gain'}[p.goal];
  const C=2*Math.PI*54,pc=Math.min(1,t.cal/budget),col=balCol(left);NV.r=C*(1-pc);const a5=weightAvg(day),p5=weightAvg(day,5);
@@ -100,6 +107,6 @@ function vToday(){const T=targets(day);if(!T)return'';const t=totals(),budget=T.
  <div class="hero2"><div class="ring"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--ln)" stroke-width="9"/><circle class="rg" cx="64" cy="64" r="54" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}" style="--c:${C};--f:${PV.r==null?C:PV.r}"/></svg><div><span class="big" style="color:${left>400?'var(--tx)':col}">${r0(Math.abs(left))}</span><span class="mu">kcal ${left<0?'over':'left'}</span></div></div>
  <div class="hsum"><div><span class="mu">Daily goal</span><b>${r0(T.cal)}</b> kcal</div><div><span class="mu">Eaten</span><b>${r0(t.cal)}</b></div><div><span class="mu">Burned</span><b>${r0(t.b)}</b></div><div><span class="mu">5-day avg</span><b>${weightText(a5)} kg</b>${a5&&p5?`<span class="mu"> ${a5-p5>0?'+':''}${weightText(a5-p5)}</span>`:''}</div></div></div></div></div>
  <div class="gcl"><div class="gci"><b style="color:${col}">${r0(Math.abs(left))} kcal ${left<0?'over':'left'}</b><span class="mu">${r0(t.cal)} / ${r0(budget)} kcal</span></div></div>
- <div class="mq4">${mq('🍗 Protein',t.p,T.pr,'var(--pr)',0,1)}${mq('🍚 Carbs',t.c,T.carb,'var(--cb)',1,1)}${mq('🥑 Fat',t.f,T.fat,'var(--ft)',2,1)}${mq('🥦 Fiber',t.fb,T.fb,'var(--fbc)',3,0)}${mq('🍬 Sugar',t.su,T.su,'var(--sgc)',4,1)}</div></div></div><div id="gsn"></div>
+ <div class="mq4">${mq('🍗 Protein',t.p,T.pr,'var(--pr)',0,1)}${mq('🍚 Carbs',t.c,T.carb,'var(--cb)',1,1)}${mq('🥑 Fat',t.f,T.fat,'var(--ft)',2,1)}${mq('🥦 Fiber',t.fb,T.fb,'var(--fbc)',3,0)}${mq('🍬 Sugar',t.su,T.su,'var(--sgc)',4,1)}</div></div></div><div id="gsn"></div>${mChips(t,T)}
  ${vDayPlan()}${fi||ai?`<div class="ents">${fi}${ai&&fi.includes('class="mlh"')?`<div class="mlh"><span>Exercise</span></div>`:''}${ai}</div><div class="swh">Double-tap an entry to edit or delete · swipe to change day</div>`:''}${aiFoot()}`}
 function aiFoot(){return `<div class="mu" id="rcmsg" role="status" style="font-size:12px">${esc(aiMessage)}</div>`}

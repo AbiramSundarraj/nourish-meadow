@@ -72,3 +72,71 @@ main .card.wxc,main .card.hc{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 .hc [data-hp$=":1"]{background:var(--ac);color:#fff}
 .hds i{width:10px;height:10px;border-radius:50%}
 #hnew{border-radius:99px}
+/* fixes from phone screenshots */
+#tt{flex-wrap:wrap}
+#tt>.mhi,#tt>.mttl{flex:0 0 100%}
+#tt>.stw{flex:1 0 100%;min-width:0}
+#gsk .gcd{background:var(--forest)!important;border-radius:30px!important;color:#fff;--tx:#fff;--mu:#c3d8cb;--ln:#1d6a50;--rd:#ffb39b}
+#gsk .gcd::after{border:0}
+#gsk .gcd .hsum>div{justify-content:flex-start}
+#gsk .gcd .hsum b{margin-left:auto}
+:root:root #tt .stw .dy.sel.dy{background:var(--sun)!important;border-color:var(--sun)!important}
+:root:root #tt .stw .dy.sel.dy :is(b,span){color:#17301f!important}
+:root:root #tt .stw .dy.sel.dy{color:#17301f!important}
+:root:root #tt .stw .dy.td:not(.sel){background:none!important;border:1px solid var(--ac)!important;color:var(--tx)!important}
+:root:root #tt .stw .dy.td:not(.sel) :is(b,span){color:var(--ac)!important}
+
+/* Today header: greeting with two square buttons, then Monday to Sunday */
+header{position:sticky}
+#tt>.stw .tb,header #lt{position:absolute;top:14px;right:var(--edge,12px);width:44px!important;height:44px;border-radius:16px!important;background:var(--cd)!important;border:0!important;padding:0!important;margin:0}
+#tt>.stw .tb{font-size:0!important}#tt>.stw .tb::after{content:"📅";font-size:20px}
+header #lt{right:calc(var(--edge,12px) + 52px);display:flex;overflow:hidden}header #lt[hidden]{display:none}
+header #lt .pi{display:none}header #lt button{width:44px;height:44px;margin:0;padding:11px;flex:none;color:var(--tx)}
+header #lt[data-i="0"] button[data-u="log"],header #lt:not([data-i="0"]) button[data-u="trends"]{display:none}
+#tt>.mhi{padding-right:100px}#tt>.mttl{padding-right:56px}
+header .stw .sw{flex:1;min-width:0;overflow:hidden;-webkit-mask:none;mask:none}
+header .stw .strip{display:grid!important;grid-template-columns:repeat(7,1fr)!important;width:100%!important;transform:none!important;gap:2px}
+header .stw .strip .dy{width:auto!important;opacity:1!important;margin:0}
+/* calorie card: ring and three tiles, weight row underneath */
+.gcd .hsum>div:nth-child(4){display:none!important}
+.gcd .wtop .hh{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+.gcd .wact{display:flex;gap:6px;margin-left:auto}
+.gcd .fsb{width:34px;height:34px;padding:8px!important;border-radius:50%!important}.gcd .fsb span{display:none}
+.gcd .wact .pl{padding:7px 12px;white-space:nowrap}
+.mch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.mch span{color:#17301f;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.mtip{background:var(--cd);border-radius:20px;padding:12px 14px;margin:12px 0;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+#app .ents .item.fc{background:var(--cd)!important;border:0!important;border-radius:22px!important;padding:12px 14px!important;margin:0 0 10px!important;box-shadow:0 4px 0 var(--ln)!important}
+#app .mlh{text-transform:none;letter-spacing:0;font:800 17px 'Baloo 2',sans-serif;color:var(--tx)}
+#app .mlh .mlt{text-transform:none;letter-spacing:0}
+/* matched against preview */
+header #lt{position:absolute!important;top:14px!important;right:calc(var(--edge,12px) + 52px)!important;left:auto!important;background:var(--cd)!important}
+#gsk .gcd{background:none!important;padding:0!important;border-radius:0!important}
+#gsk .gcd .gtop{background:var(--forest);border-radius:30px;padding:18px}
+#gsk .gcd .gtop .gti{display:flex!important;flex-direction:column!important}
+#gsk .gcd .gti>.wtop{order:2}#gsk .gcd .gti>.hero2{order:1}
+#gsk .gcd .mq4{--mu:#61776a}
+.mq4 .mql{font-size:0!important}.mq4 .mql::after{font-size:11px}
+.mq4 .mq:nth-child(1) .mql::after{content:"Protein"}.mq4 .mq:nth-child(2) .mql::after{content:"Carbs"}.mq4 .mq:nth-child(3) .mql::after{content:"Fat"}.mq4 .mq:nth-child(4) .mql::after{content:"Fiber"}.mq4 .mq:nth-child(5) .mql::after{content:"Sugar"}
+#app .ents .item.fc :is(.vw,.vi){background:none!important}
+#gsk .gcd .gtop,#gsk .gcd .gti,#gsk .gcd .wtop{height:auto!important;max-height:none!important;min-height:0;overflow:visible!important;grid-template-rows:none!important}
+#gsk .gcd .gtop{display:block!important;margin:0}
+/* menu bar: floating pill, label only on the open tab */
+nav{left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;height:64px!important;padding:8px!important;border:0!important;border-radius:32px!important;background:var(--cd)!important;box-shadow:0 6px 20px rgba(18,81,58,.18);align-items:center;justify-content:space-between;max-width:456px;margin:0 auto}
+nav button{flex:0 0 auto!important;flex-direction:row!important;height:48px!important;min-width:44px;padding:0 10px!important;border-radius:24px!important;gap:7px;color:var(--mu)}
+nav button .nl{display:none;font-size:13px;font-weight:800}
+nav button.on{background:var(--forest)!important;color:#fff!important;padding:0 16px!important}
+nav button.on .nl{display:inline;color:#fff!important}
+nav button.on::after{display:none!important}
+nav button .ni{background:none!important;width:22px!important;height:22px!important;padding:0!important;margin:0!important;color:inherit!important;box-shadow:none!important}
+nav button .ni svg{width:22px;height:22px}
+body{--navh:80px}
+#ib,#hb{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+html body nav button.on .ni,html body nav button.on .ni::before{background:transparent!important;box-shadow:none!important}
+nav{left:14px!important;right:14px!important;height:66px!important;border-radius:33px!important}
+/* macro tiles: eaten and target on one line */
+html body .mq4 .mq .mqv{flex-direction:row!important;align-items:baseline;justify-content:flex-start;white-space:nowrap;gap:1px;letter-spacing:-.02em;font-size:9px}
+html body .mq4 .mq .mqv b{font-size:17px}
+html body .mq4{gap:4px}
+html body .mq4 .mq{padding-left:5px!important;padding-right:3px!important}
+html body .mq4 .mq .mqv{gap:4px}
