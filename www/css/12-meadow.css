@@ -28,3 +28,47 @@ nav button{background:none;font-size:11px}nav button.on{color:var(--ac)}
 .dy.sel,#calw .cal .cd.sel{background:var(--sun);border-color:var(--sun);color:#17301f;box-shadow:none}
 .dy.sel b,.dy.sel span,#calw .cal .cd.sel u{color:#17301f}
 .bar{height:8px}.spn{color:var(--tx)}
+
+/* Today screen, laid out as in the Meadow mockup */
+.mhi{display:flex;align-items:center;gap:10px;padding:4px 0 10px}
+.mav{width:46px;height:46px;border-radius:50%;background:var(--sun);color:#17301f;display:flex;align-items:center;justify-content:center;font:800 20px 'Baloo 2',sans-serif}
+.mhi b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif}.mhi small{font-size:12px;color:var(--mu)}
+.dy{border-radius:16px;border:0}.dy b{font-size:18px}.dy.td:not(.sel){border:0}
+main .gcd{padding:18px}
+.gcd .gti{display:flex;flex-direction:column;gap:12px}
+.gcd .wtop{order:2}.gcd .hh{margin:0!important}.gcd .hgt{font-size:14px;color:#fff}
+.gcd .hero2{display:flex;align-items:center;gap:16px}
+.gcd .ring{width:132px;flex:none;margin:0}.gcd .ring .big{font-size:36px}
+.gcd .hsum{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gcd .hsum>div{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#1d6a50;border-radius:14px;padding:6px 12px;font-size:13px;margin:0;border:0}
+.gcd .wact .pl{background:var(--sun);color:#17301f}.gcd .fsb{background:#1d6a50;color:#fff;border:0}
+.gcd .wrw input{color:#fff}
+.mq4{display:flex;gap:6px;margin-top:12px;padding:0;border:0}
+.mq4 .mq{flex:1;min-width:0;border-radius:20px;padding:10px 6px;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.1);--tx:#17301f;--mu:#61776a;color:#17301f}
+.mq4 .mq:nth-child(1){background:#c6e77a}.mq4 .mq:nth-child(2){background:#ffe5bd}.mq4 .mq:nth-child(3){background:#f7d8e6}.mq4 .mq:nth-child(4){background:#d6f0df}.mq4 .mq:nth-child(5){background:#d3ebf2}
+.mq4 .mql{font-size:11px;font-weight:800;color:#61776a;white-space:nowrap;overflow:hidden}
+.mq4 .mqv{display:flex;flex-direction:column;order:-1;font-size:10px;color:#61776a}
+.mq4 .mqv b{font:800 22px/1.1 'Baloo 2',sans-serif}
+.mq4 .mq{display:flex;flex-direction:column}.mq4 .mql{order:-2}
+.mq4 .bar{background:rgba(0,0,0,.1);height:6px;margin-top:6px}.mq4 .bar i{background:#17301f!important}
+.ents .item{background:var(--cd);border:0;border-radius:22px;padding:12px 14px;margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+
+/* Weight and Habits, as in the Meadow mockup */
+.mttl{font:800 32px/1 'Baloo 2',sans-serif;padding:8px 0 12px}
+main .card.wxc,main .card.hc{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
+.wxl{font-size:13px;font-weight:800;color:var(--mu)}
+.wxdl{background:#d6f0df;color:#17301f;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
+.wxv b{font:800 60px/1.05 'Baloo 2',sans-serif}
+.wxr .bar{height:12px;border-radius:12px}.wxr .bar i{background:var(--sun)!important}
+.wxts{display:flex;gap:8px;border:0;padding:0;margin-top:14px}
+.wxt{flex:1;min-width:0;background:#c6e77a;border-radius:20px;padding:12px 6px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.1);color:#17301f;border:0}
+.wxt:nth-child(2){background:#ffe5bd}.wxt:nth-child(3){background:#d3ebf2}
+.wxt span{display:block;font-size:11px;font-weight:800;color:#61776a}.wxt b{display:block;font:800 19px 'Baloo 2',sans-serif;color:#17301f}
+.hsec{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--mu);margin:8px 0 12px;border:0}
+.hc .he{width:44px;height:44px;border-radius:15px;background:#d3ebf2;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-right:12px;flex:none}
+.hc>.row>div>.row b{font:800 19px/1.1 'Baloo 2',sans-serif}
+.hc .mu{font-size:12px}
+.hc [data-hp]{width:32px;height:32px;border-radius:50%;background:var(--sf);color:var(--tx)}
+.hc [data-hp$=":1"]{background:var(--ac);color:#fff}
+.hds i{width:10px;height:10px;border-radius:50%}
+#hnew{border-radius:99px}
