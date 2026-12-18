@@ -2,7 +2,10 @@
 function countUp(el,from){if(!AN)return;const t=el.textContent,v=parseFloat(t);from=from||0;if(isNaN(v)||from===v)return;const d=(t.split('.')[1]||'').length,s0=performance.now();(function f(n){const k=Math.max(0,Math.min(1,(n-s0)/700)),e=1-Math.pow(1-k,3);el.textContent=k<1?(from+(v-from)*e).toFixed(d):t;if(k<1)requestAnimationFrame(f)})(s0)}
 let PV={b:[0,0,0],r:null,big:{}},NV={},calWas=false,PB={},NB={},lastDay=day,slDir=0,subFrom=null;
 const bw=(k,w)=>{NB[k]=w;return'--f:'+(PB[k]==null?0:PB[k])+'%'};
-function areaLine(pts,bt,id){const l=pts.map(q=>q.join(',')).join(' ');return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs><polygon class="fa" points="${pts[0][0]},${bt} ${l} ${pts[pts.length-1][0]},${bt}" fill="url(#${id})"/><polyline class="ln" pathLength="1" points="${l}" fill="none" stroke="var(--ac)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`}
+/* monotone cubic: a smooth curve that never overshoots the real values */
+function smooth(p){const n=p.length;if(n<2)return'M'+p.join(' ');const s=p.slice(1).map((q,i)=>(q[1]-p[i][1])/((q[0]-p[i][0])||1)),m=p.map((_,i)=>!i?s[0]:i===n-1?s[n-2]:s[i-1]*s[i]<=0?0:2/(1/s[i-1]+1/s[i]));
+ return'M'+p[0]+p.slice(1).map((q,i)=>{const h=(q[0]-p[i][0])/3;return'C'+[p[i][0]+h,p[i][1]+m[i]*h]+' '+[q[0]-h,q[1]-m[i+1]*h]+' '+q}).join('')}
+function areaLine(pts,bt,id){const l=smooth(pts);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs><path class="fa" d="${l}L${pts[pts.length-1][0]},${bt}L${pts[0][0]},${bt}Z" fill="url(#${id})"/><path class="ln" pathLength="1" d="${l}" fill="none" stroke="var(--ac)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`}
 const dots=pts=>pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="var(--ac)"/>`).join('');
 let wsel=null,WCH=null;
 function chart(){const k=Object.keys(S.weights).sort().slice(-30);if(k.length<2){WCH=null;return'<div class="mu">Log at least two days to see a trend.</div>'}

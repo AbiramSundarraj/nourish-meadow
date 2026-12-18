@@ -43,7 +43,7 @@ gListen();backListen();notifListen();render(true);notify();gResume();resumeAI();
    const d=mk('sp','<div class="lg gp"><div class="lxbg"><i class="lxd lxd1"></i><i class="lxd lxd2"></i><i class="lxd lxd3"></i><i class="lxd lxd4"></i><i class="lxd lxd5"></i><i class="lxd lxd6"></i><i class="lxd lxd7"></i><i class="lxd lxd8"></i><i class="lxd lxd9"></i></div><div class="lxt">Nourish</div><div class="spu"></div></div><div class="tgl">'+TAGLINE+'</div><div class="spt">'+greetMsg()+'</div><div class="spb"><i></i><i></i><i></i></div>');
    {const u=S.user||{},nm=(S.profile.name||u.name||'').trim(),box=d.querySelector('.spu'),
     ini=nm?nm.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():'N';
-    box.innerHTML='<div class="spav">'+(u.pic?'<img alt="" referrerpolicy="no-referrer" src="'+esc(u.pic)+'">':esc(ini))+'</div>'+(nm?'<b>'+esc(nm)+'</b>':'');
+    box.innerHTML='<div class="spav">'+esc(ini)+'</div>'+(nm?'<b>'+esc(nm)+'</b>':'');
     const im=box.querySelector('img');if(im)im.onerror=()=>{im.parentNode.textContent=ini}}
    applyTheme();setTimeout(()=>fade(d,330),3170)}
 })();

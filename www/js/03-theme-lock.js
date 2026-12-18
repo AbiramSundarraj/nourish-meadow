@@ -41,7 +41,7 @@ async function authNow(why){LK.busy=true;try{const B=await bioOK();if(B===null)r
 function lkFill(){const nm=((S.profile||{}).name||(S.user||{}).name||'').trim(),u=S.user||{};
  const ini=nm?nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase():'N';
  const av=document.getElementById('lkav');
- if(av){av.innerHTML=u.pic?'<img alt="" referrerpolicy="no-referrer" src="'+esc(u.pic)+'">':esc(ini);
+ if(av){av.innerHTML=esc(ini);
   const im=av.querySelector('img');if(im)im.onerror=()=>{av.textContent=ini}}
  const nn=document.getElementById('lknm');if(nn)nn.textContent=nm||'Welcome back';const hi=document.getElementById('lkhi');if(hi)hi.style.display=nm?'':'none';
  const em=document.getElementById('lkem');if(em)em.textContent=u.email||'';

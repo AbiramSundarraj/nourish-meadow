@@ -10,7 +10,7 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
  if(!c||tab!=='today'||sub!=='log')return;
  const card=c.querySelector('.gcd'),sn=document.getElementById('gsn'),gt=c.querySelector('.gti'),gl=c.querySelector('.gci'),journal=c.parentElement.querySelector('.ents');
  if(!card||!sn||!gt||!gl)return;
- let on=null,lastY=scrollY,openH=0,shutH=0,foldH=0,stickyTop=0,journalInset=0,journalTop=0,measuredW=0,measuredH=0,docH=0,canFold=true;
+ let on=null,lastY=scrollY,openH=0,topH=0,shutH=0,foldH=0,stickyTop=0,journalInset=0,journalTop=0,measuredW=0,measuredH=0,docH=0,canFold=true;
  /* Keep the trigger in document coordinates so the journal's animated movement
     cannot immediately reverse the fold. */
  const R=document.documentElement;
@@ -18,11 +18,11 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
   measuredW=innerWidth;measuredH=innerHeight;
   /* The keyboard resizes Android WebViews, but must not resize the card behind a popup. */
   if(!document.querySelector('.dlg')&&!isF(document.activeElement))R.style.setProperty('--card-vh',innerHeight/100+'px');
-  c.classList.add('gm');c.classList.remove('fold','pull');R.classList.remove('cfold');
+  c.classList.add('gm');c.classList.remove('fold','pull','drv');c.querySelector('.gtop').style.height='';R.classList.remove('cfold');
   docH=R.scrollHeight;R.style.setProperty('--doc-h',docH+'px');R.classList.add('cfold');
   /* the two halves at their natural size, so the max-height ceilings are exact */
   R.style.setProperty('--th',gt.offsetHeight+'px');R.style.setProperty('--clh',gl.offsetHeight+'px');
-  openH=card.offsetHeight;
+  openH=card.offsetHeight;topH=c.querySelector('.gtop').offsetHeight;
   if(journal)journalTop=journal.getBoundingClientRect().top+scrollY;
   c.classList.add('fold');shutH=card.offsetHeight;
   /* Put the real state back and FLUSH IT while .gm still has transitions off. Without
@@ -50,14 +50,14 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
  const clipJournal=()=>{if(journal)journal.style.setProperty('--journal-clip',
   Math.max(0,c.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(c).marginBottom)||0)-journal.getBoundingClientRect().top)+'px')};
  /* Both directions use the same timed CSS transition, independent of scroll speed. */
- /* The fold follows the scroll position, so the card gets smaller while it moves. */
+ /* The fold follows the scroll from the first pixel. Whole-pixel steps: what the card loses the spacer gains, so the list never jitters. */
+ const top=c.querySelector('.gtop');
  const paint=()=>{const touring=!!document.getElementById('tour'),
-   start=journal?Math.max(0,journalTop-openH-(parseFloat(getComputedStyle(c).marginBottom)||0)-stickyTop):0,
-   p=touring||!canFold||!foldH?0:Math.min(1,Math.max(0,(scrollY-start)/foldH)),mid=p>0&&p<1;
-  c.classList.toggle('fold',p>0);c.classList.toggle('pull',mid);c.style.setProperty('--open',1-p);
-  sn.classList.toggle('on',p>0);sn.classList.toggle('pull',mid);
-  sn.style.height=mid?Math.max(0,openH-card.offsetHeight)+'px':'';
-  on=p===1;clipJournal()};
+   y=touring||!canFold?0:Math.min(Math.round(foldH),Math.max(0,Math.round(scrollY*.6))),end=y>0&&y>=Math.round(foldH),mid=y>0&&!end;
+  c.classList.toggle('fold',end);c.classList.toggle('drv',mid);
+  top.style.height=mid?(topH-y)+'px':'';top.style.setProperty('--open',mid?Math.max(0,1-y/foldH*1.6):1);
+  sn.classList.toggle('on',y>0);sn.classList.add('pull');sn.style.height=y+'px';
+  on=end;clipJournal()};
  c.onclick=e=>{if(c.classList.contains('fold')&&!e.target.closest('button,input'))scrollTo({top:0,behavior:'smooth'})};
  dockSync.f=paint;
  dockSync.r=()=>{if((document.querySelector('.dlg')&&innerWidth===measuredW)||(innerWidth===measuredW&&innerHeight===measuredH))return;measure();paint()};
