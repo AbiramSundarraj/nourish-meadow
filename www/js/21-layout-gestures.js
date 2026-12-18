@@ -24,6 +24,12 @@ function twFold(open,after){const e=document.getElementById('twe');if(!e)return;
  twFold.a=e.animate([from,to],{duration:660,easing:'cubic-bezier(.33,.86,.3,1)'});twFold.a.onfinish=done}
 /* Weight tab and the Settings menu: shrink just enough to sit on one screen, then pin it so it cannot drift. A very
    short screen, or the open target editor, scrolls as usual. */
+/* weight entry bars take only the room left beside the pills (calorie card) or the title (Weight tab) */
+function fitEntryBars(open){try{const wt=document.querySelector('#gsk .wtop'),bp=wt&&wt.querySelector('.bmp');
+ if(wt&&bp){wt.classList.toggle('cmp',!!open);const r=wt.getBoundingClientRect(),b=bp.getBoundingClientRect();wt.style.setProperty('--wrw-w',Math.max(112,Math.min(150,Math.round(r.right-b.right-6)))+'px')}
+ const g=document.querySelector('.wpg'),t=g&&g.querySelector('.wpt');
+ if(g&&t){const w=g.clientWidth-t.offsetWidth-12;g.style.setProperty('--wne-w',Math.max(116,Math.min(160,Math.round(w)))+'px')}}catch(e){}}
+addEventListener('resize',fitEntryBars);
 function fitWeight(){if(fitWeight.off||(wnOpen&&tab==='weight'))return;
  /* the keyboard is up (typing a weight): the screen is shorter, but the page must keep its size */
  if(document.body.classList.contains('kb')||isF(document.activeElement))return;const R=document.documentElement,a=document.getElementById('app'),nv=document.querySelector('nav');

@@ -20,6 +20,8 @@ function undoToast(msg,undo){let u=document.getElementById('ut');if(!u){u=docume
  u.innerHTML=`<span>${esc(msg)}</span><button type="button">Undo</button>`;u.classList.remove('msg');u.classList.add('show');
  u.querySelector('button').onclick=()=>{u.classList.remove('show');clearTimeout(undoToast.t);undo()};undoToast.t=setTimeout(()=>u.classList.remove('show'),5000)}
 /* a short note that fades away by itself (no button) */
+/* the calendar tip shows on the first 3 calendar opens of each day, counted over all windows */
+function calTip(){try{const d=iso(new Date());let o=JSON.parse(localStorage.getItem('ct1caltip')||'{}');if(o.d!==d)o={d,n:0};if(o.n>=3)return;o.n++;localStorage.setItem('ct1caltip',JSON.stringify(o));tipToast('Tip: swipe down to open the calendar')}catch(e){}}
 function tipToast(msg){let u=document.getElementById('ut');if(!u){u=document.createElement('div');u.id='ut';document.body.appendChild(u)}
  clearTimeout(undoToast.t);clearTimeout(tipToast.t);const ib=document.getElementById('ib'),top=ib&&ib.style.display!=='none'?ib.getBoundingClientRect().top:innerHeight-70;u.style.bottom=Math.max(70,innerHeight-top+6)+'px';
  u.innerHTML='<span>'+esc(msg)+'</span>';u.classList.add('msg','show');tipToast.t=setTimeout(()=>u.classList.remove('show'),2800)}
