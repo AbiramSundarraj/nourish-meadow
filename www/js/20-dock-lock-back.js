@@ -52,8 +52,12 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
  /* Both directions use the same timed CSS transition, independent of scroll speed. */
  /* The fold follows the scroll from the first pixel. Whole-pixel steps: what the card loses the spacer gains, so the list never jitters. */
  const top=c.querySelector('.gtop');
+ let cur=0,raf=0,lt=performance.now();
  const paint=()=>{const touring=!!document.getElementById('tour'),
-   y=touring||!canFold?0:Math.min(Math.round(foldH),Math.max(0,Math.round(scrollY*.6))),end=y>0&&y>=Math.round(foldH),mid=y>0&&!end;
+   tg=touring||!canFold?0:Math.min(foldH,Math.max(0,scrollY*.6));
+  if(touring||!canFold){cur=tg;lt=performance.now()}else{const n=performance.now();cur+=(tg-cur)*(1-Math.exp(-Math.min(24,n-lt)/190));lt=n}
+  if(Math.abs(tg-cur)<.6)cur=tg;else if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()});
+  const y=Math.round(cur),end=y>0&&y>=Math.round(foldH),mid=y>0&&!end;
   c.classList.toggle('fold',end);c.classList.toggle('drv',mid);
   top.style.height=mid?(topH-y)+'px':'';top.style.setProperty('--open',mid?Math.max(0,1-y/foldH*1.6):1);
   sn.classList.toggle('on',y>0);sn.classList.add('pull');sn.style.height=y+'px';

@@ -77,7 +77,7 @@ header #lt button[data-u] svg{width:18px!important;height:18px!important;display
 .gcd .wrw input{flex:1;min-width:0;height:34px;margin:0;border:0!important;background:none!important;text-align:center;font-size:18px;box-shadow:none!important}
 .gcd .wrw button{height:34px;margin:0;border:0;border-radius:99px;flex:none}.gcd .wrw .wcx{width:34px;padding:0;background:#12513a;color:#fff}.gcd .wrw .sv{padding:0 20px;background:#ffd23f;color:#17301f}
 /* bigger ring with a soft glow in the balance colour */
-.gcd .ring{width:158px}.gcd .ring .big{font-size:44px}.gcd .ring svg{overflow:visible}.gcd .ring .rg{filter:drop-shadow(0 0 5px var(--glow));transition:stroke .4s}
+.gcd .ring{width:158px}.gcd .ring .big{font-size:44px}.gcd .ring svg{overflow:visible}.gcd .ring .rg{transition:stroke .4s}
 .gcd .hero2{gap:12px}
 /* four equal pills and the tip bubble */
 .mch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
@@ -89,3 +89,22 @@ header #lt button[data-u] svg{width:18px!important;height:18px!important;display
 #tt>.stw .tb{display:flex;align-items:center;justify-content:center;padding:0!important}#tt>.stw .tb .ar{display:none}
 .gcd .wrw .row>.wcx{flex:0 0 34px!important}.gcd .wrw .row>#wq{flex:1 1 0!important;width:0!important;max-width:none!important}.gcd .wrw .row>.sv{flex:0 0 auto!important}
 header #lt .pi{left:3px!important;right:auto!important;transform:none!important;margin:0!important;animation:none!important}
+/* toggle in the app's dark green */
+header #lt .pi{background:var(--forest)!important}
+/* the bar fades in as the card closes */
+@keyframes gclin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#gsk.fold .gcd .gcl{animation:gclin .28s ease-out}
+/* start / lock avatar: same yellow circle as the one on the Today screen */
+#sp .gp .spav,#lk .gp .lkav{border:0!important;background:var(--sun)!important;color:#17301f!important;font:800 56px 'Baloo 2',sans-serif!important}
+/* shorter weight entry */
+.gcd .wrw{left:auto!important;width:218px}.gcd .wtop:has(.wrw.open) .wtx{opacity:0;transition:opacity .2s}
+/* weight bar: slides in and slides back out on Cancel and Save */
+.gcd .wrw{transform:translateX(26px);transition:clip-path .42s cubic-bezier(.5,0,.2,1),transform .42s cubic-bezier(.5,0,.2,1),opacity .18s .24s,visibility 0s .44s!important}
+.gcd .wrw.open{transform:none;transition:clip-path .42s cubic-bezier(.2,.9,.3,1),transform .42s cubic-bezier(.2,.9,.3,1),opacity .15s!important}
+.gcd .wtop .wtx{transition:opacity .25s .2s}.gcd .wtop:has(.wrw.open) .wtx{transition:opacity .15s}
+/* tip: speech bubble with one sharp corner, as in the reference */
+.mtip{border-radius:20px 20px 20px 4px!important;font-weight:600!important;font-size:13.5px!important;padding:16px 18px!important;background:#d9f0e1!important}
+/* these must beat the "no transitions inside the card" rule */
+#gsk .gcd .gtop .wrw{transform:translateX(26px);transition:clip-path .42s cubic-bezier(.5,0,.2,1),transform .42s cubic-bezier(.5,0,.2,1),opacity .18s .24s,visibility 0s .44s!important}
+#gsk .gcd .gtop .wrw.open{transform:none;transition:clip-path .42s cubic-bezier(.2,.9,.3,1),transform .42s cubic-bezier(.2,.9,.3,1),opacity .15s!important}
+#gsk .gcd .gtop .wtx{transition:opacity .25s .2s!important}#gsk .gcd .gtop .wtop:has(.wrw.open) .wtx,#gsk .gcd .gtop .wtx:has(~*){transition:opacity .15s!important}
