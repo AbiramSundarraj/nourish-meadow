@@ -107,7 +107,16 @@ header #tt>.mhi.wt small{display:block;overflow:hidden;text-overflow:ellipsis;wh
 
 /* ---- calorie bar (folded): the card that clips it, its outline and the summary line all use the same full-pill radius.
    Before, the card clipped at 26px while the summary line was a pill, so the two ends were cut by different curves. ---- */
-#gsk.fold:not(.pull):not(.drv) .gcd{--cr:999px;border-radius:999px!important}
-#gsk.fold:not(.pull):not(.drv) .gcd::after{border-radius:999px}
+#gsk.fold:not(.pull):not(.drv) .gcd{--cr:32px;border-radius:32px!important}
+#gsk.fold:not(.pull):not(.drv) .gcd::after{border-radius:32px}
 #gsk.fold:not(.pull):not(.drv) .gcd .gcl,
-#gsk.fold:not(.pull):not(.drv) .gcd .gcl .gci{border-radius:999px!important}
+#gsk.fold:not(.pull):not(.drv) .gcd .gcl .gci{border-radius:32px!important}
+
+/* ---- calorie card while shrinking: all four corners share one radius ----
+   The card, its outline, the visible block and the summary overlay all use --cr (26px -> 32px, never more than half the bar's height).
+   The summary overlay now spans the card's full height (it was a fixed 64px strip pinned to the top, so its bottom corners floated mid-card),
+   and the visible block keeps equal top and bottom padding so the macro tiles are not cut off square at the bottom corners. */
+#gsk.drv .gcd .gcl{top:0!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:var(--cr)!important;display:flex!important;align-items:center}
+#gsk.drv .gcd .gcl .gci{border-radius:var(--cr)!important;width:100%}
+#gsk.drv .gcd .gtop{padding-bottom:min(16px,calc(var(--open,1)*16px))!important;border-radius:var(--cr)!important}
+#gsk.drv .gcd,#gsk.drv .gcd::after{border-radius:var(--cr)!important}

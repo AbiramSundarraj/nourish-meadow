@@ -286,8 +286,10 @@ header .stw .strip{will-change:translate}
 
 /* calorie card: while it shrinks into the bar, the visible block and the summary line round off like a large pill
    (--fp is the fold progress, 0 open to 1 folded; --gh is the visible block's height). */
-#gsk.drv .gcd .gtop{border-radius:calc(var(--cr) + var(--fp,0)*60px)!important}
-#gsk .gcd .gcl,#gsk.drv .gcd .gcl,#gsk.fold .gcd .gcl{border-radius:999px!important}
+/* radius only eases from the card's 26px to the folded bar's 32px pill radius (bar is 64px tall); it never exceeds half the bar height, so the macro tiles are not clipped into a dome */
+#gsk.drv .gcd,#gsk.drv .gcd .gtop{--cr:calc(26px + var(--fp,0)*6px);border-radius:var(--cr)!important}
+#gsk.drv .gcd::after{border-radius:var(--cr)}
+#gsk .gcd .gcl,#gsk.drv .gcd .gcl,#gsk.fold .gcd .gcl{border-radius:32px!important}
 
 /* Weight page, tightened when the screen is short so the whole page fits above the menu */
 #app.wcmp .wpg{margin-bottom:8px}
