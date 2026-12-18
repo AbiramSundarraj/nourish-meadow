@@ -1,7 +1,10 @@
 /* Nourish · Polish pass: calorie card trim + oval shrink, date strip, Today chip, weight page */
 
 /* ---- calorie card: a little shorter, ring and the three tiles exactly the same height ---- */
-#gsk .gcd .gtop{padding:16px!important}
+/* padding only while the card is fully open: the fold (.drv / .fold) must be able to take it to 0, otherwise a blank strip
+   stays above the bar and it visibly shrinks a second time when the fold finishes */
+#gsk:not(.fold):not(.drv) .gcd .gtop{padding:16px!important}
+#gsk.drv .gcd .gtop{padding-top:min(16px,calc(var(--open,1)*16px))!important}
 #gsk .gcd .gtop .gti{gap:10px!important}
 #gsk .gcd .gtop .hero2{align-items:stretch;gap:14px}
 #gsk .gcd .ring{width:136px!important;height:136px!important;flex:none}
@@ -13,24 +16,19 @@
 #gsk .gcd .gtop .wtop .hh{min-height:34px;gap:6px}
 #gsk .gcd .gtop .wtop .wtx,#gsk .gcd .gtop .wtop .bmp{padding:5px 10px}
 
-/* ---- while it shrinks, the block is always a stadium (oval ends), never a box with straight sides.
-   --rm is set from the scroll position in dockSync(). ---- */
-#gsk.drv .gcd .gtop{border-radius:var(--rm,26px)!important}
-#gsk .gcd .gcl,#gsk.drv .gcd .gcl,#gsk.fold .gcd .gcl{border-radius:999px!important}
+/* ---- calorie card: shrinks as before; the compact bar keeps the pill shape from 14-panel.css ---- */
 #gsk .gcd .gci{padding:10px 20px}
 
 /* ---- date strip: dates dragged in from either side stay visible (the strip itself must not clip them;
    .sw already clips at the screen edges) ---- */
 header .stw .strip{overflow:visible!important}
 
-/* ---- Today chip: hangs under the date row and only shows when another day is open ---- */
-header .tdy{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:5px;
- height:22px;padding:0 12px;margin:0;border:0;border-radius:99px;background:var(--forest);color:#fff;
- font:800 12px/1 'Baloo 2','Nunito',sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 3px 10px rgba(18,81,58,.28);
- animation:tdyin .22s cubic-bezier(.2,.8,.25,1) both}
-header .tdy span{font-size:15px;line-height:1;margin-top:-1px}
+/* ---- Today chip: sits in the header, centred under the date strip, only while another day is open ---- */
+header .tdy{position:static;flex:none;display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;height:30px;margin:6px auto 2px;padding:0 16px;border:0;border-radius:99px;background:var(--forest);color:#fff;
+ font:800 13px/1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none;animation:tdyin .22s cubic-bezier(.2,.8,.25,1) both}
+header .tdy span{font-size:17px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-1px}
 header .tdy:active{filter:brightness(1.15)}
-@keyframes tdyin{from{opacity:0;transform:translateX(-50%) translateY(-6px)}}
+@keyframes tdyin{from{opacity:0;transform:translateY(-4px)}}
 .nomo header .tdy{animation:none}
 
 /* ---- changing day: the new day fades in quickly instead of starting from nothing ---- */
@@ -41,12 +39,11 @@ header .tdy:active{filter:brightness(1.15)}
 /* ---- weight page ---- */
 /* target weight: same bold rounded font as Start and Target above */
 .wxtt b{font:800 22px/1.15 'Baloo 2','Nunito',sans-serif;font-variant-numeric:tabular-nums}
-/* trend graph is taller; the page scrolls instead of squeezing it */
 #wsv{height:auto}
 
 /* ---- Food search window: white sheet, round close, pill toggle, soft inputs, green result card ---- */
 #fsdlg{background:rgba(10,45,32,.62)}
-#fsdlg .dlgb{background:#fff!important;border-radius:28px!important;padding:16px!important;box-shadow:none!important;max-width:380px}
+#fsdlg .dlgb{background:#fff!important;border-radius:28px!important;padding:16px!important;box-shadow:none!important;max-width:480px}
 #fsdlg .dlgb>.row{align-items:center;margin-bottom:14px}
 #fsdlg h2{font:800 24px/1.1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;color:var(--tx);margin:0 0 0 2px}
 #fsdlg [data-dc]{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--sf);color:var(--tx);font-size:15px;line-height:1;display:grid;place-items:center;box-shadow:none}
@@ -83,5 +80,16 @@ header .tdy:active{filter:brightness(1.15)}
 /* ---- meal plan card: breathing room above (streak / health chips) and below ---- */
 .card.plcd{margin-top:14px!important;margin-bottom:14px!important}
 .mch{margin-bottom:0}
-/* the search sheet fits its content instead of stretching to a fixed height */
-#fsdlg .dlgb{height:auto!important;max-height:var(--plh,88dvh)}
+/* the search / compare sheet is exactly the size of the meal plan window */
+#fsdlg .dlgb{width:100%;max-width:480px!important;height:var(--plh)!important;max-height:var(--plh)!important;overflow-x:hidden;overflow-y:auto}
+
+/* ---- weight page: Current weight and Trend panels are about 30% shorter ---- */
+.wxc{padding:8px 16px 12px!important}
+.wxc .wxv{margin:2px 0 0}.wxc .wxv b{font-size:32px}
+.wxc .wxp{margin:10px 0 0}
+.wxc .wxts{margin-top:8px;gap:6px}
+.wxc .wxt{padding:5px 4px;border-radius:16px}.wxc .wxt b{font-size:17px;line-height:1.1}.wxc .wxt span{font-size:11px;line-height:1.2;margin-bottom:0}
+.wxc .wxtg{margin-top:8px;padding-top:8px}
+.wxc .wxtt span{margin-bottom:0}.wxc .wxtt b{font-size:18px}
+.wxc .wxtr .x{padding:5px 14px}
+.wxc .wxtg #twi{margin-top:4px;line-height:1.3}

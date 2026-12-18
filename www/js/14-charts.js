@@ -9,7 +9,7 @@ function areaLine(pts,bt,id,op){op=op||.25;const l=smooth(pts);return `<defs><li
 const dots=pts=>pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="var(--ac)"/>`).join('');
 let wsel=null,WCH=null;
 function chart(){const k=Object.keys(S.weights).sort().slice(-30);if(k.length<2){WCH=null;return'<div class="mu">Log at least two days to see a trend.</div>'}
- const v=k.map(x=>S.weights[x]),mn=Math.min(...v)-1,mx=Math.max(...v)+1,W=320,H=190;
+ const v=k.map(x=>S.weights[x]),mn=Math.min(...v)-1,mx=Math.max(...v)+1,W=320,H=110;
  const pts=v.map((y,i)=>[8+i*(W-16)/(k.length-1),H-8-(y-mn)/(mx-mn)*(H-16)]);
  if(!k.includes(wsel))wsel=k[k.length-1];const si=k.indexOf(wsel),sp=pts[si];WCH={k,pts,W};
  return `<div class="wro"><span class="mu" id="wrd">${fmtS(wsel)}</span><b id="wrv">${weightText(S.weights[wsel])} kg</b></div><svg id="wsv" viewBox="0 0 ${W} ${H}">${areaLine(pts,H-8,'wg1',.6)}${dots(pts)}<circle id="wcg" cx="${sp[0]}" cy="${sp[1]}" r="8" fill="var(--ac)" opacity=".18"/><circle id="wcr" cx="${sp[0]}" cy="${sp[1]}" r="3.5" fill="var(--ac)" stroke="var(--bg)" stroke-width="1.5"/></svg><div class="row sp mu"><span>${fmtS(k[0])}</span><span>Touch the graph to see a day</span><span>${fmtS(k[k.length-1])}</span></div>`}
