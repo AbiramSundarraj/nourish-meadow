@@ -20,7 +20,7 @@ function vCompare(){const R=CMP.r,goal=(S.profile&&S.profile.goal)||'maintain',g
   res=`<table class="cmt"><tr><th></th><th>${esc(A.name)}${A.g?`<small>${r0(A.g)} g</small>`:''}</th><th>${esc(B.name)}${B.g?`<small>${r0(B.g)} g</small>`:''}</th></tr>${rows}</table>
   <div class="cmv">${wn?`🏆 <b>${esc(wn.name)}</b> is the better fit for ${gl}`:`🤝 Both are similar choices for ${gl}`}</div>${rs.length?`<ul class="cmr">${rs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <div class="mu cmn">Compared for the amounts you entered${A.src==='ai'||B.src==='ai'?'':', using offline estimates'}. Both can fit a balanced diet.</div>`}
- return `<div class="cmp"><div class="cmi"><input id="cpa" aria-label="First food" maxlength="60" placeholder="e.g. 100 g paneer" value="${esc(CMP.a)}"${CMP.busy?' disabled':''}><span class="cvs">vs</span><input id="cpb" aria-label="Second food" maxlength="60" placeholder="e.g. 100 g chicken breast" value="${esc(CMP.b)}"${CMP.busy?' disabled':''}></div>
+ return `<div class="cmp"><div class="cmi"><input id="cpa" aria-label="First food" maxlength="60" placeholder="e.g. 100 g paneer" value="${esc(CMP.a)}"${CMP.busy?' disabled':''}><span class="cvs">vs</span><input id="cpb" aria-label="Second food" maxlength="60" placeholder="e.g. 100 g chicken" value="${esc(CMP.b)}"${CMP.busy?' disabled':''}></div>
  <div class="row sp" style="margin-top:8px"><span class="mu" id="cpm" style="font-size:12px">${esc(CMP.err)}</span><button class="sv" id="cpg"${CMP.busy?' disabled':''}>${CMP.busy?'Comparing…':'Compare'}</button></div>${res}</div>`}
 /* large system fonts: drop the Search label, then wrap the buttons, so nothing overlaps the weight text */
 function fitHdr(){const h=document.querySelector('.wtop .hh');if(!h)return;const g=h.querySelector('.hgt');h.classList.remove('tight','wrap');
@@ -30,8 +30,9 @@ addEventListener('resize',fitHdr);
 let FS={m:'s',q:'',r:null,busy:false,err:''};
 function vSearch(){const R=FS.r;let res='';
  if(R){const ad=foodAdvice(R.name),mac=[['Protein',R.p],['Carbs',R.c],['Fat',R.f],['Fiber',R.fb]].concat(R.su!=null?[['Sugar',R.su]]:[]);
-  res=`<div class="fsr" tabindex="-1"><div class="fsh"><b>${esc(R.name)}</b>${R.g?`<small>${r0(R.g)} g</small>`:''}</div><div class="fsk"><b>${r0(R.cal)}</b> kcal</div>
-  <div class="fsn">${mac.map(([l,v])=>`<div><b>${r1(+v||0)}<small> g</small></b><span>${l}</span></div>`).join('')}</div>${ad?`<div class="fsa">${esc(ad)}</div>`:''}
+  const AB={Protein:'P',Carbs:'C',Fat:'F',Fiber:'Fi',Sugar:'Su'};
+  res=`<div class="fsr" tabindex="-1"><div class="fsh"><div class="fsw"><b>${esc(R.name)}</b>${R.g?`<small>${r0(R.g)} g</small>`:''}</div><div class="fsk"><b>${r0(R.cal)}</b><span>kcal</span></div></div>
+  <div class="fsn">${mac.map(([l,v])=>`<div title="${l}" aria-label="${l} ${r1(+v||0)} g"><b>${AB[l]} ${r0(+v||0)}</b></div>`).join('')}</div>${ad?`<div class="fsa">${esc(ad)}</div>`:''}
   <div class="mu cmn">${R.src==='ai'?'Estimate':'Offline estimate'} for the amount entered.</div><button type="button" class="x fsc" id="fsc">${CMPI}Compare with another food</button></div>`}
  return `<div class="fsi"><input id="fsq" aria-label="Food and amount" maxlength="60" placeholder="e.g. 150 g grilled fish" value="${esc(FS.q)}"${FS.busy?' disabled':''}><button class="sv" id="fsg"${FS.busy?' disabled':''}>${FS.busy?'Searching…':'Search'}</button></div>${FS.err?`<div class="mu fse">${esc(FS.err)}</div>`:''}${res}`}
 function fsPaint(fx){const m=document.querySelector('#fsdlg:not(.out)');if(!m)return;const c=m.querySelector('[data-fsbody]'),t=m.querySelector('.fmt'),cm=FS.m==='c';

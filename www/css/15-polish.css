@@ -1,0 +1,87 @@
+/* Nourish · Polish pass: calorie card trim + oval shrink, date strip, Today chip, weight page */
+
+/* ---- calorie card: a little shorter, ring and the three tiles exactly the same height ---- */
+#gsk .gcd .gtop{padding:16px!important}
+#gsk .gcd .gtop .gti{gap:10px!important}
+#gsk .gcd .gtop .hero2{align-items:stretch;gap:14px}
+#gsk .gcd .ring{width:136px!important;height:136px!important;flex:none}
+#gsk .gcd .ring svg{display:block;width:100%;height:100%}
+#gsk .gcd .ring .big{font-size:40px!important;line-height:1.05}
+#gsk .gcd .hsum{height:136px;justify-content:space-between;gap:8px}
+#gsk .gcd .hsum>div{flex:1 1 0;height:auto;min-height:0;padding:0 14px}
+/* the weight row lines up with the ring on the left and the tiles on the right */
+#gsk .gcd .gtop .wtop .hh{min-height:34px;gap:6px}
+#gsk .gcd .gtop .wtop .wtx,#gsk .gcd .gtop .wtop .bmp{padding:5px 10px}
+
+/* ---- while it shrinks, the block is always a stadium (oval ends), never a box with straight sides.
+   --rm is set from the scroll position in dockSync(). ---- */
+#gsk.drv .gcd .gtop{border-radius:var(--rm,26px)!important}
+#gsk .gcd .gcl,#gsk.drv .gcd .gcl,#gsk.fold .gcd .gcl{border-radius:999px!important}
+#gsk .gcd .gci{padding:10px 20px}
+
+/* ---- date strip: dates dragged in from either side stay visible (the strip itself must not clip them;
+   .sw already clips at the screen edges) ---- */
+header .stw .strip{overflow:visible!important}
+
+/* ---- Today chip: hangs under the date row and only shows when another day is open ---- */
+header .tdy{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:5px;
+ height:22px;padding:0 12px;margin:0;border:0;border-radius:99px;background:var(--forest);color:#fff;
+ font:800 12px/1 'Baloo 2','Nunito',sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 3px 10px rgba(18,81,58,.28);
+ animation:tdyin .22s cubic-bezier(.2,.8,.25,1) both}
+header .tdy span{font-size:15px;line-height:1;margin-top:-1px}
+header .tdy:active{filter:brightness(1.15)}
+@keyframes tdyin{from{opacity:0;transform:translateX(-50%) translateY(-6px)}}
+.nomo header .tdy{animation:none}
+
+/* ---- changing day: the new day fades in quickly instead of starting from nothing ---- */
+#app.sl{animation:slx3 .2s cubic-bezier(.17,.84,.27,1) both}
+@keyframes slx3{from{opacity:.35;transform:translate3d(var(--dx,0px),0,0)}}
+.na #app.sl,.nomo #app.sl{animation:none!important}
+
+/* ---- weight page ---- */
+/* target weight: same bold rounded font as Start and Target above */
+.wxtt b{font:800 22px/1.15 'Baloo 2','Nunito',sans-serif;font-variant-numeric:tabular-nums}
+/* trend graph is taller; the page scrolls instead of squeezing it */
+#wsv{height:auto}
+
+/* ---- Food search window: white sheet, round close, pill toggle, soft inputs, green result card ---- */
+#fsdlg{background:rgba(10,45,32,.62)}
+#fsdlg .dlgb{background:#fff!important;border-radius:28px!important;padding:16px!important;box-shadow:none!important;max-width:380px}
+#fsdlg .dlgb>.row{align-items:center;margin-bottom:14px}
+#fsdlg h2{font:800 24px/1.1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;color:var(--tx);margin:0 0 0 2px}
+#fsdlg [data-dc]{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--sf);color:var(--tx);font-size:15px;line-height:1;display:grid;place-items:center;box-shadow:none}
+#fsdlg .fmt.hyn{margin-top:0;background:var(--sf);border-radius:99px;padding:4px}
+#fsdlg .fmt.hyn .hsl{top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--forest)!important;box-shadow:none}
+#fsdlg .fmt.hyn button{padding:10px 0;font:800 13px 'Baloo 2','Nunito',sans-serif;color:var(--mu)}
+#fsdlg .fmt.hyn button.on{color:#fff!important;font-weight:800}
+#fsdlg .fsi{gap:8px;margin-top:12px;flex-wrap:nowrap}
+#fsdlg input{height:42px;box-sizing:border-box;border:0!important;border-radius:14px;background:var(--sf)!important;padding:0 14px;font:800 13px 'Baloo 2','Nunito',sans-serif;color:var(--tx);box-shadow:none!important}
+#fsdlg input::placeholder{color:var(--mu);font-weight:700}
+#fsdlg .fsi input{flex:1 1 0}
+#fsdlg .sv{height:42px;padding:0 20px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:800 14px 'Baloo 2','Nunito',sans-serif;box-shadow:none}
+#fsdlg .fsr{margin-top:14px;padding:14px;border:0;border-radius:22px;background:#d6eedf}
+#fsdlg .fsh{align-items:flex-start;gap:10px}
+#fsdlg .fsw{min-width:0;display:grid;gap:2px}
+#fsdlg .fsh b{font:800 19px/1.15 'Baloo 2','Nunito',sans-serif}
+#fsdlg .fsw small{font-size:12px;font-weight:700;color:var(--mu)}
+#fsdlg .fsk{margin:0;flex:none;display:flex;align-items:baseline;gap:3px;color:var(--tx)}
+#fsdlg .fsk b{font:800 30px/1 'Baloo 2','Nunito',sans-serif;color:var(--tx)}
+#fsdlg .fsk span{font:800 12px 'Baloo 2','Nunito',sans-serif}
+#fsdlg .fsn{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#fsdlg .fsn div{display:block;padding:5px 11px;border-radius:99px;background:#fff}
+#fsdlg .fsn b{font:800 12px 'Baloo 2','Nunito',sans-serif}
+#fsdlg .fsn div:nth-child(1){background:#c8e87a}
+#fsdlg .fsn div:nth-child(3){background:#fde3bf}
+#fsdlg .fsa{margin-top:12px;padding:0;border-radius:0;background:none;font-size:12.5px;line-height:1.45}
+#fsdlg .fsr .cmn{margin-top:6px}
+#fsdlg .fsc{margin-top:12px;height:44px;border:0;border-radius:99px;background:#fff;color:var(--tx);font:800 14px 'Baloo 2','Nunito',sans-serif;box-shadow:none}
+#fsdlg .fsc svg{color:var(--ac)}
+#fsdlg .cmi input{min-width:0}
+#fsdlg .cmt{font-size:13px}
+#fsdlg .cmv{font:800 15px 'Baloo 2','Nunito',sans-serif}
+
+/* ---- meal plan card: breathing room above (streak / health chips) and below ---- */
+.card.plcd{margin-top:14px!important;margin-bottom:14px!important}
+.mch{margin-bottom:0}
+/* the search sheet fits its content instead of stretching to a fixed height */
+#fsdlg .dlgb{height:auto!important;max-height:var(--plh,88dvh)}

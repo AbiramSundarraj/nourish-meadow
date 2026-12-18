@@ -36,7 +36,7 @@ function fitWeight(){if(fitWeight.off||(wnOpen&&tab==='weight'))return;
  /* the calendar is opening or open: keep the page exactly as it is, un-zooming it here made it jump down */
  if(calOpen&&R.classList.contains('wfix'))return;
  R.classList.remove('wfix');if(!a)return;a.style.zoom='';a.classList.remove('wcmp','wcmp2');
- const pin=tab==='weight'?!twOpen:tab==='profile'&&!sec&&!!S.profile;
+ const pin=tab==='profile'&&!sec&&!!S.profile;
  if(!pin||calOpen||!nv||!a.lastElementChild)return;
  /* the page must end just above the menu on every screen: first tighten the spacing (Weight only), then scale the rest */
  const meas=()=>{scrollTo(0,0);const top=a.firstElementChild.getBoundingClientRect().top,need=a.lastElementChild.getBoundingClientRect().bottom-top;return{top,need,z:(nv.getBoundingClientRect().top-8-top)/need}};
@@ -163,6 +163,9 @@ function gSync(){document.body.dataset.tab=tab;padSync();
   const t=e.changedTouches&&e.changedTouches[0],dx=(t?t.clientX:lx)-x0,fl=Math.abs(vx)>.45?vx*140:0;
   const n=Math.max(minN,Math.min(maxN,Math.round(-(dx+fl)/step)));
   if(n===0){mv(0,true);setTimeout(()=>{if(s.isConnected&&!sw)clean();s.style.translate='';s.style.transition=''},230);return}
-  mv(-n*step,true);swB=true;setTimeout(()=>{swB=false;window.stripSkip=true;day=nd(n);wopen=false;slDir=n>0?1:-1;render()},190)};
+  mv(-n*step,true);swB=true;s.style.transitionDuration='.16s';
+  /* the strip keeps settling on screen while the new day is drawn straight away */
+  const nday=nd(n);s.dataset.kept='1';
+  requestAnimationFrame(()=>{window.stripSkip=true;window.stripKeep=s;day=nday;wopen=false;slDir=n>0?1:-1;render();setTimeout(()=>{swB=false},170)})};
  document.addEventListener('touchend',end,{passive:true});
  document.addEventListener('touchcancel',e=>{if(sw&&mode===1){end(e)}},{passive:true})}

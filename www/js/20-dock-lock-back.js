@@ -61,6 +61,8 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
   c.classList.toggle('fold',end);c.classList.toggle('drv',mid);
   if(mid)top.style.setProperty('height',(topH-y)+'px','important');else top.style.removeProperty('height');top.style.setProperty('--open',mid?Math.max(0,Math.min(1,1-(y/foldH-.4)/.35)):1);
   c.style.setProperty('--gh',(topH-y)+'px');c.style.setProperty('--fp',mid?Math.max(0,Math.min(1,(y/foldH-.5)/.3)):end?1:0);c.style.setProperty('--go',mid?Math.max(0,Math.min(1,1-(y/foldH-.1)/.35)):end?0:1);c.style.setProperty('--gl',mid?Math.max(0,Math.min(1,(y/foldH-.62)/.25)):end?1:0);
+  /* corner radius follows the block's height, so while it shrinks the ends are always oval, never a box with straight sides */
+  {const gh=topH-y,full=Math.max(26,gh/2),k=mid&&foldH>0?Math.min(1,y/(foldH*.4)):0;c.style.setProperty('--rm',(26+(full-26)*k)+'px')}
   sn.classList.toggle('on',y>0);sn.classList.add('pull');sn.style.height=y+'px';
   if(on!==null&&on!==end&&AN&&card.animate&&!touring)try{card.animate(end?[{transform:'scaleY(1)'},{transform:'scaleY(.965)',offset:.38},{transform:'scaleY(1.008)',offset:.7},{transform:'scaleY(1)'}]:[{transform:'scaleY(1)'},{transform:'scaleY(1.018)',offset:.4},{transform:'scaleY(1)'}],{duration:end?520:420,easing:'cubic-bezier(.3,.7,.3,1)'})}catch(e){}
   on=end;clipJournal()};
