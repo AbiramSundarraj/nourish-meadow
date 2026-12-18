@@ -125,3 +125,14 @@ header #tt>.mhi.wt small{display:block;overflow:hidden;text-overflow:ellipsis;wh
 #gsk.drv .gcd .gcl{top:0!important;bottom:auto!important;height:var(--gh,64px)!important;max-height:none!important;display:flex!important;align-items:center}
 #gsk.drv .gcd .gcl .gci{width:100%}
 #gsk.drv .gcd .gtop{padding-bottom:min(16px,calc(var(--open,1)*16px))!important}
+
+/* ---- folded bar: a little taller, and every radius derived from its height ----
+   --pill-h is the folded bar's height, --pill-r half of it (a true pill, all four corners equal).
+   While the card shrinks the radius eases from the open block's 26px to --pill-r, so the corners never jump at the end of the fold. */
+#gsk{--pill-h:44px;--pill-r:22px}
+#gsk .gcd .gcl .gci{box-sizing:border-box;min-height:var(--pill-h);padding-top:0!important;padding-bottom:0!important;align-items:center}
+#gsk.fold.pull .gcd .gcl{max-height:calc(var(--pill-h)*(1 - var(--open)))!important}
+#gsk.fold:not(.pull):not(.drv) .gcd{--cr:var(--pill-r)}
+#gsk.drv .gcd{--cr:calc(26px + var(--fp,0)*(var(--pill-r) - 26px))}
+#gsk .gcd .gcl,#gsk.fold .gcd .gcl,#gsk.drv .gcd .gcl,#gsk .gcd .gcl .gci{border-radius:var(--cr)!important}
+#gsk.fold:not(.pull):not(.drv) .gcd .gcl,#gsk.fold:not(.pull):not(.drv) .gcd .gcl .gci{border-radius:var(--pill-r)!important}
