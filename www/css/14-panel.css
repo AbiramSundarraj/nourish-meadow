@@ -162,7 +162,7 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 #wsv{display:block;width:100%;margin-top:8px}
 #wsv circle:not(#wcr):not(#wcg){display:none}
 #wsv .ln{stroke-width:2.6}
-#wsv .fa{fill:color-mix(in srgb,var(--ac) 16%,transparent)}
+#wsv .fa{fill:url(#wg1)}
 #wcr{r:5px;stroke:var(--cd);stroke-width:2}#wcg{r:9px}
 /* body mass index: category pill beside the title, big number, four-colour scale */
 .wxtop h2{margin:0}
@@ -174,3 +174,43 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 .wxh2 b{font-weight:800}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.wadd,.wni .sv,.wbp){color:#0f1f17}}
 :root[data-theme="dark"] :is(.wadd,.wni .sv,.wbp){color:#0f1f17}
+
+/* ================= round 2 ================= */
+/* ---- calorie card: the one-line summary fades in while the top half fades out, so numbers are visible all the way ---- */
+#gsk.drv .gcd .gcl{position:absolute!important;left:18px;right:18px;top:18px;max-height:64px!important;display:block!important;opacity:var(--fp,0)!important;z-index:3;transition:none!important}
+#gsk.fold .gcd .gcl{animation:none}
+
+/* ---- weight row on the calorie card: smaller pills, [weight] [avg | BMI] ... [+ Weight] ---- */
+#gsk .gcd .gtop .wtop .hh{min-height:34px;gap:5px}
+#gsk .gcd .gtop .wtop .hgt{flex:0 0 auto;font-size:12px;min-height:0}
+#gsk .gcd .gtop .wtop .hgt.gon{flex:1 1 auto;min-height:24px}
+#gsk .gcd .gtop .wtop .wtx{display:inline-block;max-width:100%;padding:5px 10px;font-size:12.5px;line-height:1.35;vertical-align:middle}
+#gsk .gcd .gtop .wtop .bmp{padding:5px 10px;font-size:12px;gap:0}
+#gsk .gcd .gtop .wtop .bmp .sep{display:inline-block;width:1px;height:11px;margin:0 8px;background:rgba(255,255,255,.4)}
+#gsk .gcd .gtop .wtop .bmp .dot{margin-left:6px}
+#gsk .gcd .gtop .wtop .wact{margin-left:auto}
+#gsk .gcd .gtop .wtop .wact .pl{padding:5px 11px;font-size:12px}
+
+/* ---- weight entry opens right where the row is: a pill slides over it, nothing opens below ---- */
+#gsk .gcd .gtop .wtop .wrw{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;overflow:visible;
+ background:#1d6a50;border-radius:99px;clip-path:inset(0 0 0 100% round 99px);transform:none;visibility:hidden;opacity:0;
+ transition:clip-path .3s cubic-bezier(.5,0,.2,1),opacity .15s .15s,visibility 0s .3s!important}
+#gsk .gcd .gtop .wtop .wrw.open{margin:0!important;max-height:none!important;clip-path:inset(0 0 0 0 round 99px);visibility:visible;opacity:1;
+ transition:clip-path .3s cubic-bezier(.2,.9,.3,1),opacity .12s,visibility 0s!important}
+#gsk .gcd .gtop .wtop .wrw .wri{overflow:visible;height:100%}
+#gsk .gcd .gtop .wtop .wrw .row{height:100%;padding:0 4px!important;gap:6px;align-items:center}
+#gsk .gcd .gtop .wtop .wrw .row>.wcx{flex:0 0 28px!important;width:28px;height:28px}
+#gsk .gcd .gtop .wtop .wrw .row>#wq{height:28px;min-height:0;font-size:15px}
+#gsk .gcd .gtop .wtop .wrw .row>.sv{height:28px;font-size:12.5px;padding:0 16px}
+.nomo #gsk .gcd .gtop .wtop .wrw{transition:none!important}
+
+/* ---- Weight tab: the entry replaces the heading row in place ---- */
+.wpg{position:relative;min-height:40px}
+.wpg .wne,.wpg .wne.open{position:absolute;inset:0;max-height:none;margin:0;overflow:visible}
+.wpg .wne{clip-path:inset(0 0 0 100% round 99px);transition:clip-path .3s cubic-bezier(.5,0,.2,1),opacity .15s .15s,visibility 0s .3s}
+.wpg .wne.open{clip-path:inset(0 0 0 0 round 99px);transition:clip-path .3s cubic-bezier(.2,.9,.3,1),opacity .12s,visibility 0s}
+.wpg .wni{height:100%;margin:0;padding:0 4px;gap:8px;box-sizing:border-box;box-shadow:none;border:1px solid var(--ln)}
+.wpg .wni .wcx{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--sf);color:var(--tx);font-size:13px}
+.wpg .wni input{height:32px;text-align:center}
+.wpg .wni .sv{height:32px;padding:0 18px}
+.nomo .wpg .wne{transition:none}

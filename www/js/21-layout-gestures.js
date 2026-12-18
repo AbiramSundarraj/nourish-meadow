@@ -25,6 +25,8 @@ function twFold(open,after){const e=document.getElementById('twe');if(!e)return;
 /* Weight tab and the Settings menu: shrink just enough to sit on one screen, then pin it so it cannot drift. A very
    short screen, or the open target editor, scrolls as usual. */
 function fitWeight(){if(fitWeight.off)return;const R=document.documentElement,a=document.getElementById('app'),nv=document.querySelector('nav');
+ /* the calendar is opening or open: keep the page exactly as it is, un-zooming it here made it jump down */
+ if(calOpen&&R.classList.contains('wfix'))return;
  R.classList.remove('wfix');if(!a)return;a.style.zoom='';
  const pin=tab==='weight'?!twOpen:tab==='profile'&&!sec&&!!S.profile;
  if(!pin||calOpen||!nv||!a.lastElementChild)return;

@@ -19,6 +19,10 @@ function undoToast(msg,undo){let u=document.getElementById('ut');if(!u){u=docume
  clearTimeout(undoToast.t);const ib=document.getElementById('ib'),top=ib&&ib.style.display!=='none'?ib.getBoundingClientRect().top:innerHeight-70;u.style.bottom=Math.max(70,innerHeight-top+6)+'px';
  u.innerHTML=`<span>${esc(msg)}</span><button type="button">Undo</button>`;u.classList.remove('msg');u.classList.add('show');
  u.querySelector('button').onclick=()=>{u.classList.remove('show');clearTimeout(undoToast.t);undo()};undoToast.t=setTimeout(()=>u.classList.remove('show'),5000)}
+/* a short note that fades away by itself (no button) */
+function tipToast(msg){let u=document.getElementById('ut');if(!u){u=document.createElement('div');u.id='ut';document.body.appendChild(u)}
+ clearTimeout(undoToast.t);clearTimeout(tipToast.t);const ib=document.getElementById('ib'),top=ib&&ib.style.display!=='none'?ib.getBoundingClientRect().top:innerHeight-70;u.style.bottom=Math.max(70,innerHeight-top+6)+'px';
+ u.innerHTML='<span>'+esc(msg)+'</span>';u.classList.add('msg','show');tipToast.t=setTimeout(()=>u.classList.remove('show'),2800)}
 function swipeDel(card){const k=card.dataset.ck,x=+card.dataset.cx,d0=day,snap=JSON.stringify({l:S.logs[d0]||[],a:(S.acts&&S.acts[d0])||[]});
  const arr=k==='f'?S.logs[d0]:(S.acts&&S.acts[d0]);if(!arr||!arr[x])return;const n=k==='f'?gn(arr,x):1,nm=n>1?n+' items':arr[x].name;ed=null;
  delAnim(card,()=>{arr.splice(x,n);save();render();undoToast('Deleted '+nm,()=>{const o=JSON.parse(snap);S.logs[d0]=o.l;S.acts=S.acts||{};S.acts[d0]=o.a;save();render()})})}

@@ -54,12 +54,13 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
  const top=c.querySelector('.gtop');
  let cur=0,raf=0,lt=performance.now();
  const paint=()=>{const touring=!!document.getElementById('tour'),
-   tg=touring||!canFold?0:Math.min(foldH,Math.max(0,scrollY*.6));
-  if(touring||!canFold){cur=tg;lt=performance.now()}else{const n=performance.now();cur+=(tg-cur)*(1-Math.exp(-Math.min(24,n-lt)/190));lt=n}
+   tg=touring||!canFold?0:Math.min(foldH,Math.max(0,scrollY*1.5));
+  if(touring||!canFold){cur=tg;lt=performance.now()}else{const n=performance.now();cur+=(tg-cur)*(1-Math.exp(-Math.min(24,n-lt)/70));lt=n}
   if(Math.abs(tg-cur)<.6)cur=tg;else if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()});
   const y=Math.round(cur),end=y>0&&y>=Math.round(foldH),mid=y>0&&!end;
   c.classList.toggle('fold',end);c.classList.toggle('drv',mid);
-  if(mid)top.style.setProperty('height',(topH-y)+'px','important');else top.style.removeProperty('height');top.style.setProperty('--open',mid?Math.max(0,1-y/foldH*1.6):1);
+  if(mid)top.style.setProperty('height',(topH-y)+'px','important');else top.style.removeProperty('height');top.style.setProperty('--open',mid?Math.max(0,Math.min(1,1-(y/foldH-.4)/.35)):1);
+  c.style.setProperty('--fp',mid?Math.max(0,Math.min(1,(y/foldH-.5)/.3)):end?1:0);
   sn.classList.toggle('on',y>0);sn.classList.add('pull');sn.style.height=y+'px';
   on=end;clipJournal()};
  c.onclick=e=>{if(c.classList.contains('fold')&&!e.target.closest('button,input'))scrollTo({top:0,behavior:'smooth'})};

@@ -35,7 +35,7 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
  {const cs=$('cs');if(cs)cs.onclick=closeCal}
  q('[data-today]').forEach(b=>b.onclick=()=>{day=todayS;calOpen=false;render()});
  if($('ct'))$('ct').onclick=()=>{if(!calTab()){if(day!==todayS){day=todayS;render()}return}
-  if(calOpen){closeCal();return}calOpen=true;const d=new Date(day+'T12:00:00');calY=d.getFullYear();calMo=d.getMonth();render()};
+  if(calOpen){closeCal();return}calOpen=true;const d=new Date(day+'T12:00:00');calY=d.getFullYear();calMo=d.getMonth();render();tipToast('Tip: swipe down to open the calendar')};
  q('[data-u]').forEach(b=>b.onclick=()=>{if(sub===b.dataset.u)return;subFrom=sub;sub=b.dataset.u;slDir=sub==='trends'?1:-1;scrollTo({top:0,behavior:'instant'});render(true)});
  const wsave=(id,fn)=>{const v=parseFloat($(id).value);if(v>20&&v<400){fn(Math.round(v*100)/100);save();render()}};
  if($('wpl'))$('wpl').onclick=()=>{wopen=!wopen;const w=document.querySelector('.wrw');if(!w){render();if(wopen&&$('wq'))$('wq').focus();return}
@@ -56,6 +56,7 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
   $('wadd').onclick=()=>{wnOpen=!wnOpen;$('wne').classList.toggle('open',wnOpen);$('wadd').textContent=wnOpen?'Cancel':'+ Weight';$('wadd').setAttribute('aria-expanded',wnOpen);if(wnOpen)setTimeout(()=>{if($('wnq'))$('wnq').focus({preventScroll:true})},AN?300:0);else if($('wnq'))$('wnq').blur()};
   $('wnsv').onclick=()=>{const v=parseFloat($('wnq').value);if(!(v>20&&v<400))return;S.weights[day]=Math.round(v*100)/100;wnOpen=false;save();render()};
   $('wnq').onkeydown=e=>{if(e.key==='Enter')$('wnsv').click()};
+  $('wnx').onclick=()=>$('wadd').click();
   const twu=v=>{v=Math.max(20,Math.min(300,Math.round(v*100)/100));$('tw').value=weightText(v);$('twi').textContent=twInfo(v)};
   q('[data-st]').forEach(b=>b.onclick=()=>twu((+$('tw').value||curW())+ +b.dataset.st));
   q('[data-tc]').forEach(b=>b.onclick=()=>twu(+b.dataset.tc));
