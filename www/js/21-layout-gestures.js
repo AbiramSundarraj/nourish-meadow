@@ -24,7 +24,9 @@ function twFold(open,after){const e=document.getElementById('twe');if(!e)return;
  twFold.a=e.animate([from,to],{duration:660,easing:'cubic-bezier(.33,.86,.3,1)'});twFold.a.onfinish=done}
 /* Weight tab and the Settings menu: shrink just enough to sit on one screen, then pin it so it cannot drift. A very
    short screen, or the open target editor, scrolls as usual. */
-function fitWeight(){if(fitWeight.off)return;const R=document.documentElement,a=document.getElementById('app'),nv=document.querySelector('nav');
+function fitWeight(){if(fitWeight.off||(wnOpen&&tab==='weight'))return;
+ /* the keyboard is up (typing a weight): the screen is shorter, but the page must keep its size */
+ if(document.body.classList.contains('kb')||isF(document.activeElement))return;const R=document.documentElement,a=document.getElementById('app'),nv=document.querySelector('nav');
  /* the calendar is opening or open: keep the page exactly as it is, un-zooming it here made it jump down */
  if(calOpen&&R.classList.contains('wfix'))return;
  R.classList.remove('wfix');if(!a)return;a.style.zoom='';

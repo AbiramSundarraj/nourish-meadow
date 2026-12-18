@@ -177,7 +177,7 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 
 /* ================= round 2 ================= */
 /* ---- calorie card: the one-line summary fades in while the top half fades out, so numbers are visible all the way ---- */
-#gsk.drv .gcd .gcl{position:absolute!important;left:18px;right:18px;top:18px;max-height:64px!important;display:block!important;opacity:var(--fp,0)!important;z-index:3;transition:none!important}
+#gsk.drv .gcd .gcl{position:absolute!important;left:0;right:0;top:0;max-height:64px!important;display:block!important;opacity:var(--fp,0)!important;z-index:3;transition:none!important}
 #gsk.fold .gcd .gcl{animation:none}
 
 /* ---- weight row on the calorie card: smaller pills, [weight] [avg | BMI] ... [+ Weight] ---- */
@@ -214,3 +214,42 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 .wpg .wni input{height:32px;text-align:center}
 .wpg .wni .sv{height:32px;padding:0 18px}
 .nomo .wpg .wne{transition:none}
+
+/* ================= round 3 ================= */
+/* narrower entry bars, right-aligned; ✕ and Save are inset by the same 3px so they sit concentric with the bar */
+#gsk .gcd .gtop .wtop .wrw{left:auto!important;width:208px!important}
+#gsk .gcd .gtop .wtop .wrw .row{padding:3px!important;gap:4px;align-items:stretch}
+#gsk .gcd .gtop .wtop .wrw .row>.wcx{flex:0 0 auto!important;width:auto;aspect-ratio:1;height:auto;align-self:stretch;padding:0;border-radius:50%}
+#gsk .gcd .gtop .wtop .wrw .row>#wq{height:auto;align-self:stretch;min-width:0}
+#gsk .gcd .gtop .wtop .wrw .row>.sv{height:auto;align-self:stretch;padding:0 14px;border-radius:99px}
+#gsk .gcd .gtop .wtop .bmp{transition:opacity .15s}
+#gsk .gcd .gtop .wtop:has(.wrw.open) .bmp{opacity:0}
+
+.wpg .wne,.wpg .wne.open{left:auto;width:228px}
+.wpg .wni{padding:3px;gap:4px;align-items:stretch}
+.wpg .wni .wcx{flex:none;width:auto;height:auto;aspect-ratio:1;align-self:stretch}
+.wpg .wni input{height:auto;align-self:stretch;min-width:0}
+.wpg .wni .sv{height:auto;align-self:stretch;padding:0 16px}
+.wpg .wpt{transition:opacity .15s}
+.wpg:has(.wne.open) .wpt{opacity:0}
+/* the earlier #wq / #wqs sizes were taller than the bar: make all three exactly the bar's inner height */
+#gsk .gcd .gtop .wtop .wrw .row>.wcx,#gsk .gcd .gtop .wtop .wrw .row>#wq,#gsk .gcd .gtop .wtop .wrw .row>#wqs{height:28px!important;min-height:0!important;margin:0!important;box-sizing:border-box}
+#gsk .gcd .gtop .wtop .wrw .row>.wcx{width:28px!important;flex:0 0 28px!important}
+#gsk .gcd .gtop .wtop .wrw .row>#wqs{padding:0 14px!important;line-height:28px}
+
+/* ================= round 4 ================= */
+/* Weight entry bars (calorie card and Weight tab): narrower, and ✕ / field / Save share one centre line with equal 3px insets */
+#gsk .gcd .gtop .wtop .wrw{width:172px!important}
+.wpg .wne,.wpg .wne.open{width:184px}
+#gsk .gcd .gtop .wtop .wrw .row,.wpg .wni{display:flex;align-items:center!important;gap:4px;padding:3px!important;box-sizing:border-box}
+#gsk .gcd .gtop .wtop .wrw .row{height:100%}
+#gsk .gcd .gtop .wtop .wrw .row>*,.wpg .wni>*{align-self:center!important;margin:0!important;box-sizing:border-box}
+#gsk .gcd .gtop .wtop .wrw .row>.wcx,.wpg .wni>.wcx{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;padding:0!important;border-radius:50%;line-height:1}
+#gsk .gcd .gtop .wtop .wrw .row>#wq,.wpg .wni>input{flex:1 1 0!important;width:0!important;min-width:0!important;padding:0 2px!important;text-align:center;-moz-appearance:textfield;appearance:textfield}
+#gsk .gcd .gtop .wtop .wrw .row>#wq{height:28px!important;font-size:15px}
+.wpg .wni>input{height:34px!important;font-size:17px}
+#wq::-webkit-outer-spin-button,#wq::-webkit-inner-spin-button,#wnq::-webkit-outer-spin-button,#wnq::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#gsk .gcd .gtop .wtop .wrw .row>.sv,.wpg .wni>.sv{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1!important;padding:0 12px!important;border-radius:99px}
+#gsk .gcd .gtop .wtop .wrw .row>#wqs{height:28px!important;padding:0 12px!important;line-height:1!important}
+.wpg .wni>.sv{height:34px!important}
+.wpg .wni>.wcx{width:34px;height:34px}
