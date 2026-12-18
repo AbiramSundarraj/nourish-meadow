@@ -23,14 +23,6 @@
    .sw already clips at the screen edges) ---- */
 header .stw .strip{overflow:visible!important}
 
-/* ---- Today chip: sits in the header, centred under the date strip, only while another day is open ---- */
-header .tdy{position:static;flex:none;display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;height:30px;margin:6px auto 2px;padding:0 16px;border:0;border-radius:99px;background:var(--forest);color:#fff;
- font:800 13px/1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none;animation:tdyin .22s cubic-bezier(.2,.8,.25,1) both}
-header .tdy span{font-size:17px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-1px}
-header .tdy:active{filter:brightness(1.15)}
-@keyframes tdyin{from{opacity:0;transform:translateY(-4px)}}
-.nomo header .tdy{animation:none}
-
 /* ---- changing day: the new day fades in quickly instead of starting from nothing ---- */
 #app.sl{animation:slx3 .2s cubic-bezier(.17,.84,.27,1) both}
 @keyframes slx3{from{opacity:.35;transform:translate3d(var(--dx,0px),0,0)}}
@@ -94,13 +86,31 @@ header .tdy:active{filter:brightness(1.15)}
 .wxc .wxtr .x{padding:5px 14px}
 .wxc .wxtg #twi{margin-top:4px;line-height:1.3}
 
-/* ---- Today chip: one of the header buttons, just left of search; only exists while another day is open ---- */
-header .tdy{position:absolute;top:16px;right:calc(var(--edge,12px) + 44px);z-index:2;height:38px;margin:0;padding:0 14px;border-radius:14px;gap:3px;box-sizing:border-box}
-header.hlt .tdy{right:calc(var(--edge,12px) + 132px)}
-body.calorie-log header .tdy{right:calc(var(--edge,12px) + 220px)}
-header.hlt #tt>.mhi.wt{padding-right:290px}
-header #tt>.mhi.wt>div{min-width:0}
-header #tt>.mhi.wt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---- Today chip: one persistent header button (js/19-render.js tdySync only flips .show / data-pos / data-dir) ----
+   hidden: transparent, shrunk towards the right and out of the tab order; .show: fades and scales in.
+   The slide between places (right) only exists while it is shown, so it never drifts across the header while invisible. ---- */
+header #tdy{position:absolute;top:16px;right:calc(var(--edge,12px) + 44px);z-index:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;
+ width:66px;height:38px;margin:0;padding:0;border:0;border-radius:14px;background:var(--forest);color:#fff;
+ font:800 13px/1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none;
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateX(10px) scale(.8);transform-origin:100% 50%;
+ transition:opacity .16s ease,transform .2s cubic-bezier(.4,0,1,1),scale .16s ease,visibility 0s linear .2s}
+header #tdy.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;
+ transition:opacity .2s ease,transform .3s cubic-bezier(.2,.9,.3,1.12),scale .16s ease,right .34s cubic-bezier(.3,.9,.3,1),visibility 0s}
+header #tdy[data-pos="log"]{right:calc(var(--edge,12px) + 220px)}
+header #tdy .tl,header #tdy .tr{display:none;font-size:17px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-1px}
+header #tdy[data-dir="fut"] .tl,header #tdy[data-dir="past"] .tr{display:inline}
+header #tdy:active{filter:brightness(1.15)}
+.nomo header #tdy,.nomo header #tdy.show{transition:none}
+@media (prefers-reduced-motion:reduce){header #tdy,header #tdy.show{transition:none}}
+
+/* greeting while another day is open: the Today chip takes the room to the left of search, so the avatar steps aside,
+   the date is the short form, and name and date each stay on one line (ellipsis if still too long) instead of
+   wrapping and pushing the two apart. The row keeps its height, so nothing below it moves. */
+header.hlt #tt>.mhi.wt{padding-right:296px;min-height:54px}
+header #tt>.mhi.wt .mav{display:none}
+header #tt>.mhi.wt>div{flex:1;min-width:0}
+header #tt>.mhi.wt :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header #tt>.mhi.wt small{margin-top:2px}
 
 /* ---- calorie bar (folded summary): the text clears the rounded ends and sits at the same distance on both sides ---- */
 #gsk .gcd .gci{padding-left:28px;padding-right:28px}

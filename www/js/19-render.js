@@ -3,6 +3,12 @@
 function armLabel(t,text,warn){if(!AN){t.textContent=text;t.style.color=warn?'var(--rd)':'';return}
  t.style.transition='opacity .22s ease,color .22s ease';t.style.opacity='0';
  setTimeout(()=>{if(!t.isConnected)return;t.textContent=text;t.style.color=warn?'var(--rd)':'';t.style.opacity='1'},220)}
+/* the Today chip is one persistent button in the header. render() only flips its state, so it fades and scales in and out,
+   and glides between its places when the tab changes, instead of being rebuilt (and replaying an entrance) on every render */
+function tdySync(want){const b=document.getElementById('tdy');if(!b)return;
+ b.dataset.pos=document.body.classList.contains('calorie-log')?'log':'std';
+ if(want){b.dataset.dir=day>todayS?'fut':'past';if(!b.classList.contains('show')){void b.offsetWidth;b.classList.add('show')}}
+ else b.classList.remove('show')}
 function qtText(){const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),ti=['today','weight','habits','profile'].indexOf(tab)+1,k=(n+ti*11+(tab==='today'&&sub==='trends'?5:0))%QUOTES.length;return'\u201c'+QUOTES[k]+'\u201d'}
 function render(f){if(!isF(document.activeElement))document.body.classList.remove('kb','kbi');document.body.classList.toggle('na',!f);document.body.classList.toggle('nomo',!AN);
  document.body.classList.toggle('calorie-log',tab==='today'&&sub==='log');
@@ -21,6 +27,7 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
  if(!nd){const keep=window.stripKeep;window.stripKeep=null;$('tt').innerHTML=strip('');
   const fresh=$('tt').querySelector('.strip');if(keep&&!keep.isConnected&&fresh&&keep.dataset.kept==='1'){fresh.replaceWith(keep);
    setTimeout(()=>{if(!keep.isConnected)return;fresh.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;calOpen=false;render()});keep.replaceWith(fresh)},170)}}
+ tdySync(!nd&&day!==todayS);
  {const sr=document.querySelector('.strip');if(sr&&oD&&oD!==day&&!window.stripSkip&&AN&&sr.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const n=Math.max(-6,Math.min(6,Math.round((new Date(day+'T12:00:00')-new Date(oD+'T12:00:00'))/864e5)));
   sr.animate([{translate:(n*sr.clientWidth/7)+'px 0'},{translate:'0 0'}],{duration:220,easing:'cubic-bezier(.25,.8,.3,1)'})}window.stripSkip=false}
