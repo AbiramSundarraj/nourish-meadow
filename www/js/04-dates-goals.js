@@ -39,6 +39,7 @@ function goalPills(y,m){if(!targets())return'';const nd=new Date(y,m+1,0).getDat
  const cs=goalStreak(),ms=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
  return `<div class="gsv"><div class="gsh"><span>Under your calorie goal · ${ms}</span><b>${ok}<small> of ${lg} logged day${lg===1?'':'s'}</small></b></div><div class="gpr" aria-label="One box per day, filled means a day under goal"><span class="gpw" style="grid-template-columns:repeat(${nd},minmax(0,1fr))">${cells.join('')}</span></div><div class="hlg2 glg"><span><i class="gok"></i>Under goal</span><span><i class="gov"></i>Over</span><span><i></i>Not logged</span></div><div class="gsf"><span>🔥 ${cs}-day streak</span><span>Best this month · ${best}</span></div></div>`}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtS=d=>+d.slice(8,10)+' '+MON[+d.slice(5,7)-1];
 const fmt=d=>d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]+'-'+d.slice(2,4);
 function strip(mini){const a=day<shift(todayS,-45)?day:shift(todayS,-45),z=day>shift(todayS,7)?day:shift(todayS,7);let h='';
  const wk=shift(day,-3);/* the selected day is always in the middle */

@@ -39,7 +39,7 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
  q('[data-u]').forEach(b=>b.onclick=()=>{if(sub===b.dataset.u)return;subFrom=sub;sub=b.dataset.u;slDir=sub==='trends'?1:-1;scrollTo({top:0,behavior:'instant'});render(true)});
  const wsave=(id,fn)=>{const v=parseFloat($(id).value);if(v>20&&v<400){fn(Math.round(v*100)/100);save();render()}};
  if($('wpl'))$('wpl').onclick=()=>{wopen=!wopen;const w=document.querySelector('.wrw');if(!w){render();if(wopen&&$('wq'))$('wq').focus();return}
-  w.classList.toggle('open',wopen);$('wpl').textContent=wopen?'Cancel':'+ Weight';if(wopen)setTimeout(()=>{if($('wq'))$('wq').focus({preventScroll:true})},AN?300:0);else if($('wq'))$('wq').blur()};
+  w.classList.toggle('open',wopen);$('wpl').textContent=wopen?'Cancel':'+ Weight';setTimeout(()=>{if(typeof dockSync==='function')dockSync()},480);if(wopen)setTimeout(()=>{if($('wq'))$('wq').focus({preventScroll:true})},AN?300:0);else if($('wq'))$('wq').blur()};
  if($('wqs'))$('wqs').onclick=()=>{const v=parseFloat($('wq').value);if(!(v>20&&v<400))return;S.weights[day]=Math.round(v*100)/100;wopen=false;save();const w=document.querySelector('.wrw');if(w)w.classList.remove('open');if($('wq'))$('wq').blur();setTimeout(()=>{setTimeout(()=>{const k=document.querySelector('.wtx');if(k&&k.animate)k.animate([{scale:1},{scale:1.12,background:'#ffd23f',color:'#17301f'},{scale:1}],{duration:600,easing:'ease-out'})},60);if(goalReached()){tab='weight';scrollTo({top:0});render(true)}else render()},AN?460:0)};
  if(tab==='today'&&sub==='log'){
   $('add').onclick=addEntry;$('ft').onkeydown=e=>{if(e.key==='Enter')addEntry()};
@@ -53,6 +53,9 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
   q('[data-rcf]').forEach(b=>b.onclick=()=>recalcDay(+b.dataset.rcf));
   q('[data-goai]').forEach(b=>b.onclick=()=>{tab='profile';sec='ai';PD=null;calOpen=false;scrollTo({top:0,behavior:'instant'});render(true)});}
  if(tab==='weight'){
+  $('wadd').onclick=()=>{wnOpen=!wnOpen;$('wne').classList.toggle('open',wnOpen);$('wadd').textContent=wnOpen?'Cancel':'+ Weight';$('wadd').setAttribute('aria-expanded',wnOpen);if(wnOpen)setTimeout(()=>{if($('wnq'))$('wnq').focus({preventScroll:true})},AN?300:0);else if($('wnq'))$('wnq').blur()};
+  $('wnsv').onclick=()=>{const v=parseFloat($('wnq').value);if(!(v>20&&v<400))return;S.weights[day]=Math.round(v*100)/100;wnOpen=false;save();render()};
+  $('wnq').onkeydown=e=>{if(e.key==='Enter')$('wnsv').click()};
   const twu=v=>{v=Math.max(20,Math.min(300,Math.round(v*100)/100));$('tw').value=weightText(v);$('twi').textContent=twInfo(v)};
   q('[data-st]').forEach(b=>b.onclick=()=>twu((+$('tw').value||curW())+ +b.dataset.st));
   q('[data-tc]').forEach(b=>b.onclick=()=>twu(+b.dataset.tc));
@@ -62,7 +65,7 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
   q('[data-ng]').forEach(b=>b.onclick=()=>leave(b.closest('.grc'),()=>{const p=S.profile,g=b.dataset.ng;p.goal=g;
    if(g==='maintain')p.twDone=p.tw;else{p.tw=0;delete p.twDir;delete p.twDone;twOpen=true}save();render();arrive(document.querySelector('.wxc'))}));
   if($('twc'))$('twc').onclick=()=>{if(S.profile){S.profile.tw=0;save();render()}};
-  const sv=$('wsv');if(sv&&WCH){const sel=i=>{if(wsel===WCH.k[i])return;wsel=WCH.k[i];const pt=WCH.pts[i];['wcr','wcg'].forEach(id=>{$(id).setAttribute('cx',pt[0]);$(id).setAttribute('cy',pt[1])});chartReadout($('wrd').parentNode,`<span class="mu" id="wrd">${fmt(wsel)}</span><b id="wrv">${weightText(S.weights[wsel])} kg</b>`)};
+  const sv=$('wsv');if(sv&&WCH){const sel=i=>{if(wsel===WCH.k[i])return;wsel=WCH.k[i];const pt=WCH.pts[i];['wcr','wcg'].forEach(id=>{$(id).setAttribute('cx',pt[0]);$(id).setAttribute('cy',pt[1])});chartReadout($('wrd').parentNode,`<span class="mu" id="wrd">${fmtS(wsel)}</span><b id="wrv">${weightText(S.weights[wsel])} kg</b>`)};
    const locate=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WCH.W;let bi=0,bd=1e9;WCH.pts.forEach((pt,i)=>{const d=Math.abs(pt[0]-x);if(d<bd){bd=d;bi=i}});return bi};
    graphScrub(sv,WCH.k.length,locate,sel,WCH.k.indexOf(wsel));
   }}

@@ -84,7 +84,10 @@ function weightAvg(d,offset=0){if(d>todayS)return 0;const v=Array.from({length:5
 const weightText=w=>Number(w).toFixed(2);
 /* calorie balance colour, by kcal left: above +400 the normal colour; +400 down to -100 a warning gradient that eases
    into yellow over the first 150 kcal and stays yellow; below -100 red */
-function balCol(left){return left>400?'#ffd23f':left<-100?'#ff6b5a':'#8ee06b'}
+/* kcal left: above +400 normal green; +400 to +250 blends to yellow; +250 to -100 solid yellow; below -100 red */
+function balCol(left){const G='#8ee06b',Y='#ffd23f',R='#ff6b5a';
+ if(left>400)return G;if(left<-100)return R;if(left<=250)return Y;
+ return `color-mix(in srgb,${Y} ${Math.round((400-left)/150*100)}%,${G})`}
 /* days in a row with food logged; today only counts once something is logged, so it does not reset in the morning */
 function logStreak(){const has=d=>((S.logs||{})[d]||[]).length>0;let d=has(todayS)?todayS:shift(todayS,-1),n=0;while(has(d)&&n<3650){n++;d=shift(d,-1)}return n}
 /* streak, water and habit chips plus one tip, as in the Meadow design */
@@ -103,7 +106,7 @@ function vToday(){const T=targets(day);if(!T)return'';const t=totals(),budget=T.
  return `${subTabs()}
 <div class="gsk" id="gsk"><div class="card gcd">
  <div class="gtop"><div class="gti">
- <div class="wtop"><div class="hh" style="margin-bottom:12px"><h2 class="hgt${greetOn()?' gon':''}" style="--gd:${-(Date.now()-GT0)}ms">${greetOn()?'<span class="grt">'+greetMsg()+'</span>':''}<span class="wtx">${weightText(S.weights[day]||0)} kg · BMI ${r1(bmi())}<i class="dot" style="background:${bmiCat(bmi())[1]}"></i></span></h2><div class="wact"><button class="pl" id="wpl">${wopen?'Cancel':'+ Weight'}</button></div></div><div class="wrw${wopen?' open':''}"><div class="wri"><div class="row" style="gap:8px;padding-bottom:12px"><button type="button" class="wcx" aria-label="Cancel" onclick="document.getElementById('wpl').click()">✕</button><input id="wq" type="number" inputmode="decimal" step="0.01" placeholder="kg" aria-label="Weight in kg"><button class="sv" id="wqs">Save</button></div></div></div></div>
+ <div class="wtop"><div class="hh" style="margin-bottom:12px"><h2 class="hgt${greetOn()?' gon':''}" style="--gd:${-(Date.now()-GT0)}ms">${greetOn()?'<span class="grt">'+greetMsg()+'</span>':''}<span class="wtx">${weightText(S.weights[day]||0)} kg${a5?`<em class="wav">avg ${weightText(a5)}</em>`:''}</span></h2><span class="bmp">BMI ${r1(bmi())}<i class="dot" style="background:${bmiCat(bmi())[1]}"></i></span><div class="wact"><button class="pl" id="wpl">${wopen?'Cancel':'+ Weight'}</button></div></div><div class="wrw${wopen?' open':''}"><div class="wri"><div class="row" style="gap:8px;padding-bottom:12px"><button type="button" class="wcx" aria-label="Cancel" onclick="document.getElementById('wpl').click()">✕</button><input id="wq" type="number" inputmode="decimal" step="0.01" placeholder="kg" aria-label="Weight in kg"><button class="sv" id="wqs">Save</button></div></div></div></div>
  <div class="hero2"><div class="ring"><svg viewBox="0 0 128 128" style="--glow:${col}"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--ln)" stroke-width="9"/><circle class="rg" cx="64" cy="64" r="54" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}" style="--c:${C};--f:${PV.r==null?C:PV.r}"/></svg><div><span class="big" style="color:${col}">${r0(Math.abs(left))}</span><span class="mu">kcal ${left<0?'over':'left'}</span></div></div>
  <div class="hsum"><div><span class="mu">Daily goal</span><b>${r0(T.cal)}</b></div><div><span class="mu">Eaten</span><b>${r0(t.cal)}</b></div><div><span class="mu">Burned</span><b>${r0(t.b)}</b></div><div><span class="mu">5-day avg</span><b>${weightText(a5)} kg</b>${a5&&p5?`<span class="mu"> ${a5-p5>0?'+':''}${weightText(a5-p5)}</span>`:''}</div></div></div></div></div>
  <div class="gcl"><div class="gci"><b style="color:${col}">${r0(Math.abs(left))} kcal ${left<0?'over':'left'}</b><span class="mu">${r0(t.cal)} / ${r0(budget)} kcal</span></div></div>

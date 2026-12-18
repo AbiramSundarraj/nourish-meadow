@@ -18,7 +18,7 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
   measuredW=innerWidth;measuredH=innerHeight;
   /* The keyboard resizes Android WebViews, but must not resize the card behind a popup. */
   if(!document.querySelector('.dlg')&&!isF(document.activeElement))R.style.setProperty('--card-vh',innerHeight/100+'px');
-  c.classList.add('gm');c.classList.remove('fold','pull','drv');c.querySelector('.gtop').style.height='';R.classList.remove('cfold');
+  c.classList.add('gm');c.classList.remove('fold','pull','drv');c.querySelector('.gtop').style.removeProperty('height');R.classList.remove('cfold');
   docH=R.scrollHeight;R.style.setProperty('--doc-h',docH+'px');R.classList.add('cfold');
   /* the two halves at their natural size, so the max-height ceilings are exact */
   R.style.setProperty('--th',gt.offsetHeight+'px');R.style.setProperty('--clh',gl.offsetHeight+'px');
@@ -59,7 +59,7 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
   if(Math.abs(tg-cur)<.6)cur=tg;else if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()});
   const y=Math.round(cur),end=y>0&&y>=Math.round(foldH),mid=y>0&&!end;
   c.classList.toggle('fold',end);c.classList.toggle('drv',mid);
-  top.style.height=mid?(topH-y)+'px':'';top.style.setProperty('--open',mid?Math.max(0,1-y/foldH*1.6):1);
+  if(mid)top.style.setProperty('height',(topH-y)+'px','important');else top.style.removeProperty('height');top.style.setProperty('--open',mid?Math.max(0,1-y/foldH*1.6):1);
   sn.classList.toggle('on',y>0);sn.classList.add('pull');sn.style.height=y+'px';
   on=end;clipJournal()};
  c.onclick=e=>{if(c.classList.contains('fold')&&!e.target.closest('button,input'))scrollTo({top:0,behavior:'smooth'})};
@@ -69,6 +69,8 @@ function dockSync(){const c=document.getElementById('gsk'),d=document.getElement
  window.__tick=paint;measure();on=null;paint();
  if(journal){dockSync.o=new ResizeObserver(clipJournal);dockSync.o.observe(card)}}
 document.getElementById('lku').onclick=unlock;
+/* the phone's login prompt opens by itself only after 5 s on the lock screen; the button works at once */
+function lkAuto(){lockUI(true);clearTimeout(lkAuto.t);lkAuto.t=setTimeout(()=>{const l=document.getElementById('lk');if(!document.hidden&&l&&l.classList.contains('show'))unlock()},5000)}
 window.addEventListener('focus',()=>{if(refreshWidgetSettings)refreshWidgetSettings()});
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){lockNudge().then(f=>{if(!f)widgetNudge()});bkFlush();if(LK.on&&cap()&&S.profile&&!LK.busy&&!document.getElementById('lk').classList.contains('show')){LK.hid=Date.now();lockUI(true)}return}
@@ -77,10 +79,10 @@ document.addEventListener('visibilitychange',()=>{
  if(refreshWidgetSettings)refreshWidgetSettings();
  if(LK.busy)return;
  /* back within 15 s: lift the cover. A screen that was already locked has no LK.hid, so it stays locked. */
- if(LK.hid){const away=Date.now()-LK.hid;LK.hid=0;if((away>=0&&away<LKMS)||Date.now()<=LK.grace)lockUI(false);else unlock()}
+ if(LK.hid){const away=Date.now()-LK.hid;LK.hid=0;if((away>=0&&away<LKMS)||Date.now()<=LK.grace)lockUI(false);else lkAuto()}
  notify();setTimeout(notify,1500);resumeAI()});
 /* cold start: show the lock screen with its button, and ask for the fingerprint as soon as it has painted */
-if(LK.on&&cap()&&S.profile){lockUI(true);setTimeout(()=>{if(!document.hidden)unlock()},150)}
+if(LK.on&&cap()&&S.profile){lockUI(true);lkAuto()}
 async function lockNudge(){try{if(LK.on||localStorage.getItem('ct1lkn')||!S.profile||Date.now()<LK.grace)return;const LN=cap()&&cap().LocalNotifications;if(!LN)return;localStorage.setItem('ct1lkn','1');await LN.schedule({notifications:[{id:7001,title:'🔒 Protect your data',body:'App lock is off. Turn it on in Settings › App settings.',channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',schedule:{at:new Date(Date.now()+2500)}}]});return true}catch(e){return false}}
 /* one-time reminder, like the app-lock one: the widget keeps today's calories on the home screen */
 async function widgetNudge(){try{if(localStorage.getItem('ct1wgn')||!S.profile||Date.now()<LK.grace)return;const LN=cap()&&cap().LocalNotifications;if(!LN)return;

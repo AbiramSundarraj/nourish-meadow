@@ -44,7 +44,7 @@ function lkFill(){const nm=((S.profile||{}).name||(S.user||{}).name||'').trim(),
  if(av){av.innerHTML=esc(ini);
   const im=av.querySelector('img');if(im)im.onerror=()=>{av.textContent=ini}}
  const nn=document.getElementById('lknm');if(nn)nn.textContent=nm||'Welcome back';const hi=document.getElementById('lkhi');if(hi)hi.style.display=nm?'':'none';
- const em=document.getElementById('lkem');if(em)em.textContent=u.email||'';
+ const em=document.getElementById('lkem');if(em)em.textContent='';
  const l=document.getElementById('lkl');if(l&&!l.firstChild)l.innerHTML='<i>'+(typeof OBLOGO==='string'?OBLOGO:'')+'</i><span class="spn" aria-label="Nourish">Nourish</span><div class="tgl">'+TAGLINE+'</div>'}
 function lockUI(show,msg){const l=document.getElementById('lk');if(show){lkFill();
  /* a confirm pop-up (Log out, Delete backup, ...) must not outlive the lock: it sits above the cover and would show on unlock */

@@ -55,7 +55,7 @@ header .stw .sw::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;l
 /* scroll fold, driven by the scroll itself */
 #gsk,#gsk .gcd,#gsk .gtop,#gsk .gcl,#gsn{transition:none!important}html{overflow-anchor:none}
 #gsk.drv .gcd .gtop{box-sizing:border-box;overflow:hidden!important;max-height:none!important;min-height:0;padding-top:min(18px,var(--open)*18px)!important;padding-bottom:0!important}
-#gsk.drv .gtop .gti{opacity:var(--open)}
+#gsk.drv .gtop .gti{opacity:var(--open)!important}
 /* header: search, plan, calendar, then the log / trends switch */
 header .hbt,#tt>.stw .tb{position:absolute;top:16px;width:38px!important;height:38px!important;border-radius:14px!important;padding:9px!important;background:var(--cd)!important;color:var(--tx);border:0!important;margin:0}
 header .hbt[hidden]{display:none}header .hbt svg{width:20px;height:20px;display:block}
@@ -108,3 +108,69 @@ header #lt .pi{background:var(--forest)!important}
 #gsk .gcd .gtop .wrw{transform:translateX(26px);transition:clip-path .42s cubic-bezier(.5,0,.2,1),transform .42s cubic-bezier(.5,0,.2,1),opacity .18s .24s,visibility 0s .44s!important}
 #gsk .gcd .gtop .wrw.open{transform:none;transition:clip-path .42s cubic-bezier(.2,.9,.3,1),transform .42s cubic-bezier(.2,.9,.3,1),opacity .15s!important}
 #gsk .gcd .gtop .wtx{transition:opacity .25s .2s!important}#gsk .gcd .gtop .wtop:has(.wrw.open) .wtx,#gsk .gcd .gtop .wtx:has(~*){transition:opacity .15s!important}
+
+/* ---- weight row: [weight + 5-day average] [BMI] [+ Weight]; the entry opens on its own row below, so nothing hides ---- */
+#gsk .gcd .gtop .wtop .hh{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:42px}
+#gsk .gcd .gtop .wtop .hgt{flex:1 1 auto;min-width:0;overflow:hidden;font-size:13px}
+#gsk .gcd .gtop .wtop .wtx{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 11px;transition:none!important;opacity:1!important}
+#gsk .gcd .gtop .wtop .wtx .wav{font-style:normal;font-weight:700;font-size:12px;margin-left:8px;color:#c3d8cb}
+#gsk .gcd .gtop .wtop .bmp{flex:none;display:inline-flex;align-items:center;white-space:nowrap;background:#1d6a50;color:#fff;border-radius:99px;padding:8px 11px;font-size:13px;font-weight:800;line-height:1.35}
+#gsk .gcd .gtop .wtop .bmp .dot{display:inline-block;width:7px;height:7px;margin:0 0 0 6px;border-radius:50%}
+#gsk .gcd .gtop .wtop .wact .pl{padding:7px 11px}
+#gsk .gcd .gtop .wtop .wrw{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;height:auto;display:block;margin:0;max-height:0;overflow:hidden;background:none;clip-path:none;transform:none;visibility:hidden;opacity:0;
+ transition:max-height .36s cubic-bezier(.2,.8,.25,1),margin-top .36s cubic-bezier(.2,.8,.25,1),opacity .22s ease,visibility 0s .36s!important}
+#gsk .gcd .gtop .wtop .wrw.open{max-height:52px;margin-top:10px;visibility:visible;opacity:1;transform:none;clip-path:none;
+ transition:max-height .36s cubic-bezier(.2,.8,.25,1),margin-top .36s cubic-bezier(.2,.8,.25,1),opacity .25s ease .08s,visibility 0s!important}
+#gsk .gcd .gtop .wtop .wrw .wri{overflow:hidden}
+.nomo #gsk .gcd .gtop .wtop .wrw{transition:none!important}
+/* ---- bottom menu bar: the tab label and its pill grow smoothly instead of snapping ---- */
+nav button{gap:0!important;transition:background-color .3s ease,color .3s ease,padding .38s cubic-bezier(.2,.8,.25,1)!important}
+nav button .nl{display:inline-block!important;max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;
+ transition:max-width .38s cubic-bezier(.2,.8,.25,1),margin-left .38s cubic-bezier(.2,.8,.25,1),opacity .18s ease}
+nav button.on .nl{max-width:96px;margin-left:7px;opacity:1;transition:max-width .38s cubic-bezier(.2,.8,.25,1),margin-left .38s cubic-bezier(.2,.8,.25,1),opacity .28s ease .1s}
+@media (prefers-reduced-motion:reduce){nav button,nav button .nl{transition:none!important}}
+
+/* ================= Weight tab, as in the design ================= */
+.wpg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 14px}
+.wpt{margin:0;font:800 32px/1.1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;color:var(--tx)}
+.wadd{flex:none;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:9px 18px;font:800 15px 'Baloo 2','Nunito',sans-serif;box-shadow:none}
+/* quick weight entry under the title */
+.wne{max-height:0;overflow:hidden;opacity:0;visibility:hidden;margin:0;transition:max-height .34s cubic-bezier(.2,.8,.25,1),margin .34s cubic-bezier(.2,.8,.25,1),opacity .2s ease,visibility 0s .34s}
+.wne.open{max-height:64px;margin:0 0 12px;opacity:1;visibility:visible;transition:max-height .34s cubic-bezier(.2,.8,.25,1),margin .34s cubic-bezier(.2,.8,.25,1),opacity .25s ease .08s,visibility 0s}
+.wni{display:flex;align-items:center;gap:10px;margin-bottom:4px;padding:6px 6px 6px 18px;background:var(--cd);border-radius:99px;box-shadow:0 4px 0 var(--ln)}
+.wni .mu{font-size:13px;font-weight:800;white-space:nowrap}
+.wni input{flex:1;min-width:0;height:36px;margin:0;border:0!important;background:none!important;box-shadow:none!important;text-align:right;font:800 20px 'Baloo 2','Nunito',sans-serif;color:var(--tx)}
+.wni .sv{flex:none;height:36px;padding:0 20px;border:0;border-radius:99px;background:var(--ac);color:#fff;font-weight:800}
+.nomo .wne,.nomo .wne.open{transition:none}
+/* current weight card */
+.wxl{text-transform:none;letter-spacing:0;font-size:14px}
+.wxdl{color:#1f7a4a}
+.wxv{margin:8px 0 0;gap:6px}
+.wxv b{color:var(--ac);font-size:56px}
+.wxv span{font:800 20px 'Baloo 2','Nunito',sans-serif;color:var(--mu)}
+.wxe span{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:800;color:var(--mu)}
+.wxe b{font:800 17px 'Baloo 2','Nunito',sans-serif}
+.wxt span{text-transform:none;letter-spacing:0;font-size:12.5px}
+.wxt b{font-size:22px}
+main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
+/* trend: title left, selected day right, one smooth green area */
+.card:has(#wsv){position:relative}
+.card:has(#wsv) .wro{position:absolute;top:19px;right:16px;margin:0;min-height:0;flex-direction:row-reverse;gap:0}
+.card:has(#wsv) .wro b{font:600 12.5px 'Nunito',sans-serif;color:var(--mu)}
+.card:has(#wsv) .wro .mu{font-size:12.5px}
+.card:has(#wsv) #wrd::before{content:"\00b7";margin:0 5px}
+#wsv{display:block;width:100%;margin-top:8px}
+#wsv circle:not(#wcr):not(#wcg){display:none}
+#wsv .ln{stroke-width:2.6}
+#wsv .fa{fill:color-mix(in srgb,var(--ac) 16%,transparent)}
+#wcr{r:5px;stroke:var(--cd);stroke-width:2}#wcg{r:9px}
+/* body mass index: category pill beside the title, big number, four-colour scale */
+.wxtop h2{margin:0}
+.wbp{animation:none;padding:4px 12px;font-size:12px;font-weight:800;color:#fff}
+.wxbn{margin-top:2px}.wxbn b{font:800 44px/1.1 'Baloo 2','Nunito',sans-serif}
+.wxb .wxg{height:10px;margin:14px 0 12px}
+.wxb .wxg i:nth-child(1){background:#d3ebf2}.wxb .wxg i:nth-child(2){background:#c6e77a}.wxb .wxg i:nth-child(3){background:#ffd23f}.wxb .wxg i:nth-child(4){background:#ff6b4a}
+.wxb .wxg b{top:-4px;width:5px;height:18px;border-radius:3px;background:var(--tx);box-shadow:0 0 0 2px var(--cd)}
+.wxh2 b{font-weight:800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.wadd,.wni .sv,.wbp){color:#0f1f17}}
+:root[data-theme="dark"] :is(.wadd,.wni .sv,.wbp){color:#0f1f17}
