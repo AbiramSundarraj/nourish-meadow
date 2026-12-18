@@ -92,9 +92,12 @@ function balCol(left){const G='#8ee06b',Y='#ffd23f',R='#ff6b5a';
 function logStreak(){const has=d=>((S.logs||{})[d]||[]).length>0;let d=has(todayS)?todayS:shift(todayS,-1),n=0;while(has(d)&&n<3650){n++;d=shift(d,-1)}return n}
 /* streak, water and habit chips plus one tip, as in the Meadow design */
 function mChips(t,T){const H=(S.habits||[]).filter(h=>hsch(h,day)),n=logStreak(),w=H.find(h=>/water/i.test(h.name)),c=[];
- c.push(['#ffe5bd','🔥 '+n,'day streak']);if(w)c.push(['#d3ebf2','💧 '+hv(w,day)+'/'+w.target,'glasses']);if(H.length)c.push(['#c6e77a','✅ '+H.filter(h=>hdone(h,day)).length+'/'+H.length,'habits']);
- const HI=hlth().items;if(HI.length)c.push(['#f7d8e6','📋 '+HI.filter(x=>hAns(day,x.id)===(x.bad?0:1)).length+'/'+HI.length,'health good']);
- return `<div class="mch">${c.map(x=>`<span style="background:${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></span>`).join('')}</div>`}
+ /* chip: background, big emoji, number, label (the emoji changes with progress so the row feels alive) */
+ c.push(['#ffe5bd',n>=30?'🏆':n>=7?'🚀':n>0?'🔥':'🌱',n,'day streak',n>0?'fire':'']);
+ if(w){const g=hv(w,day),full=w.target>0&&g>=w.target;c.push(['#d3ebf2',full?'🌊':'💧',g+'/'+w.target,'glasses',full?'':'drop'])}
+ if(H.length){const d=H.filter(h=>hdone(h,day)).length;c.push(['#c6e77a',d===H.length?'🎉':'🎯',d+'/'+H.length,'habits',d===H.length?'pop':''])}
+ const HI=hlth().items;if(HI.length){const g=HI.filter(x=>hAns(day,x.id)===(x.bad?0:1)).length;c.push(['#f7d8e6',g===HI.length?'💖':'🩺',g+'/'+HI.length,'health good',g===HI.length?'pop':''])}
+ return `<div class="mch">${c.map(x=>`<span style="background:${x[0]}"><i class="me ${x[4]}" aria-hidden="true">${x[1]}</i><em><b>${x[2]}</b><small>${x[3]}</small></em></span>`).join('')}</div>`}
 function vToday(){const T=targets(day);if(!T)return'';const t=totals(),budget=T.cal+t.b,left=budget-t.cal,p=S.profile;
  const goal={lose:'Weight loss',maintain:'Maintain',gain:'Weight gain'}[p.goal];
  const C=2*Math.PI*54,pc=Math.min(1,t.cal/budget),col=balCol(left);NV.r=C*(1-pc);const a5=weightAvg(day),p5=weightAvg(day,5);

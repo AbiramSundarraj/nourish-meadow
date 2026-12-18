@@ -269,10 +269,69 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 #gsk .gcd .gtop .wtop .wrw .row>.sv,.wpg .wni>.sv{padding:0 10px!important}
 #gsk .gcd .gtop .wtop .wrw .row>#wq{font-size:14px}
 .wpg .wni>.wcx{width:30px;height:30px}.wpg .wni>input{height:30px!important;font-size:16px}.wpg .wni>.sv{height:30px!important}
-/* while the weight bar is open the BMI pill tightens a little so it stays fully visible */
-#gsk .gcd .gtop .wtop .bmp{transition:padding .25s,font-size .25s}
-#gsk .gcd .gtop .wtop.cmp .bmp{padding:5px 8px;font-size:11.5px}
-#gsk .gcd .gtop .wtop.cmp .bmp .sep{margin:0 5px}
-#gsk .gcd .gtop .wtop.cmp .bmp .dot{margin-left:4px}
+/* the BMI pill keeps one size, open or closed (a little narrower than before so the weight bar still fits beside it) */
+#gsk .gcd .gtop .wtop .bmp,#gsk .gcd .gtop .wtop.cmp .bmp{padding:5px 8px;font-size:11.5px;transition:none}
+#gsk .gcd .gtop .wtop .bmp .sep,#gsk .gcd .gtop .wtop.cmp .bmp .sep{margin:0 5px}
+#gsk .gcd .gtop .wtop .bmp .dot,#gsk .gcd .gtop .wtop.cmp .bmp .dot{margin-left:4px}
 #gsk .gcd .gtop .wtop .wrw .row>.sv,.wpg .wni>.sv{padding:0 9px!important}
 #gsk .gcd .gtop .wtop .wrw .row>#wqs{padding:0 9px!important;font-size:12px}
+
+/* date strip: the dates are dragged sideways inside their own row; the page may still scroll up and down */
+header .stw .sw{touch-action:pan-y}
+header .stw .strip{will-change:translate}
+/* journal entries are as wide as the calorie card: the list keeps no side padding of its own,
+   the entry cards, meal headings and footers carry their own inset instead */
+.ents{padding-left:0!important;padding-right:0!important}
+.ents>.mlh,.ents>.mlf{padding-left:14px!important;padding-right:14px!important;box-sizing:border-box}
+
+/* calorie card: while it shrinks into the bar, the visible block and the summary line round off like a large pill
+   (--fp is the fold progress, 0 open to 1 folded; --gh is the visible block's height). */
+#gsk.drv .gcd .gtop{border-radius:calc(var(--cr) + var(--fp,0)*60px)!important}
+#gsk .gcd .gcl,#gsk.drv .gcd .gcl,#gsk.fold .gcd .gcl{border-radius:999px!important}
+
+/* Weight page, tightened when the screen is short so the whole page fits above the menu */
+#app.wcmp .wpg{margin-bottom:8px}
+#app.wcmp .card{padding:10px 12px!important;margin-bottom:8px!important}
+#app.wcmp .wxv{margin-top:4px}#app.wcmp .wxv b{font-size:42px}
+#app.wcmp .wxp{margin:10px 0 2px}
+#app.wcmp .wxts{margin-top:8px}#app.wcmp .wxt{padding:6px 4px}#app.wcmp .wxt b{font-size:18px}
+#app.wcmp .wxtg{margin-top:8px;padding-top:8px}#app.wcmp .wxtg #twi{margin-top:4px}
+#app.wcmp .wxbn b{font-size:30px}
+#app.wcmp .wxb .wxg{margin:10px 0 8px}#app.wcmp .wxh2{margin-top:4px}
+#app.wcmp h2{margin-bottom:4px}
+#app.wcmp #wsv{height:100px;width:100%}
+/* very short screens: drop the explanatory notes and flatten the chart */
+#app.wcmp2 .wxtg #twi,#app.wcmp2 .wxh2,#app.wcmp2 .wxs2{display:none}
+#app.wcmp2 #wsv{height:64px}
+#app.wcmp2 .wxv b{font-size:36px}
+#app.wcmp2 .wxp{margin:6px 0 0}
+#app.wcmp2 .wxts{margin-top:6px}
+#app.wcmp2 .wxt{padding:4px 4px}
+#app.wcmp2 .wxtg{margin-top:6px;padding-top:6px}
+#app.wcmp2 .wxtr .x{padding:5px 14px}
+#app.wcmp2 .wxbn b{font-size:24px}
+
+
+/* the one-line summary stays vertically centred in the block while it shrinks */
+#gsk.drv .gcd .gcl{top:0!important;bottom:auto!important;height:var(--gh,64px)!important;max-height:none!important;display:flex!important;align-items:center}
+#gsk.drv .gcd .gcl .gci{width:100%;box-sizing:border-box;padding-top:0;padding-bottom:0}
+
+/* day streak / glasses / habits / health chips: a big emoji beside the number */
+.mch{gap:6px}
+.mch span{flex-direction:row!important;justify-content:center;gap:7px;height:54px!important;padding:0 6px!important}
+.mch span em{display:flex;flex-direction:column;align-items:flex-start;font-style:normal;min-width:0}
+.mch span b{font-size:15px!important;line-height:1.15}
+.mch span small{font-size:9.5px;line-height:1.2}
+.mch .me{font-style:normal;font-size:26px;line-height:1;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.12));display:inline-block}
+.mch .me.fire{animation:mefire 1.6s ease-in-out infinite;transform-origin:50% 85%}
+.mch .me.drop{animation:medrop 2.2s ease-in-out infinite}
+.mch .me.pop{animation:mepop 1.8s ease-in-out infinite}
+@keyframes mefire{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.14) rotate(4deg)}}
+@keyframes medrop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mepop{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.mch .me{animation:none!important}}
+.nomo .mch .me{animation:none!important}
+
+/* shrinking: the numbers fade out first, then the one-line summary fades in (unfolding runs the same in reverse), so they never overlap */
+#gsk.drv .gcd .gtop .gti,#gsk.drv .gtop .gti{opacity:var(--go,1)!important}
+#gsk.drv .gcd .gcl{opacity:var(--gl,0)!important}
