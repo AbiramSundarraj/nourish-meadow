@@ -38,12 +38,19 @@ function goalPills(y,m){if(!targets())return'';const nd=new Date(y,m+1,0).getDat
   cells.push(`<i class="g${g||'n'}${ds===todayS?' gt':''}" title="${fmt(ds)}"></i>`)}
  const cs=goalStreak(),ms=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
  return `<div class="gsv"><div class="gsh"><span>Under your calorie goal · ${ms}</span><b>${ok}<small> of ${lg} logged day${lg===1?'':'s'}</small></b></div><div class="gpr" aria-label="One box per day, filled means a day under goal"><span class="gpw" style="grid-template-columns:repeat(${nd},minmax(0,1fr))">${cells.join('')}</span></div><div class="hlg2 glg"><span><i class="gok"></i>Under goal</span><span><i class="gov"></i>Over</span><span><i></i>Not logged</span></div><div class="gsf"><span>🔥 ${cs}-day streak</span><span>Best this month · ${best}</span></div></div>`}
+/* put a freshly drawn strip where it was (or on today, at the right end, the first time) and glide to the open day if it is out of view */
+function stripFit(old){const st=document.querySelector('header .strip');if(!st)return;st.scrollLeft=old==null?st.scrollWidth:old;
+ const sel=st.querySelector('.dy.sel');if(!sel)return;const l=sel.offsetLeft,vw=st.clientWidth;/* the strip is position:relative, so offsetLeft is within it */
+ if(old==null||l<st.scrollLeft||l+sel.offsetWidth>st.scrollLeft+vw){const to=Math.max(0,Math.min(st.scrollWidth-vw,l-(vw-sel.offsetWidth)/2));
+  if(old==null)st.scrollLeft=to;else if(st.scrollTo)st.scrollTo({left:to,behavior:'smooth'});else st.scrollLeft=to}}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtS=d=>+d.slice(8,10)+' '+MON[+d.slice(5,7)-1];
 const fmt=d=>d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]+'-'+d.slice(2,4);
-function strip(mini){const a=day<shift(todayS,-45)?day:shift(todayS,-45),z=day>shift(todayS,7)?day:shift(todayS,7);let h='';
- const wk=shift(day,-3);/* the selected day is always in the middle */
- for(let d=wk;d<=shift(wk,6);d=shift(d,1)){const dt=new Date(d+'T12:00:00');h+=`<button class="dy${d===day?' sel':''}${d===todayS?' td':''}" data-d="${d}"><span>${dt.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${dt.getDate()}</b></button>`}
+/* The date strip is a native, momentum-scrolling row of days that ends on today at the right edge: no future days.
+   It holds the last 90 days (more if the open day is older), shows seven at a time, and only a tap on a day changes
+   the day, so scrolling never redraws anything. */
+function strip(mini){const dn=Math.round((new Date(todayS+'T12:00:00')-new Date(day+'T12:00:00'))/864e5),back=Math.max(90,dn+6);let h='';
+ for(let n=back;n>=0;n--){const d=shift(todayS,-n),dt=new Date(d+'T12:00:00');h+=`<button class="dy${d===day?' sel':''}${d===todayS?' td':''}" data-d="${d}"><span>${dt.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${dt.getDate()}</b></button>`}
  let hi='';if(tab==='today'){const n=((S.profile&&S.profile.name)||(S.user&&S.user.name)||'').trim().split(/\s+/)[0]||'there';hi=`<div class="mhi${day!==todayS&&!mini?' wt':''}"><span class="mav">${esc(n[0].toUpperCase())}</span><div><b>Hi, ${esc(n)}</b><small>${new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:day!==todayS&&!mini?undefined:'long',day:'numeric',month:'short'})}</small></div></div>`}
  if(tab==='weight'||tab==='habits')hi=`<div class="mttl">${tab==='weight'?'Weight':'Habits'}</div>`;
  return `${hi}<div class="stw"><button class="tb" id="ct">Today${calTab()?`<span class="ar${calOpen?' up':''}">▾</span>`:''}</button><div class="sw"><div class="strip">${h}</div></div></div>${mini||''}`}

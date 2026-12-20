@@ -239,3 +239,9 @@ some extract functions by text boundaries, so renaming those boundary symbols ca
 using Java 17 or newer, without requiring the Android SDK.
 - **Apply a plan to dates or days.** Open **Show all plans**, tap a plan, and use **Apply this plan** at the bottom: add one or more specific dates, or switch to **Days of the week**, pick the days (e.g. Mon and Wed) and how many weeks to repeat from today. Days that already have a plan are kept unless **Replace existing plan** is ticked. The same box is in the plan editor.
 - Home-screen widget: the ring is a little smaller, each macro name has a gap above its bar, and the bars are thicker.
+
+# Date strip
+The row of days under the greeting is a native, momentum-scrolling strip that **ends on today** at the right edge (no future days).
+It holds the last 90 days (more if the open day is older), shows seven at a time and snaps to whole days. Scrolling only moves the
+row; tapping a day opens it, and the yellow marker sits on the open day. Picking a day from the calendar, or tapping **Today**,
+glides the strip to it. Swiping the page sideways still steps one day, but never past today.

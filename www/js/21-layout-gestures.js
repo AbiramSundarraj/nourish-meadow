@@ -111,7 +111,7 @@ function closeCalAnim(){if(!calOpen||closeCalAnim.b)return;const w=document.getE
  document.addEventListener('touchcancel',()=>{on=false},{passive:true})}
 let swB=false;
 function slideDay(dir){const a=document.getElementById('app'),nd=shift(day,dir);
- if(nd>shift(todayS,7))return;
+ if(nd>todayS)return;
  const go=()=>{day=nd;wopen=false;slDir=dir;render()};
  if(!AN||!a.animate||swB)return go();
  swB=true;const an=a.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d('+(-dir*40)+'px,0,0)'}],{duration:160,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
@@ -133,39 +133,4 @@ function gSync(){document.body.dataset.tab=tab;padSync();
  const m=document.getElementById('app');if(m)m.style.minHeight='';const hb=Math.round(document.querySelector('header').getBoundingClientRect().bottom);document.documentElement.style.setProperty('--hb',hb+'px');dockSync()}
 {const _r=render;render=function(f){_r(f);gSync();obSync();if(document.getElementById('tour'))trResize()}}
 
-/* date strip: the dates follow the finger inside the strip. Days before and after the visible seven are added while
-   dragging so the row never shows a gap, and on release it settles on the nearest day (a quick flick can go further). */
-{let sw=null,st=null,x0=0,y0=0,t0=0,lx=0,lt=0,vx=0,mode=0,step=0,maxN=0,minN=0,cells={},ex=[];
- const nd=n=>shift(day,n);
- const clean=()=>{ex.forEach(e=>e.remove());ex=[];cells={}};
- const build=()=>{const k=[...st.children].filter(c=>c.classList.contains('dy'));if(k.length<2)return false;
-  step=k[1].offsetLeft-k[0].offsetLeft;const w=k[0].offsetWidth,h=k[0].offsetHeight;if(!(step>0))return false;
-  k.forEach((c,i)=>cells[i-3]=c);
-  for(let n=-9;n<=9;n++){if(cells[n]||n>maxN+1&&n>3)continue;const dt=new Date(nd(n)+'T12:00:00'),b=document.createElement('button');
-   b.className='dy';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.cssText='position:absolute;top:0;left:'+(k[0].offsetLeft+(n+3)*step)+'px;width:'+w+'px!important;height:'+h+'px!important;pointer-events:none';
-   b.innerHTML='<span>'+dt.toLocaleDateString('en-US',{weekday:'short'})+'</span><b>'+dt.getDate()+'</b>';if(nd(n)===todayS)b.classList.add('td');
-   st.appendChild(b);ex.push(b);cells[n]=b}
-  return true};
- const mv=(dx,anim)=>{st.style.transition=anim?'translate .2s cubic-bezier(.25,.8,.3,1)':'none';st.style.translate=dx+'px 0'};
- const mark=dx=>{const n=Math.max(minN,Math.min(maxN,Math.round(-dx/step)));for(const k in cells)cells[k].classList.toggle('sel',+k===n);return n};
- const ok=e=>{if(e.touches.length!==1||document.querySelector('.dlg,.plsh,#tour')||calOpen||document.body.classList.contains('touring'))return false;return true};
- document.addEventListener('touchstart',e=>{mode=0;sw=e.target.closest&&e.target.closest('header .sw');if(!sw||!ok(e)||swB){sw=null;return}
-  st=sw.querySelector('.strip');if(!st)return;const t=e.touches[0];x0=lx=t.clientX;y0=t.clientY;t0=lt=Date.now();vx=0;
-  maxN=Math.round((new Date(shift(todayS,7)+'T12:00:00')-new Date(day+'T12:00:00'))/864e5);minN=-9},{passive:true});
- document.addEventListener('touchmove',e=>{if(!sw||!st||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-  if(!mode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)>Math.abs(dy)*1.1){clean();if(build())mode=1;else{sw=null;return}}else{sw=null;return}}
-  if(e.cancelable)e.preventDefault();
-  const now=Date.now();if(now>lt){vx=(t.clientX-lx)/(now-lt)*.6+vx*.4;lx=t.clientX;lt=now}
-  /* the future stops a week after today, so pulling past it resists */
-  let d=dx;const lim=-maxN*step;if(d<lim)d=lim+(d-lim)*.25;if(d>9*step)d=9*step;
-  mv(d);mark(d)},{passive:false});
- const end=e=>{if(!sw||!st){sw=null;return}const s=st;sw=null;if(mode!==1){clean();return}mode=0;
-  const t=e.changedTouches&&e.changedTouches[0],dx=(t?t.clientX:lx)-x0,fl=Math.abs(vx)>.45?vx*140:0;
-  const n=Math.max(minN,Math.min(maxN,Math.round(-(dx+fl)/step)));
-  if(n===0){mv(0,true);setTimeout(()=>{if(s.isConnected&&!sw)clean();s.style.translate='';s.style.transition=''},230);return}
-  mv(-n*step,true);swB=true;s.style.transitionDuration='.16s';
-  /* the strip keeps settling on screen while the new day is drawn straight away */
-  const nday=nd(n);s.dataset.kept='1';
-  requestAnimationFrame(()=>{window.stripSkip=true;window.stripKeep=s;day=nday;wopen=false;slDir=n>0?1:-1;render();setTimeout(()=>{swB=false},170)})};
- document.addEventListener('touchend',end,{passive:true});
- document.addEventListener('touchcancel',e=>{if(sw&&mode===1){end(e)}},{passive:true})}
+/* the date strip scrolls natively (see strip() and stripFit() in 04-dates-goals.js) */

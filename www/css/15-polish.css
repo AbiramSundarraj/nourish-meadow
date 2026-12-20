@@ -150,3 +150,19 @@ header #tt>.mhi.wt small{margin-top:2px}
 #gsk.drv .gcd{--cr:calc(26px + var(--fp,0)*(var(--pill-r) - 26px))}
 #gsk .gcd .gcl,#gsk.fold .gcd .gcl,#gsk.drv .gcd .gcl,#gsk .gcd .gcl .gci{border-radius:var(--cr)!important}
 #gsk.fold:not(.pull):not(.drv) .gcd .gcl,#gsk.fold:not(.pull):not(.drv) .gcd .gcl .gci{border-radius:var(--pill-r)!important}
+
+/* ---- date strip: a native scroller of days that ends on today (right edge), seven visible, snapping to whole days.
+   Scrolling only moves the row; a tap on a day opens it. The yellow marker belongs to the open day itself, so it
+   moves with the day instead of staying in the middle. ---- */
+header .stw .sw{overflow:hidden;touch-action:auto}
+header .stw .sw::before,header .stw .sw::after{display:none}
+header .stw .strip{display:flex!important;grid-template-columns:none!important;position:relative;width:100%!important;gap:2px;padding:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+ scrollbar-width:none;will-change:auto;animation:none;transform:none!important}
+header .stw .strip::-webkit-scrollbar{display:none}
+header .stw .strip .dy{flex:0 0 calc((100% - 12px)/7)!important;width:auto!important;scroll-snap-align:start;box-sizing:border-box}
+:root:root #tt .stw .dy.sel.dy{background:var(--sun)!important;border-color:var(--sun)!important;transition:background .2s}
+
+/* ---- weight card: "Current weight" and "Target weight" use one label style (same font, size, weight and case) ---- */
+.wxc .wxl,.wxc .wxtt span{font:inherit;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--mu)}
+.wxc .wxtt span{display:block;margin-bottom:0}

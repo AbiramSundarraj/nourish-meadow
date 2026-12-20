@@ -13,7 +13,7 @@ function qtText(){const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.get
 function render(f){if(!isF(document.activeElement))document.body.classList.remove('kb','kbi');document.body.classList.toggle('na',!f);document.body.classList.toggle('nomo',!AN);
  document.body.classList.toggle('calorie-log',tab==='today'&&sub==='log');
  document.body.classList.toggle('habit-edit',tab==='habits'&&!!hf);
- const oS=document.querySelector('.strip');let oD=null;if(oS){const mid=oS.scrollLeft+oS.clientWidth/2;let best=1e9;oS.querySelectorAll('.dy').forEach(b=>{const dd=Math.abs(b.offsetLeft+b.offsetWidth/2-mid);if(dd<best){best=dd;oD=b.dataset.d}})}
+ const oS=document.querySelector('.strip'),oSL=oS?oS.scrollLeft:null;/* the strip is a native scroller: its position survives the redraw */
  if(tab==='profile')calOpen=false;
  const $=id=>document.getElementById(id),q=s=>document.querySelectorAll(s);
  {const e=$('qt');if(e){e.textContent=tab==='profile'?'':qtText();e.style.display=tab==='profile'?'none':''}}
@@ -24,13 +24,8 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
  const a=$('app');a.innerHTML=({today:sub==='trends'?vTrends:vToday,weight:vWeight,habits:vHabits,health:vHealth,profile:vProfile}[tab])();NEWW=new WeakSet();
  if(tab==='profile'&&!S.profile&&!S.user){a.insertAdjacentHTML('afterbegin','<div class="card"><h2>Welcome back?</h2><div class="mu" style="font-size:12px;margin-bottom:8px">Sign in with Google to restore your data, or fill in your details below.</div><button class="gbtn" id="gsi2" type="button"><svg class="glg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button><div class="mu" id="sy" style="margin-top:8px;font-size:12px">'+esc(syncMsg)+'</div></div>');$('gsi2').onclick=gSignIn}
  {const dd=day===lastDay?0:(day>lastDay?1:-1),sk=tab==='profile'?(sec||''):null,sdd=sk!==null&&lastSk!==null&&sk!==lastSk?(sk===''?-1:1):0,sd=slDir||dd||sdd;lastDay=day;lastSk=sk;slDir=0;a.onanimationend=e=>{if(e.target===a)a.classList.remove('sl')};if(sd&&AN){a.style.setProperty('--dx',sd*28+'px');a.classList.remove('sl');void a.offsetWidth;a.classList.add('sl')}}
- if(!nd){const keep=window.stripKeep;window.stripKeep=null;$('tt').innerHTML=strip('');
-  const fresh=$('tt').querySelector('.strip');if(keep&&!keep.isConnected&&fresh&&keep.dataset.kept==='1'){fresh.replaceWith(keep);
-   setTimeout(()=>{if(!keep.isConnected)return;fresh.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;calOpen=false;render()});keep.replaceWith(fresh)},170)}}
+ if(!nd){$('tt').innerHTML=strip('');stripFit(oSL)}
  tdySync(!nd&&day!==todayS);
- {const sr=document.querySelector('.strip');if(sr&&oD&&oD!==day&&!window.stripSkip&&AN&&sr.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const n=Math.max(-6,Math.min(6,Math.round((new Date(day+'T12:00:00')-new Date(oD+'T12:00:00'))/864e5)));
-  sr.animate([{translate:(n*sr.clientWidth/7)+'px 0'},{translate:'0 0'}],{duration:220,easing:'cubic-bezier(.25,.8,.3,1)'})}window.stripSkip=false}
  {const bg=a.querySelector('.big'),tv=bg?parseFloat(bg.textContent):0;if(bg)countUp(bg,f?0:(PV.big[tab]||0));PV.big[tab]=tv;if(NV.b){PV.r=NV.r;PV.b=NV.b;NV.b=null}Object.assign(PB,NB);NB={};tkId=null}
  q('[data-s]').forEach(b=>b.onclick=()=>{day=shift(day,+b.dataset.s);render()});
  q('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;calOpen=false;render()});
