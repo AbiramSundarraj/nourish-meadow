@@ -1,7 +1,8 @@
 # Home-screen widget "On track today": calorie ring, macro bars, Log food, streak and 5-day weight.
 # Background is green / yellow / red by kcal left: above +400 normal, +400 to -100 yellow, below -100 red.
+# Design: Meadow (see the Meadow widget design): solid state fills, sunflower pill and Add button, Baloo 2 numbers, dots for macros.
 # Run after scripts/badge.py (which writes MainActivity.java).
-import glob, os, re, sys
+import glob, os, re, shutil, sys
 
 fs = glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True)
 if not fs:
@@ -14,7 +15,7 @@ pkg_line = [l for l in src.splitlines() if l.startswith('package ')][0]
 pk = pkg_line.split()[1].rstrip(';')
 
 res = 'android/app/src/main/res'
-for sub in ('layout', 'xml', 'values', 'values-night', 'drawable'):
+for sub in ('layout', 'layout-v26', 'xml', 'values', 'values-night', 'drawable', 'font'):
     os.makedirs(os.path.join(res, sub), exist_ok=True)
 
 # ---------- providers: CalWidget does the drawing, the other three only pick a layout ----------
@@ -33,6 +34,7 @@ import android.widget.RemoteViews;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -48,6 +50,7 @@ public class CalWidget extends AppWidgetProvider {
   static int gen = 0;          /* every redraw bumps it, which stops an older animation midway */
   static float[] shown = null; /* ring, protein, carbs, fat as last drawn */
   static int shownTint = 0;
+  static int shownTrack = 0;
   static float[] shownNum = null; /* kcal left, protein, carbs, fat grams as last drawn */
   /* while the app is on screen the widget cannot be seen, so the change is held and played when the app is left */
   static boolean appOpen = false;
@@ -132,15 +135,16 @@ public class CalWidget extends AppWidgetProvider {
     return PendingIntent.getActivity(c, code, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
   }
 
-  private static Bitmap ring(Context c, float f, int color) {
+  /* Meadow ring: a chunky stroke (9 in 78 in the design), drawn to the bitmap edge */
+  private static Bitmap ring(Context c, float f, int color, int track) {
     Bitmap b = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888);
     Canvas cv = new Canvas(b);
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     p.setStyle(Paint.Style.STROKE);
-    p.setStrokeWidth(13);
+    p.setStrokeWidth(35);
     p.setStrokeCap(Paint.Cap.ROUND);
-    RectF r = new RectF(7, 7, 293, 293); /* stroke is 13 wide: the outer edge sits on the bitmap edge */
-    p.setColor(c.getResources().getColor(R.color.nw_track));
+    RectF r = new RectF(17.5f, 17.5f, 282.5f, 282.5f); /* half the stroke in from the edge: the outer edge sits on the bitmap edge */
+    p.setColor(track);
     cv.drawArc(r, 0, 360, false, p);
     p.setColor(color);
     if (f > 0) cv.drawArc(r, -90, 360 * Math.min(f, 1f), false, p);
@@ -150,15 +154,15 @@ public class CalWidget extends AppWidgetProvider {
   /* a rounded bar, like the calorie bar in the app */
   private static float cl(float x) { return Math.max(0f, Math.min(1f, x)); }
 
-  /* a rounded bar in the macro's own colour, as on the Calorie tab */
-  private static Bitmap bar(Context c, float f, int color) {
-    Bitmap b = Bitmap.createBitmap(480, 24, Bitmap.Config.ARGB_8888);
+  /* a thin rounded bar in the macro's own colour (red when over), on the state's track colour */
+  private static Bitmap bar(Context c, float f, int color, int track) {
+    Bitmap b = Bitmap.createBitmap(480, 14, Bitmap.Config.ARGB_8888);
     Canvas cv = new Canvas(b);
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    p.setColor(c.getResources().getColor(R.color.nw_track));
-    cv.drawRoundRect(new RectF(0, 0, 480, 24), 12, 12, p);
+    p.setColor(track);
+    cv.drawRoundRect(new RectF(0, 0, 480, 14), 7, 7, p);
     p.setColor(color);
-    if (f > 0) cv.drawRoundRect(new RectF(0, 0, Math.max(24, 480 * Math.min(f, 1f)), 24), 12, 12, p);
+    if (f > 0) cv.drawRoundRect(new RectF(0, 0, Math.max(14, 480 * Math.min(f, 1f)), 14), 7, 7, p);
     return b;
   }
 
@@ -180,24 +184,42 @@ public class CalWidget extends AppWidgetProvider {
     return mix(green, c.getResources().getColor(R.color.nw_yellow), (400 - left) / 150f);
   }
 
-  /* the shapes: ring and bars at the given fractions, in the given colour */
-  /* fill: how full each shape is drawn (0..1 is used). The ring takes the balance colour; each bar keeps its macro colour. */
-  private static void paintShapes(RemoteViews v, Context c, float[] fill, int tint) {
-    int[] b = { R.id.nw_mp_b, R.id.nw_mc_b, R.id.nw_mf_b, R.id.nw_mb_b, R.id.nw_ms_b };
-    int[] col = { R.color.nw_m_pro, R.color.nw_m_carb, R.color.nw_m_fat, R.color.nw_m_fib, R.color.nw_m_sug };
-    v.setImageViewBitmap(R.id.nw_ring, ring(c, cl(fill[0]), tint));
-    for (int n = 0; n < 5; n++) v.setImageViewBitmap(b[n], bar(c, cl(fill[n + 1]), c.getResources().getColor(col[n])));
+  /* the track colour follows the same states as the background: green, yellow, red */
+  private static int trackFor(Context c, int goal, int left) {
+    int id = R.color.nw_track_green;
+    if (goal > 0 && left < -100) id = R.color.nw_track_red;
+    else if (goal > 0 && left <= 400) id = R.color.nw_track_yellow;
+    return c.getResources().getColor(id);
   }
 
-  /* the number counts up or down with the ring */
-  private static void paintNums(RemoteViews v, Context c, float[] n, int goal, int[] macroGoal) {
-    int left = Math.round(n[0]);
-    int[] tv = { R.id.nw_mp_v, R.id.nw_mc_v, R.id.nw_mf_v, R.id.nw_mb_v, R.id.nw_ms_v };
-    for (int i = 0; i < 5; i++) {
-      v.setTextViewText(tv[i], Math.round(n[i + 1]) + (macroGoal[i] > 0 ? "/" + macroGoal[i] : "") + " g");
+  /* the shapes: ring and bars at the given fractions (raw, so a bar past 1 turns red), in the given colours.
+     The ring takes the balance colour; each bar keeps its macro colour until its goal is passed. */
+  private static void paintShapes(RemoteViews v, Context c, float[] val, int tint, int track) {
+    int[] b = { R.id.nw_mp_b, R.id.nw_mc_b, R.id.nw_mf_b, R.id.nw_mb_b, R.id.nw_ms_b };
+    int[] col = { R.color.nw_m_pro, R.color.nw_m_carb, R.color.nw_m_fat, R.color.nw_m_fib, R.color.nw_m_sug };
+    v.setImageViewBitmap(R.id.nw_ring, ring(c, cl(val[0]), tint, track));
+    for (int n = 0; n < 5; n++) {
       /* fibre is a minimum to reach, so passing it is not a warning */
-      boolean over = i != 3 && macroGoal[i] > 0 && Math.round(n[i + 1]) > macroGoal[i];
-      v.setTextColor(tv[i], c.getResources().getColor(over ? R.color.nw_red : R.color.nw_tx));
+      boolean over = n != 3 && val[n + 1] > 1.0005f;
+      int color = c.getResources().getColor(over ? R.color.nw_over : col[n]);
+      v.setImageViewBitmap(b[n], bar(c, over ? 1f : cl(val[n + 1]), color, track));
+    }
+  }
+
+  /* the figures count up or down with the ring: "45/115 g", the amount in text colour (red when over), the goal muted */
+  private static void paintNums(RemoteViews v, Context c, float[] n, int goal, int[] macroGoal) {
+    int[] tv = { R.id.nw_mp_v, R.id.nw_mc_v, R.id.nw_mf_v, R.id.nw_mb_v, R.id.nw_ms_v };
+    int mu = c.getResources().getColor(R.color.nw_mu);
+    for (int i = 0; i < 5; i++) {
+      int got = Math.round(n[i + 1]);
+      boolean over = i != 3 && macroGoal[i] > 0 && got > macroGoal[i];
+      String lead = String.valueOf(got);
+      SpannableStringBuilder sb = new SpannableStringBuilder(lead);
+      sb.setSpan(new ForegroundColorSpan(c.getResources().getColor(over ? R.color.nw_over : R.color.nw_tx)), 0, lead.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      int at = sb.length();
+      sb.append(macroGoal[i] > 0 ? "/" + macroGoal[i] + " g" : " g");
+      sb.setSpan(new ForegroundColorSpan(mu), at, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      v.setTextViewText(tv[i], sb);
     }
   }
 
@@ -219,11 +241,12 @@ public class CalWidget extends AppWidgetProvider {
 
     /* normal (green) above +400 left, yellow warning from +400 to -100, red below -100 */
     int bg = R.drawable.nw_bg_green;
-    String head = "On track today";
+    String head = "On track";
     if (goal <= 0) { head = "Open to set up"; }
     else if (left < -100) { bg = R.drawable.nw_bg_red; head = "Over your goal"; }
     else if (left <= 400) { bg = R.drawable.nw_bg_yellow; head = "Near your goal"; }
     final int tint = tintFor(c, goal, left);
+    final int track = trackFor(c, goal, left);
     final int kcalGoal = goal;
     final int[] macroGoal = new int[5];
     final float[] toNum = { left, 0f, 0f, 0f, 0f, 0f };
@@ -245,33 +268,40 @@ public class CalWidget extends AppWidgetProvider {
       body.setSpan(new ForegroundColorSpan(dot), at, body.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
     v.setTextViewText(R.id.nw_body, body);
-    v.setTextViewText(R.id.nw_streak, "\\uD83D\\uDD25\\u2002" + streak + "d");
+    v.setTextViewText(R.id.nw_streak, streak + "d");
     v.setTextViewText(R.id.nw_big, goal > 0 ? String.format(Locale.US, "%,d", Math.abs(left)) : "--");
     v.setTextViewText(R.id.nw_unit, left < 0 && goal > 0 ? "kcal over" : "kcal left");
 
     int[] t = { R.id.nw_mp, R.id.nw_mc, R.id.nw_mf, R.id.nw_mb, R.id.nw_ms };
     String[] key = { "p", "c", "f", "fb", "su" };
-    String[] name = { "\\uD83C\\uDF57 Protein", "\\uD83C\\uDF5A Carbs", "\\uD83E\\uDD51 Fat", "\\uD83E\\uDD66 Fiber", "\\uD83C\\uDF6C Sugar" };
+    String[] name = { "Protein", "Carbs", "Fat", "Fiber", "Sugar" };
+    int[] dot = { R.color.nw_m_pro, R.color.nw_m_carb, R.color.nw_m_fat, R.color.nw_m_fib, R.color.nw_m_sug };
     final float[] to = new float[6];
     to[0] = allow > 0 ? (float) cal / allow : 0f;
     for (int n = 0; n < 5; n++) {
       int g = p.getInt("g" + key[n], 0), got = fresh ? p.getInt(key[n], 0) : 0;
       /* the heading and its figures are separate views, so the heading can have its own colour */
-      v.setTextViewText(t[n], name[n]);
+      /* a small dot in the macro's colour, then the name: the same on every Android version, unlike an emoji */
+      SpannableStringBuilder lab = new SpannableStringBuilder("\\u25cf");
+      lab.setSpan(new ForegroundColorSpan(c.getResources().getColor(dot[n])), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      lab.setSpan(new RelativeSizeSpan(0.8f), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      lab.append("\\u2002" + name[n]);
+      v.setTextViewText(t[n], lab);
       macroGoal[n] = g;
       toNum[n + 1] = got;
       to[n + 1] = g > 0 ? (float) got / g : 0f;
     }
-    v.setTextViewText(R.id.nw_foot, "Burned " + (fresh ? p.getInt("burn", 0) : 0) + " kcal");
 
     /* where the shapes are now: what was last drawn, or what was saved if the app was closed since */
     float[] from = shown;
     int fromTint = shownTint;
+    int fromTrack = shownTrack;
     if (from == null) {
       if (p.contains("ar")) {
         from = new float[] { p.getFloat("ar", 0f), p.getFloat("ab0", 0f), p.getFloat("ab1", 0f), p.getFloat("ab2", 0f), p.getFloat("ab3", 0f), p.getFloat("ab4", 0f) };
         fromTint = p.getInt("at", tint);
-      } else { from = to; fromTint = tint; }
+        fromTrack = p.getInt("atr", track);
+      } else { from = to; fromTint = tint; fromTrack = track; }
     }
     float[] fromNum = shownNum;
     if (fromNum == null) fromNum = p.contains("al")
@@ -280,26 +310,29 @@ public class CalWidget extends AppWidgetProvider {
     final int my = ++gen;
     final float[] start = from.clone();
     final int startTint = fromTint;
-    boolean same = fromTint == tint;
+    final int startTrack = fromTrack;
+    boolean same = fromTint == tint && fromTrack == track;
     for (int n = 0; n < 6; n++) if (Math.abs(from[n] - to[n]) > 0.0005f) same = false;
     for (int n = 0; n < 6; n++) if (Math.abs(startNum[n] - toNum[n]) > 0.5f) same = false;
     shown = to.clone();
     shownTint = tint;
+    shownTrack = track;
     shownNum = toNum.clone();
-    p.edit().putFloat("al", toNum[0]).putFloat("an0", toNum[1]).putFloat("an1", toNum[2]).putFloat("an2", toNum[3]).putFloat("an3", toNum[4]).putFloat("an4", toNum[5]).putFloat("ar", to[0]).putFloat("ab0", to[1]).putFloat("ab1", to[2]).putFloat("ab2", to[3]).putFloat("ab3", to[4]).putFloat("ab4", to[5]).putInt("at", tint).apply();
+    p.edit().putFloat("al", toNum[0]).putFloat("an0", toNum[1]).putFloat("an1", toNum[2]).putFloat("an2", toNum[3]).putFloat("an3", toNum[4]).putFloat("an4", toNum[5]).putFloat("ar", to[0]).putFloat("ab0", to[1]).putFloat("ab1", to[2]).putFloat("ab2", to[3]).putFloat("ab3", to[4]).putFloat("ab4", to[5]).putInt("at", tint).putInt("atr", track).apply();
 
     if (!animate || same) {
-      paintShapes(v, c, to, tint);
+      paintShapes(v, c, to, tint, track);
       paintNums(v, c, toNum, kcalGoal, macroGoal);
       for (int id : ids) m.updateAppWidget(id, v);
       return;
     }
     /* heading and background change at once; the ring, bars and numbers glide from where they were */
-    paintShapes(v, c, start, startTint);
+    paintShapes(v, c, start, startTint, startTrack);
     paintNums(v, c, startNum, kcalGoal, macroGoal);
     for (int id : ids) m.updateAppWidget(id, v);
     shown = start.clone();
     shownTint = startTint;
+    shownTrack = startTrack;
     shownNum = startNum.clone();
     for (int k = 1; k <= FRAMES; k++) {
       final int step = k;
@@ -308,20 +341,21 @@ public class CalWidget extends AppWidgetProvider {
           if (my != gen) return;
           float x = (float) step / FRAMES;
           float e = 1f - (1f - x) * (1f - x) * (1f - x); /* ease out */
-          float[] now = new float[6], fill = new float[6];
+          float[] now = new float[6];
           for (int n = 0; n < 6; n++) {
             now[n] = start[n] + (to[n] - start[n]) * e;
-            fill[n] = cl(start[n]) + (cl(to[n]) - cl(start[n])) * e;
           }
           int col = mix(startTint, tint, e);
+          int trk = mix(startTrack, track, e);
           RemoteViews f = new RemoteViews(c.getPackageName(), R.layout.widget_cal);
-          paintShapes(f, c, fill, col);
+          paintShapes(f, c, now, col, trk);
           float[] num = new float[6];
           for (int n = 0; n < 6; n++) num[n] = startNum[n] + (toNum[n] - startNum[n]) * e;
           paintNums(f, c, num, kcalGoal, macroGoal);
           try { m.partiallyUpdateAppWidget(ids, f); } catch (RuntimeException ex) { android.util.Log.e("NourishWidget", "frame failed", ex); }
           shown = now;
           shownTint = col;
+          shownTrack = trk;
           shownNum = num;
         }
       }, (long) k * FRAME_MS);
@@ -476,45 +510,69 @@ def root(name, kids):
     xml = box('LinearLayout', kids, h='match_parent', id='@+id/nw_root', background='@drawable/nw_bg_green', padding='12dp', orientation='vertical')
     put('layout/widget_%s.xml' % name, xml.replace('<LinearLayout ', '<LinearLayout %s ' % NS, 1))
 
-ring = img('ring', layout_width='match_parent', layout_height='match_parent', src='@drawable/nw_ring', padding='11dp', contentDescription='Calories against your goal')
-mid = box('LinearLayout', text('emo', '\U0001F525', 12, includeFontPadding='false') + text('big', '2,135', 17, includeFontPadding='false') + text('unit', 'kcal left', 11, 'mu', textStyle='normal', includeFontPadding='false'), orientation='vertical', layout_gravity='center')
-foot = text('foot', 'Burned 0 kcal', 11, 'mu', textStyle='normal', maxLines=1, ellipsize='end', layout_marginTop='4dp')
-logb = text('log', '+ Add', 12, 'on', background='@drawable/nw_btn', minHeight='30dp', includeFontPadding='false', layout_marginTop='4dp')
-left = box('LinearLayout', box('FrameLayout', ring + mid, h='0dp', layout_weight='1', layout_marginTop='4dp') + foot + logb,
-           w='0dp', h='match_parent', layout_weight='1', orientation='vertical')
-head = box('LinearLayout', text('head', 'On track today', 13, w='wrap_content', gravity='start', maxLines=1)
-           + text('body', '72.4 kg  \u00b7  BMI 23.1', 10, 'mu', w='0dp', layout_weight='1', gravity='end', textStyle='normal', maxLines=1, ellipsize='end', layout_marginStart='10dp')
-           + text('streak', '\U0001F525 1d', 10, 'mu', w='wrap_content', textStyle='normal', maxLines=1, layout_marginStart='10dp'),
-           orientation='horizontal', gravity='center_vertical', paddingStart='8dp', paddingEnd='8dp')
-macros = ''
-gap = box('FrameLayout', '', h='0dp', layout_weight='1')
-rows = (('mp', '\U0001F357 Protein'), ('mc', '\U0001F35A Carbs'), ('mf', '\U0001F951 Fat'), ('mb', '\U0001F966 Fiber'), ('ms', '\U0001F36C Sugar'))
-for k, (i, label) in enumerate(rows):
-    row = text(i, label, 12, 'hd', w='wrap_content', gravity='start', textStyle='normal', maxLines=1, includeFontPadding='false') \
-        + text(i + '_v', '0 g', 12, 'tx', w='0dp', layout_weight='1', gravity='start', textStyle='normal', maxLines=1, ellipsize='end', layout_marginStart='6dp', includeFontPadding='false')
-    if k: macros += gap  # equal stretchy space between the rows
-    macros += box('LinearLayout', row, orientation='horizontal', **({'layout_marginTop': '4dp'} if k == 0 else {}))
-    macros += img(i + '_b', layout_width='match_parent', layout_height='6dp', layout_marginTop='4dp', scaleType='fitXY', contentDescription=label[2:] + ' progress')
-# the Add button is 30dp tall and the Sugar bar 6dp, so a 12dp spacer under the bar puts the bar's middle level with the button's middle
-right = box('LinearLayout', macros + box('FrameLayout', '', h='12dp'), w='0dp', h='match_parent', layout_weight='1.35', layout_marginStart='10dp', orientation='vertical')
-root('cal', head + box('LinearLayout', left + right, h='0dp', layout_weight='1', orientation='horizontal'))
+FONT = False  # Baloo 2 as a font resource needs API 26, so the v26 layout carries it and the base layout falls back to the system font
+def num(i, t, size, color='tx', **k):
+    if FONT: k['fontFamily'] = '@font/baloo2_extrabold'; k['textStyle'] = 'normal'
+    return text(i, t, size, color, **k)
+
+def build():
+    ring = img('ring', layout_width='match_parent', layout_height='match_parent', src='@drawable/nw_ring', contentDescription='Calories against your goal')
+    mid = box('LinearLayout', num('big', '2,135', 22, includeFontPadding='false') + text('unit', 'kcal left', 10, 'mu', includeFontPadding='false', layout_marginTop='2dp'), orientation='vertical', layout_gravity='center')
+    logb = text('log', '+ Add', 12, 'on', background='@drawable/nw_btn', minHeight='26dp', includeFontPadding='false', layout_marginTop='5dp')
+    left = box('LinearLayout', box('FrameLayout', ring + mid, h='0dp', layout_weight='1') + logb,
+               w='0dp', h='match_parent', layout_weight='1', orientation='vertical', layout_marginTop='6dp')
+    head = box('LinearLayout',
+               text('head', 'On track', 11, 'on', w='wrap_content', maxLines=1, background='@drawable/nw_pill', paddingStart='10dp', paddingEnd='10dp', paddingTop='3dp', paddingBottom='3dp', includeFontPadding='false')
+               + text('body', '72.4 kg  \u00b7  BMI 23.1', 11, 'mu', w='0dp', layout_weight='1', gravity='end', textStyle='normal', maxLines=1, ellipsize='end', layout_marginStart='8dp')
+               + img('flame', layout_width='12dp', layout_height='12dp', src='@drawable/nw_flame', layout_marginStart='8dp', contentDescription='Day streak')
+               + text('streak', '1d', 11, 'mu', w='wrap_content', textStyle='normal', maxLines=1, layout_marginStart='3dp'),
+               orientation='horizontal', gravity='center_vertical', minHeight='22dp')
+    gap = box('FrameLayout', '', h='0dp', layout_weight='1')
+    rows = (('mp', 'Protein'), ('mc', 'Carbs'), ('mf', 'Fat'), ('mb', 'Fiber'), ('ms', 'Sugar'))
+    macros = ''
+    for k, (i, label) in enumerate(rows):
+        row = text(i, '\u25cf ' + label, 11, 'hd', w='0dp', layout_weight='1', gravity='start', maxLines=1, includeFontPadding='false') \
+            + text(i + '_v', '0 g', 11, 'tx', w='wrap_content', gravity='end', textStyle='normal', maxLines=1, includeFontPadding='false')
+        if k: macros += gap  # equal stretchy space between the rows
+        macros += box('LinearLayout', row, orientation='horizontal', gravity='center_vertical')
+        macros += img(i + '_b', layout_width='match_parent', layout_height='4dp', layout_marginTop='2dp', scaleType='fitXY', contentDescription=label + ' progress')
+    # the Add button is 26dp tall and the Sugar bar 4dp, so an 11dp spacer under the bar puts the bar's middle level with the button's middle
+    right = box('LinearLayout', macros + box('FrameLayout', '', h='11dp'), w='0dp', h='match_parent', layout_weight='1.35', layout_marginStart='14dp', layout_marginTop='6dp', orientation='vertical')
+    return head + box('LinearLayout', left + right, h='0dp', layout_weight='1', orientation='horizontal')
+
+def root(folder, name, kids):
+    xml = box('LinearLayout', kids, h='match_parent', id='@+id/nw_root', background='@drawable/nw_bg_green', paddingStart='14dp', paddingEnd='14dp', paddingTop='12dp', paddingBottom='12dp', orientation='vertical')
+    put('%s/widget_%s.xml' % (folder, name), xml.replace('<LinearLayout ', '<LinearLayout %s ' % NS, 1))
+
+root('layout', 'cal', build())
+FONT = True
+root('layout-v26', 'cal', build())
+shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'baloo2_extrabold.ttf'), os.path.join(res, 'font', 'baloo2_extrabold.ttf'))
 
 def shape(name, inner, radius=None, kind='rectangle'):
     r = '<corners android:radius="%s" />' % radius if radius else ''
     put('drawable/%s.xml' % name, '<shape %s android:shape="%s">%s%s</shape>\n' % (NS, kind, inner, r))
 for n in ('green', 'yellow', 'red'):
-    shape('nw_bg_' + n, '<gradient android:angle="315" android:startColor="@color/nw_tint_%s" android:endColor="@color/nw_bg" />' % n, '26dp')
-shape('nw_btn', '<solid android:color="@color/nw_btn" />', '16dp')
-put('drawable/nw_ring.xml', '<shape %s android:shape="oval"><stroke android:width="4dp" android:color="@color/nw_track" /></shape>\n' % NS)
+    shape('nw_bg_' + n, '<solid android:color="@color/nw_bg_%s" />' % n, '28dp')
+shape('nw_btn', '<solid android:color="@color/nw_btn" />', '13dp')
+shape('nw_pill', '<solid android:color="@color/nw_btn" />', '99dp')
+put('drawable/nw_ring.xml', '<shape %s android:shape="oval"><stroke android:width="4dp" android:color="@color/nw_track_green" /></shape>\n' % NS)
+# the streak flame, drawn as a stroke so it takes the muted text colour by day and night
+put('drawable/nw_flame.xml', '<vector %s android:width="12dp" android:height="12dp" android:viewportWidth="24" android:viewportHeight="24">'
+    '<path android:strokeColor="@color/nw_mu" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" '
+    'android:pathData="M12 3c1 3.2 4.5 5 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.8.9-3 2-4.2.3 1.2 1 1.9 1.7 2.1C11.3 7.7 11 5.5 12 3Z" /></vector>\n' % NS)
 
 def colors(folder, values, extra=''):
     put(folder + '/nw_widget.xml', '<resources>' + ''.join('<color name="nw_%s">#%s</color>' % kv for kv in values.items()) + extra + '</resources>\n')
 names = [('cal', 'calories', 'Calories, macros, streak and weight, with an Add button.', 4, 2, 250, 110)]
-colors('values', dict(bg='FFFFFF', tx='1B1A24', hd='000000', mu='6F6E7C', ac='6D4AFF', btn='6D4AFF', on='FFFFFF', over='CC2D4F', track='EDEBF4',
-       m_pro='1FA99A', m_carb='E3A248', m_fat='E57C6C', m_fib='6DA544', m_sug='D2578F', carb='B7740F', fat='C4487A', green='1F9D5B', yellow='C98A00', red='D13B3B', tint_green='F2FBF6', tint_yellow='FFFAEC', tint_red='FFF5F5'),
+# green / yellow / red are the ring colours for the three states; bg_* and track_* are the state fill and the ring and bar track
+colors('values', dict(bg_green='E6F4D6', bg_yellow='FFF0C4', bg_red='FFE1D9', tx='17301F', hd='17301F', mu='61776A', ac='2E9D5B', btn='FFD23F', on='17301F', over='D13B3B',
+       track_green='CFE3BE', track_yellow='F2E1A6', track_red='F3C6BA',
+       m_pro='6BA82A', m_carb='F0A830', m_fat='E8708F', m_fib='2EA66B', m_sug='4AA8D8', green='2E9D5B', yellow='E0A100', red='E2573F'),
        ''.join('<string name="nw_label_%s">Nourish %s</string><string name="nw_desc_%s">%s</string>' % (n, l, n, t.replace("'", "\\'")) for n, l, t, *_ in names))
-colors('values-night', dict(bg='1E1C27', tx='F1F0F8', hd='F1F0F8', mu='A3A1B3', ac='A995FF', btn='6D4AFF', on='FFFFFF', over='FF7A93', track='322F40',
-       m_pro='4FD1C0', m_carb='EAB463', m_fat='EE9183', m_fib='9DD36F', m_sug='F08CB8', carb='EFB65A', fat='F08FAE', green='4FD18B', yellow='F2C14E', red='FF7A7A', tint_green='1E252A', tint_yellow='262326', tint_red='281F28'))
+colors('values-night', dict(bg_green='12513A', bg_yellow='4A3A12', bg_red='4D2420', tx='F2F6EA', hd='F2F6EA', mu='B4C8BB', ac='FFD23F', btn='FFD23F', on='17301F', over='FF8F8F',
+       track_green='1F6B50', track_yellow='66521E', track_red='6B3B35',
+       m_pro='C6E77A', m_carb='FFC766', m_fat='FF9FBF', m_fib='8FE0B0', m_sug='8FD3F0', green='FFD23F', yellow='FFC247', red='FFB39B'))
 for n, l, t, cw, ch, mw, mh in names:
     put('xml/widget_%s_info.xml' % n, '<appwidget-provider %s %s />\n' % (NS, A(minWidth='%ddp' % mw, minHeight='%ddp' % mh, targetCellWidth=cw, targetCellHeight=ch,
         description='@string/nw_desc_' + n, initialLayout='@layout/widget_' + n, previewLayout='@layout/widget_' + n,
@@ -608,6 +666,8 @@ if 'WidgetBridge' not in src:
 # ---------- self check: nothing silently half-applied ----------
 for f in (os.path.join(d, 'CalWidget.java'),
           os.path.join(res, 'layout', 'widget_cal.xml'),
+          os.path.join(res, 'layout-v26', 'widget_cal.xml'),
+          os.path.join(res, 'font', 'baloo2_extrabold.ttf'),
           os.path.join(res, 'xml', 'widget_cal_info.xml'),
           os.path.join(res, 'values', 'nw_widget.xml')):
     if not os.path.exists(f):

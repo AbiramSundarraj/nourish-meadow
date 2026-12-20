@@ -166,8 +166,10 @@ run that built the APK.
 
 When a save changes today's figures, the widget's ring and the three macro bars glide to their new values
 (about half a second, eased) instead of jumping; the ring colour fades along with them. Updates Android makes
-on its own (date change, resize, reboot) draw the final state at once. The macro headings (Protein, Carbs, Fat)
-are black by day and light by night; the figures beside them keep their own colour.
+on its own (date change, resize, reboot) draw the final state at once. The widget uses the Meadow design: a solid fill per state (soft green, butter yellow, soft coral by day; deep green, brown, maroon by night),
+a sunflower status pill and **+ Add** button, Baloo 2 numbers (bundled from `scripts/fonts/`, used on Android 8+), a flame icon for the streak,
+and small coloured dots instead of emoji in front of the five macro names. The ring and bar tracks follow the state colour. A macro that goes over
+its goal turns its bar and figure red (fibre is a minimum, so it never does). The macro names are dark by day and light by night; the figures keep their own colour.
 
 Calorie balance colours, in the widget and on the app's calorie card, go by kcal left: above +400 the normal
 colour; from +400 down to -100 a yellow warning (the colour eases from normal into yellow over the first 150 kcal,

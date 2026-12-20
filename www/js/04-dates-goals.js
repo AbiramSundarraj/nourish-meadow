@@ -44,7 +44,7 @@ const fmt=d=>d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]+'-'+d.slice(2,4);
 function strip(mini){const a=day<shift(todayS,-45)?day:shift(todayS,-45),z=day>shift(todayS,7)?day:shift(todayS,7);let h='';
  const wk=shift(day,-3);/* the selected day is always in the middle */
  for(let d=wk;d<=shift(wk,6);d=shift(d,1)){const dt=new Date(d+'T12:00:00');h+=`<button class="dy${d===day?' sel':''}${d===todayS?' td':''}" data-d="${d}"><span>${dt.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${dt.getDate()}</b></button>`}
- let hi='';if(tab==='today'){const n=((S.profile&&S.profile.name)||(S.user&&S.user.name)||'').trim().split(/\s+/)[0]||'there';hi=`<div class="mhi${day!==todayS&&!mini?' wt':''}"><span class="mav">${esc(n[0].toUpperCase())}</span><div><b>Hi, ${esc(n)}</b><small>${new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:day!==todayS&&!mini?'short':'long',day:'numeric',month:'short'})}</small></div></div>`}
+ let hi='';if(tab==='today'){const n=((S.profile&&S.profile.name)||(S.user&&S.user.name)||'').trim().split(/\s+/)[0]||'there';hi=`<div class="mhi${day!==todayS&&!mini?' wt':''}"><span class="mav">${esc(n[0].toUpperCase())}</span><div><b>Hi, ${esc(n)}</b><small>${new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:day!==todayS&&!mini?undefined:'long',day:'numeric',month:'short'})}</small></div></div>`}
  if(tab==='weight'||tab==='habits')hi=`<div class="mttl">${tab==='weight'?'Weight':'Habits'}</div>`;
  return `${hi}<div class="stw"><button class="tb" id="ct">Today${calTab()?`<span class="ar${calOpen?' up':''}">▾</span>`:''}</button><div class="sw"><div class="strip">${h}</div></div></div>${mini||''}`}
 const mcol=r=>r>1?'var(--g3)':r>=.8?'var(--g2)':'var(--g1)';
