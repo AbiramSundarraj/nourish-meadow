@@ -566,12 +566,12 @@ def colors(folder, values, extra=''):
     put(folder + '/nw_widget.xml', '<resources>' + ''.join('<color name="nw_%s">#%s</color>' % kv for kv in values.items()) + extra + '</resources>\n')
 names = [('cal', 'calories', 'Calories, macros, streak and weight, with an Add button.', 4, 2, 250, 110)]
 # green / yellow / red are the ring colours for the three states; bg_* and track_* are the state fill and the ring and bar track
-colors('values', dict(bg_green='E6F4D6', bg_yellow='FFF0C4', bg_red='FFE1D9', tx='17301F', hd='17301F', mu='61776A', ac='2E9D5B', btn='FFD23F', on='17301F', over='D13B3B',
-       track_green='CFE3BE', track_yellow='F2E1A6', track_red='F3C6BA',
+colors('values', dict(bg_green='F1F8E9', bg_yellow='FFF8E3', bg_red='FFEFEA', tx='17301F', hd='17301F', mu='61776A', ac='2E9D5B', btn='FFD23F', on='17301F', over='D13B3B',
+       track_green='DDEBCF', track_yellow='F6EAC0', track_red='F6D6CC',
        m_pro='6BA82A', m_carb='F0A830', m_fat='E8708F', m_fib='2EA66B', m_sug='4AA8D8', green='2E9D5B', yellow='E0A100', red='E2573F'),
        ''.join('<string name="nw_label_%s">Nourish %s</string><string name="nw_desc_%s">%s</string>' % (n, l, n, t.replace("'", "\\'")) for n, l, t, *_ in names))
-colors('values-night', dict(bg_green='12513A', bg_yellow='4A3A12', bg_red='4D2420', tx='F2F6EA', hd='F2F6EA', mu='B4C8BB', ac='FFD23F', btn='FFD23F', on='17301F', over='FF8F8F',
-       track_green='1F6B50', track_yellow='66521E', track_red='6B3B35',
+colors('values-night', dict(bg_green='19382C', bg_yellow='3A3318', bg_red='3E2624', tx='F2F6EA', hd='F2F6EA', mu='B4C8BB', ac='FFD23F', btn='FFD23F', on='17301F', over='FF8F8F',
+       track_green='28493B', track_yellow='4F4423', track_red='55342F',
        m_pro='C6E77A', m_carb='FFC766', m_fat='FF9FBF', m_fib='8FE0B0', m_sug='8FD3F0', green='FFD23F', yellow='FFC247', red='FFB39B'))
 for n, l, t, cw, ch, mw, mh in names:
     put('xml/widget_%s_info.xml' % n, '<appwidget-provider %s %s />\n' % (NS, A(minWidth='%ddp' % mw, minHeight='%ddp' % mh, targetCellWidth=cw, targetCellHeight=ch,
