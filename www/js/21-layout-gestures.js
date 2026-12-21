@@ -80,7 +80,7 @@ let ibReset=()=>{};
   if(to)done=setTimeout(()=>hid(true),660);else hid(false)};
  ibReset=()=>{moved=0;go(0)};
  const ibRun=()=>{rq=0;const y=scrollY,dy=y-ly;ly=y;
-  const busy=B.classList.contains('touring')||B.classList.contains('kb')||(document.activeElement&&document.activeElement.id==='ft');
+  const busy=tab==='weight'||B.classList.contains('touring')||B.classList.contains('kb')||(document.activeElement&&document.activeElement.id==='ft');
   if(busy||y<40||padSync.keep){ibReset();return}
   if(dy===0||(dy<0&&window.fUp))return;
   const now=Date.now();
@@ -134,3 +134,10 @@ function gSync(){document.body.dataset.tab=tab;padSync();
 {const _r=render;render=function(f){_r(f);gSync();obSync();if(document.getElementById('tour'))trResize()}}
 
 /* the date strip scrolls natively (see strip() and stripFit() in 04-dates-goals.js) */
+
+/* Habits and Weight: when everything already fits above the menu, the page does not scroll */
+function lockShort(){const R=document.documentElement,a=document.getElementById('app'),n=document.querySelector('nav');
+ R.style.overflowY='';if(!a||!n||(tab!=='habits'&&tab!=='weight'))return;const e=a.lastElementChild;
+ if(e&&e.getBoundingClientRect().bottom+scrollY<=n.getBoundingClientRect().top){scrollTo(0,0);R.style.overflowY='hidden'}}
+{const _r=render;let t=0;render=function(f){document.documentElement.style.overflowY='';_r(f);clearTimeout(t);t=setTimeout(lockShort,700)}}
+addEventListener('resize',lockShort);
