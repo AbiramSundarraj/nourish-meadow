@@ -5,7 +5,7 @@
 .lg .lxl{padding:28px 0 16px}
 .lg .lxh2{position:relative;z-index:1;padding:0 24px 62px;text-align:center;color:#fff}
 .lg .lxh2 h2{margin:0;font:800 30px/1.1 'Baloo 2','Nunito',sans-serif;color:#fff}
-.lg .lxh2 p{margin:8px 0 0;font-size:14px;font-weight:700;color:#d6f0df}
+.lg .lxh2 p{margin:8px 0 0;font-size:14px;font-weight:700;color:#ece9fb}
 .lg.play .lxh2{animation:lgup .55s 1.35s both}
 
 /* startup and lock screens */
@@ -16,7 +16,7 @@
 .gp .lkl,.gp .lkm,.gp .spu{position:relative;z-index:1}
 .gp .lxt{font-size:34px}
 #sp .gp .spu{margin:0;gap:14px;font-size:24px;color:#fff}
-#sp .gp .spav,#lk .gp .lkav{width:clamp(130px,24dvh,190px);height:auto;aspect-ratio:1;border:10px solid #d6f0df;background:#fff;color:#12513a;font-size:46px;animation:none}
+#sp .gp .spav,#lk .gp .lkav{width:clamp(130px,24dvh,190px);height:auto;aspect-ratio:1;border:10px solid #ece9fb;background:#fff;color:#5a4fb8;font-size:46px;animation:none}
 #lk .gp .lkl i{display:none}
 #lk .gp .spn,#lk .gp .tgl,#lk .gp h1,#lk .gp .lkhi,#lk .gp .lkem{color:#fff}
 #lk .gp .spn{font-size:34px}
@@ -24,8 +24,8 @@
 #sp>.spt{margin:10px auto 0;padding:0 24px}
 #sp>.spb{justify-content:center;margin-top:18px}
 #lk .lkf{flex:none;width:auto;padding:22px 24px 0}
-#lk .lkb{background:#ffd23f!important;color:#17301f;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.22)!important}
-#lk .lkb svg{color:#17301f}
+#lk .lkb{background:#ffd23f!important;color:#1b1a24;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.22)!important}
+#lk .lkb svg{color:#1b1a24}
 @media (prefers-reduced-motion:reduce){.lg .lxd,.lg .lxc,.lg.play .lxc,#lk .gp .lkav{animation:none}}
 
 /* calorie card folds into a slim bar while the journal scrolls */
@@ -37,8 +37,8 @@
 #gsk.gm .gcd .gtop{transition:none}
 /* small weight input bar */
 #gsk .gcd .wrw .row{justify-content:flex-end;align-items:center}
-#gsk .gcd .wrw #wq{flex:none;width:96px;height:34px;min-height:0;padding:0 14px;border:0;border-radius:99px;background:#1d6a50;font-size:14px}
-#gsk .gcd .wrw #wqs{flex:none;height:34px;min-height:0;width:auto;padding:0 16px;border-radius:99px;background:#ffd23f;color:#17301f;font-size:13px}
+#gsk .gcd .wrw #wq{flex:none;width:96px;height:34px;min-height:0;padding:0 14px;border:0;border-radius:99px;background:#6c61c8;font-size:14px}
+#gsk .gcd .wrw #wqs{flex:none;height:34px;min-height:0;width:auto;padding:0 16px;border-radius:99px;background:#ffd23f;color:#1b1a24;font-size:13px}
 
 .lg .lxd7{display:none}
 /* date strip: the yellow bar stays in the middle and the dates slide over it */
@@ -70,12 +70,12 @@ header #lt button[data-u]{display:block!important;position:relative;width:38px;h
 header #lt button[data-u] svg{width:18px!important;height:18px!important;display:block;margin:auto}header #lt button[data-u].on{color:#fff}
 /* weight entry: a pill that slides across the same row */
 .gcd .wtop{position:relative}.gcd .wtop .hh{min-height:42px}
-.gcd .wtx{display:inline-block;background:#1d6a50;border-radius:99px;padding:8px 14px}.gcd .wact .pl{border-radius:99px}
+.gcd .wtx{display:inline-block;background:#6c61c8;border-radius:99px;padding:8px 14px}.gcd .wact .pl{border-radius:99px}
 .gcd .wrw{position:absolute!important;left:0;right:0;top:0;height:42px;display:block;margin:0;background:var(--forest);clip-path:inset(0 0 0 100% round 99px);visibility:hidden;opacity:0;transition:clip-path .35s cubic-bezier(.3,.9,.3,1),opacity .25s,visibility 0s .35s}
 .gcd .wrw.open{clip-path:inset(0 0 0 0 round 99px);visibility:visible;opacity:1;transition:clip-path .4s cubic-bezier(.3,.9,.3,1),opacity .2s}
-.gcd .wrw .wri{overflow:visible}.gcd .wrw .row{display:flex;align-items:center;height:42px;padding:0 4px!important;background:#1d6a50;border-radius:99px;gap:8px}
+.gcd .wrw .wri{overflow:visible}.gcd .wrw .row{display:flex;align-items:center;height:42px;padding:0 4px!important;background:#6c61c8;border-radius:99px;gap:8px}
 .gcd .wrw input{flex:1;min-width:0;height:34px;margin:0;border:0!important;background:none!important;text-align:center;font-size:18px;box-shadow:none!important}
-.gcd .wrw button{height:34px;margin:0;border:0;border-radius:99px;flex:none}.gcd .wrw .wcx{width:34px;padding:0;background:#12513a;color:#fff}.gcd .wrw .sv{padding:0 20px;background:#ffd23f;color:#17301f}
+.gcd .wrw button{height:34px;margin:0;border:0;border-radius:99px;flex:none}.gcd .wrw .wcx{width:34px;padding:0;background:#5a4fb8;color:#fff}.gcd .wrw .sv{padding:0 20px;background:#ffd23f;color:#1b1a24}
 /* bigger ring with a soft glow in the balance colour */
 .gcd .ring{width:158px}.gcd .ring .big{font-size:44px}.gcd .ring svg{overflow:visible}.gcd .ring .rg{transition:stroke .4s}
 .gcd .hero2{gap:12px}
@@ -83,7 +83,7 @@ header #lt button[data-u] svg{width:18px!important;height:18px!important;display
 .mch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .mch span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:46px;padding:0 2px;min-width:0;text-align:center;line-height:1.2}
 .mch b{font-size:13px;white-space:nowrap}.mch small{font-size:9.5px;white-space:nowrap}
-.mtip{background:#d6f0df!important;color:#17301f;border-radius:18px!important;padding:14px!important;box-shadow:none!important;font-weight:800;line-height:1.45}
+.mtip{background:#ece9fb!important;color:#1b1a24;border-radius:18px!important;padding:14px!important;box-shadow:none!important;font-weight:800;line-height:1.45}
 #gsk .gcd .ring{width:158px!important;height:158px!important;max-width:none!important;max-height:none!important}
 #gsk .gcd .ring .big{font-size:44px!important;line-height:1.1}
 #tt>.stw .tb{display:flex;align-items:center;justify-content:center;padding:0!important}#tt>.stw .tb .ar{display:none}
@@ -95,7 +95,7 @@ header #lt .pi{background:var(--forest)!important}
 @keyframes gclin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #gsk.fold .gcd .gcl{animation:gclin .28s ease-out}
 /* start / lock avatar: same yellow circle as the one on the Today screen */
-#sp .gp .spav,#lk .gp .lkav{border:0!important;background:var(--sun)!important;color:#17301f!important;font:800 56px 'Baloo 2',sans-serif!important}
+#sp .gp .spav,#lk .gp .lkav{border:0!important;background:var(--sun)!important;color:#1b1a24!important;font:800 56px 'Baloo 2',sans-serif!important}
 /* shorter weight entry */
 .gcd .wrw{left:auto!important;width:218px}.gcd .wtop:has(.wrw.open) .wtx{opacity:0;transition:opacity .2s}
 /* weight bar: slides in and slides back out on Cancel and Save */
@@ -103,7 +103,7 @@ header #lt .pi{background:var(--forest)!important}
 .gcd .wrw.open{transform:none;transition:clip-path .42s cubic-bezier(.2,.9,.3,1),transform .42s cubic-bezier(.2,.9,.3,1),opacity .15s!important}
 .gcd .wtop .wtx{transition:opacity .25s .2s}.gcd .wtop:has(.wrw.open) .wtx{transition:opacity .15s}
 /* tip: speech bubble with one sharp corner, as in the reference */
-.mtip{border-radius:20px 20px 20px 4px!important;font-weight:600!important;font-size:13.5px!important;padding:16px 18px!important;background:#d9f0e1!important}
+.mtip{border-radius:20px 20px 20px 4px!important;font-weight:600!important;font-size:13.5px!important;padding:16px 18px!important;background:#dcd9f0!important}
 /* these must beat the "no transitions inside the card" rule */
 #gsk .gcd .gtop .wrw{transform:translateX(26px);transition:clip-path .42s cubic-bezier(.5,0,.2,1),transform .42s cubic-bezier(.5,0,.2,1),opacity .18s .24s,visibility 0s .44s!important}
 #gsk .gcd .gtop .wrw.open{transform:none;transition:clip-path .42s cubic-bezier(.2,.9,.3,1),transform .42s cubic-bezier(.2,.9,.3,1),opacity .15s!important}
@@ -113,8 +113,8 @@ header #lt .pi{background:var(--forest)!important}
 #gsk .gcd .gtop .wtop .hh{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:42px}
 #gsk .gcd .gtop .wtop .hgt{flex:1 1 auto;min-width:0;overflow:hidden;font-size:13px}
 #gsk .gcd .gtop .wtop .wtx{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 11px;transition:none!important;opacity:1!important}
-#gsk .gcd .gtop .wtop .wtx .wav{font-style:normal;font-weight:700;font-size:12px;margin-left:8px;color:#c3d8cb}
-#gsk .gcd .gtop .wtop .bmp{flex:none;display:inline-flex;align-items:center;white-space:nowrap;background:#1d6a50;color:#fff;border-radius:99px;padding:8px 11px;font-size:13px;font-weight:800;line-height:1.35}
+#gsk .gcd .gtop .wtop .wtx .wav{font-style:normal;font-weight:700;font-size:12px;margin-left:8px;color:#c6c3d8}
+#gsk .gcd .gtop .wtop .bmp{flex:none;display:inline-flex;align-items:center;white-space:nowrap;background:#6c61c8;color:#fff;border-radius:99px;padding:8px 11px;font-size:13px;font-weight:800;line-height:1.35}
 #gsk .gcd .gtop .wtop .bmp .dot{display:inline-block;width:7px;height:7px;margin:0 0 0 6px;border-radius:50%}
 #gsk .gcd .gtop .wtop .wact .pl{padding:7px 11px}
 #gsk .gcd .gtop .wtop .wrw{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;height:auto;display:block;margin:0;max-height:0;overflow:hidden;background:none;clip-path:none;transform:none;visibility:hidden;opacity:0;
@@ -144,7 +144,7 @@ nav button.on .nl{max-width:96px;margin-left:7px;opacity:1;transition:max-width 
 .nomo .wne,.nomo .wne.open{transition:none}
 /* current weight card */
 .wxl{text-transform:none;letter-spacing:0;font-size:14px}
-.wxdl{color:#1f7a4a}
+.wxdl{color:#2b1f7a}
 .wxv{margin:8px 0 0;gap:6px}
 .wxv b{color:var(--ac);font-size:56px}
 .wxv span{font:800 20px 'Baloo 2','Nunito',sans-serif;color:var(--mu)}
@@ -169,11 +169,11 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 .wbp{animation:none;padding:4px 12px;font-size:12px;font-weight:800;color:#fff}
 .wxbn{margin-top:2px}.wxbn b{font:800 44px/1.1 'Baloo 2','Nunito',sans-serif}
 .wxb .wxg{height:10px;margin:14px 0 12px}
-.wxb .wxg i:nth-child(1){background:#d3ebf2}.wxb .wxg i:nth-child(2){background:#c6e77a}.wxb .wxg i:nth-child(3){background:#ffd23f}.wxb .wxg i:nth-child(4){background:#ff6b4a}
+.wxb .wxg i:nth-child(1){background:#d3ebf2}.wxb .wxg i:nth-child(2){background:#897ae7}.wxb .wxg i:nth-child(3){background:#ffd23f}.wxb .wxg i:nth-child(4){background:#ff6b4a}
 .wxb .wxg b{top:-4px;width:5px;height:18px;border-radius:3px;background:var(--tx);box-shadow:0 0 0 2px var(--cd)}
 .wxh2 b{font-weight:800}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.wadd,.wni .sv,.wbp){color:#0f1f17}}
-:root[data-theme="dark"] :is(.wadd,.wni .sv,.wbp){color:#0f1f17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.wadd,.wni .sv,.wbp){color:#16151d}}
+:root[data-theme="dark"] :is(.wadd,.wni .sv,.wbp){color:#16151d}
 
 /* ================= round 2 ================= */
 /* ---- calorie card: the one-line summary fades in while the top half fades out, so numbers are visible all the way ---- */
@@ -193,7 +193,7 @@ main .card.wxc~.card{border-radius:26px;box-shadow:0 4px 0 var(--ln)}
 
 /* ---- weight entry opens right where the row is: a pill slides over it, nothing opens below ---- */
 #gsk .gcd .gtop .wtop .wrw{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;overflow:visible;
- background:#1d6a50;border-radius:99px;clip-path:inset(0 0 0 100% round 99px);transform:none;visibility:hidden;opacity:0;
+ background:#6c61c8;border-radius:99px;clip-path:inset(0 0 0 100% round 99px);transform:none;visibility:hidden;opacity:0;
  transition:clip-path .3s cubic-bezier(.5,0,.2,1),opacity .15s .15s,visibility 0s .3s!important}
 #gsk .gcd .gtop .wtop .wrw.open{margin:0!important;max-height:none!important;clip-path:inset(0 0 0 0 round 99px);visibility:visible;opacity:1;
  transition:clip-path .3s cubic-bezier(.2,.9,.3,1),opacity .12s,visibility 0s!important}

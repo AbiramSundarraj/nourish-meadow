@@ -6,7 +6,7 @@ const remOn=()=>{try{return localStorage.getItem('ct1rem')!=='0'}catch(e){return
 async function remindSync(LN){const on=remOn()&&!!S.profile,logged=d=>!!(S.logs[d]&&S.logs[d].length),sig=JSON.stringify([on,todayS,logged(todayS)]);
  if(sig===localStorage.getItem('ct1rsig'))return;
  await LN.cancel({notifications:[7101,7102,7103].map(id=>({id}))});const list=[],now=Date.now();
- const at=(d,h)=>{const t=new Date(d+'T12:00:00');t.setHours(h,0,0,0);return t},nb=(id,title,body,t)=>({id,title,body,channelId:'remind',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',autoCancel:true,schedule:{at:t,allowWhileIdle:true}});
+ const at=(d,h)=>{const t=new Date(d+'T12:00:00');t.setHours(h,0,0,0);return t},nb=(id,title,body,t)=>({id,title,body,channelId:'remind',smallIcon:'ic_stat_cal',iconColor:'#7a6fd6',autoCancel:true,schedule:{at:t,allowWhileIdle:true}});
  if(on){list.push(nb(7101,'👋 We missed you yesterday','You did not open Nourish yesterday. Take a minute to log today’s meals.',at(shift(todayS,2),10)));
   [[0,7102],[1,7103]].forEach(([k,id])=>{const d=shift(todayS,k),t=at(d,20);if(k===0&&logged(d)||t.getTime()<=now+60000)return;list.push(nb(id,'🍽️ Nothing logged today','You have not logged any food today. Add your meals to keep your goal streak going.',t))})}
  if(list.length)await LN.schedule({notifications:list});localStorage.setItem('ct1rsig',sig)}
@@ -104,10 +104,10 @@ async function notify(){widgetPush();try{const C=window.Capacitor,LN=C&&C.isNati
  if(NS){statusNative(NS,LN);await remSync(LN);return}
  const nots=[];
  if(S.profile){const T=targets(todayS),t=totals(todayS),left=T.cal+t.b-t.cal;
-  nots.push({id:1,channelId:'status2',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',title:r0(Math.abs(left))+' kcal '+(left<0?'over':'left'),body:'Eaten '+r0(t.cal)+' · Burned '+r0(t.b)+' kcal',ongoing:true,autoCancel:false})}
+  nots.push({id:1,channelId:'status2',smallIcon:'ic_stat_cal',iconColor:'#7a6fd6',title:r0(Math.abs(left))+' kcal '+(left<0?'over':'left'),body:'Eaten '+r0(t.cal)+' · Burned '+r0(t.b)+' kcal',ongoing:true,autoCancel:false})}
  ensureNid();const pins=(S.habits||[]).filter(h=>h.pin);
  pins.forEach(h=>{const st=hstat(h),v=hv(h,todayS),tg=h.target>1?h.target:1,done=hdone(h,todayS);
-  nots.push({id:5000+h.nid,channelId:'status2',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',title:hEmoji(h)+' '+h.name+' · 🔥 '+st.n+'-day streak',body:(done?'✅ Done today':hsch(h,todayS)?'Today '+v+'/'+tg:'Not scheduled today')+' · '+(h.goal>0?st.tot+'/'+h.goal:st.tot)+' days'+(hinfo(h,st).end?' · ends '+fmt(hinfo(h,st).end):''),ongoing:true,autoCancel:false})});
+  nots.push({id:5000+h.nid,channelId:'status2',smallIcon:'ic_stat_cal',iconColor:'#7a6fd6',title:hEmoji(h)+' '+h.name+' · 🔥 '+st.n+'-day streak',body:(done?'✅ Done today':hsch(h,todayS)?'Today '+v+'/'+tg:'Not scheduled today')+' · '+(h.goal>0?st.tot+'/'+h.goal:st.tot)+' days'+(hinfo(h,st).end?' · ends '+fmt(hinfo(h,st).end):''),ongoing:true,autoCancel:false})});
  if(nots.length)await LN.schedule({notifications:nots});
  const keep=pins.map(h=>5000+h.nid),old=JSON.parse(localStorage.getItem('ct1pn')||'[]'),gone=old.filter(i=>!keep.includes(i));
  if(gone.length)await LN.cancel({notifications:gone.map(id=>({id}))});localStorage.setItem('ct1pn',JSON.stringify(keep));

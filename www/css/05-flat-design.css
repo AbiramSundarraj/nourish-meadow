@@ -89,8 +89,8 @@ html body[data-tab=profile] .card,html body[data-tab=profile] details.card{box-s
 .stw .dy.sel:not(.td) b{font-weight:600}
 #calw .cs{touch-action:none}
 html.calo,html.calo body{overflow:hidden!important;overscroll-behavior:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #calw .cal .cd.sel{color:#0f1f17!important}}
-:root[data-theme="dark"] #calw .cal .cd.sel{color:#0f1f17!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #calw .cal .cd.sel{color:#16151d!important}}
+:root[data-theme="dark"] #calw .cal .cd.sel{color:#16151d!important}
 
 /* ---- goal streak: one long pill for the whole month, on the Profile page ---- */
 .gpr{gap:0}

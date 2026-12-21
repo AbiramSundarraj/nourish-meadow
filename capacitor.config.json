@@ -1,1 +1,1 @@
-{"appId":"com.nourish.caltracker","appName":"Nourish","webDir":"www","plugins":{"LocalNotifications":{"smallIcon":"ic_stat_cal","iconColor":"#2e9d5b"},"CapacitorHttp":{"enabled":true}}}
+{"appId":"com.nourish.caltracker","appName":"Nourish","webDir":"www","plugins":{"LocalNotifications":{"smallIcon":"ic_stat_cal","iconColor":"#7a6fd6"},"CapacitorHttp":{"enabled":true}}}

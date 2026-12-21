@@ -85,11 +85,11 @@ document.addEventListener('visibilitychange',()=>{
  notify();setTimeout(notify,1500);resumeAI()});
 /* cold start: show the lock screen with its button, and ask for the fingerprint as soon as it has painted */
 if(LK.on&&cap()&&S.profile){lockUI(true);lkAuto()}
-async function lockNudge(){try{if(LK.on||localStorage.getItem('ct1lkn')||!S.profile||Date.now()<LK.grace)return;const LN=cap()&&cap().LocalNotifications;if(!LN)return;localStorage.setItem('ct1lkn','1');await LN.schedule({notifications:[{id:7001,title:'🔒 Protect your data',body:'App lock is off. Turn it on in Settings › App settings.',channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',schedule:{at:new Date(Date.now()+2500)}}]});return true}catch(e){return false}}
+async function lockNudge(){try{if(LK.on||localStorage.getItem('ct1lkn')||!S.profile||Date.now()<LK.grace)return;const LN=cap()&&cap().LocalNotifications;if(!LN)return;localStorage.setItem('ct1lkn','1');await LN.schedule({notifications:[{id:7001,title:'🔒 Protect your data',body:'App lock is off. Turn it on in Settings › App settings.',channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#7a6fd6',schedule:{at:new Date(Date.now()+2500)}}]});return true}catch(e){return false}}
 /* one-time reminder, like the app-lock one: the widget keeps today's calories on the home screen */
 async function widgetNudge(){try{if(localStorage.getItem('ct1wgn')||!S.profile||Date.now()<LK.grace)return;const LN=cap()&&cap().LocalNotifications;if(!LN)return;
  const st=await widgetStatus();if(!st||st.providers===0||st.placed>0){if(st&&st.placed>0)localStorage.setItem('ct1wgn','1');return}
- localStorage.setItem('ct1wgn','1');await LN.schedule({notifications:[{id:7002,title:'📊 Stay on track',body:'Add the calorie widget to your home screen to see what is left today. Settings › App settings › Calorie widget.',channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',schedule:{at:new Date(Date.now()+2500)}}]})}catch(e){}}
+ localStorage.setItem('ct1wgn','1');await LN.schedule({notifications:[{id:7002,title:'📊 Stay on track',body:'Add the calorie widget to your home screen to see what is left today. Settings › App settings › Calorie widget.',channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#7a6fd6',schedule:{at:new Date(Date.now()+2500)}}]})}catch(e){}}
 function backListen(){const P=cap();if(!P||!P.App)return;
  P.App.addListener('backButton',()=>{
   if(document.getElementById('tour')){if(TR.i>0)trGo(TR.i-1);else trEnd();return}

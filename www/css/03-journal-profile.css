@@ -113,8 +113,8 @@ nav .ni svg{width:var(--i-n)!important;height:var(--i-n)!important}
 #app>.tl3{margin-top:0!important;margin-bottom:12px!important}
 
 /* dark mode: dark text on the light purple accent for contrast */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.sv,#e_s,#ws,#ps,#dp .cd.sel,.dy.td,.dy.td b,.dy.td span,#hb button,.sb #add){color:#0f1f17!important}}
-:root[data-theme="dark"] :is(.sv,#e_s,#ws,#ps,#dp .cd.sel,.dy.td,.dy.td b,.dy.td span,#hb button,.sb #add){color:#0f1f17!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.sv,#e_s,#ws,#ps,#dp .cd.sel,.dy.td,.dy.td b,.dy.td span,#hb button,.sb #add){color:#16151d!important}}
+:root[data-theme="dark"] :is(.sv,#e_s,#ws,#ps,#dp .cd.sel,.dy.td,.dy.td b,.dy.td span,#hb button,.sb #add){color:#16151d!important}
 
 /* summary on scroll (v3): card scrolls normally; a compact bar slides down from behind the date row as the card leaves */
 #gsk{position:static!important}#gsk .gcd{height:auto!important}
@@ -124,9 +124,9 @@ header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-bac
 #dock .dkc{max-width:464px;margin:0 auto;background:var(--cd)}
 
 /* fiber */
-:root{--fbc:#6da544;--sgc:#d2578f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fbc:#9dd36f;--sgc:#f08cb8}}
-:root[data-theme="dark"]{--fbc:#9dd36f;--sgc:#f08cb8}
+:root{--fbc:#5144a5;--sgc:#d2578f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fbc:#7c6fd3;--sgc:#f08cb8}}
+:root[data-theme="dark"]{--fbc:#7c6fd3;--sgc:#f08cb8}
 .tri.mm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 .mm .mu{overflow:hidden;text-overflow:ellipsis}
 

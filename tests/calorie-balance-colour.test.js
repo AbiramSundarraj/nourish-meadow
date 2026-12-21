@@ -8,8 +8,8 @@ const source = html.slice(start, html.indexOf('function vToday(', start));
 const balCol = vm.runInNewContext(`${source}\nbalCol`);
 
 test('above +400 kcal left keeps the normal colour', () => {
-  assert.equal(balCol(401), '#8ee06b');
-  assert.equal(balCol(1500), '#8ee06b');
+  assert.equal(balCol(401), '#7b6be0');
+  assert.equal(balCol(1500), '#7b6be0');
 });
 
 test('+400 to -100 is a yellow warning gradient that settles on solid yellow', () => {

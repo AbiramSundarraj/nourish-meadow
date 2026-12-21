@@ -24,7 +24,7 @@ async function remSync(LN){const H=S.habits||[],list=[],now=Date.now();
  H.forEach(h=>{const r=hrem(h),em=hEmoji(h);for(let k=0;k<r.n;k++){const t=(k?r.t2:r.t1).split(':');
   for(let d=0;d<14;d++){const ds=shift(todayS,d);if(d===0&&hdone(h,ds))continue;if(ds<(h.start||'0000')||hlocked(h,ds)||!hsch(h,ds))continue;
    const at=new Date(ds+'T12:00:00');at.setHours(+t[0]||0,+t[1]||0,0,0);if(at.getTime()<=now+5000)continue;
-   list.push({id:100000+h.nid*100+k*20+d,title:em+' '+h.name,body:hQuote(h),channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#2e9d5b',ongoing:true,autoCancel:true,schedule:{at,allowWhileIdle:true}})}}});
+   list.push({id:100000+h.nid*100+k*20+d,title:em+' '+h.name,body:hQuote(h),channelId:'habits',smallIcon:'ic_stat_cal',iconColor:'#7a6fd6',ongoing:true,autoCancel:true,schedule:{at,allowWhileIdle:true}})}}});
  const sig=JSON.stringify([todayS,H.map(h=>[h.id,h.name,h.rn,h.t1,h.t2,h.start,h.goal,hdays(h),hdone(h,todayS)?1:0])]);
  if(sig===localStorage.getItem('ct1rs2'))return;
  const old=JSON.parse(localStorage.getItem('ct1ri')||'[]');

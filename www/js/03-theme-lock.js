@@ -8,7 +8,7 @@ function applyTheme(barsOnly){const m=themeMode(),r=document.documentElement;if(
  /* while the bottom menu is folded away (scrolling down), the system navigation bar takes the page colour */
  try{const bg=getComputedStyle(r).getPropertyValue('--bg').trim(),spl=!!document.querySelector('#sp:not(.out),#wl:not(.out),#ob,#lk.show'),B=document.body,
    gone=!!B&&B.classList.contains('ibh')&&!B.classList.contains('kb');
-  if(N.setBars&&/^#[0-9a-f]{6}$/i.test(bg)){const nv=spl||gone?bg:(dark?'#17301f':'#ffffff'),lg=!!document.querySelector('#ob .obw.lg'),st=lg?'#12513a':bg,k=st+nv+dark+lg;if((!barsOnly||k!==applyTheme.k)&&!(barsOnly&&navFade.on)){applyTheme.k=k;navFade.c=nv;
+  if(N.setBars&&/^#[0-9a-f]{6}$/i.test(bg)){const nv=spl||gone?bg:(dark?'#1b1a24':'#ffffff'),lg=!!document.querySelector('#ob .obw.lg'),st=lg?'#5a4fb8':bg,k=st+nv+dark+lg;if((!barsOnly||k!==applyTheme.k)&&!(barsOnly&&navFade.on)){applyTheme.k=k;navFade.c=nv;
    /* login screen: the status bar takes the hero's green and gets light icons; older builds without setBarsX still get the colour */
    if(N.setBarsX)N.setBarsX(st,nv,dark,lg||dark);else N.setBars(st,nv,dark)}}
   else if(N.setDark&&!barsOnly)N.setDark(dark)}catch(e){}}
@@ -17,7 +17,7 @@ function applyTheme(barsOnly){const m=themeMode(),r=document.documentElement;if(
 function navFade(to){const N=window.NourishTheme;if(!N||!N.setBars)return;
  const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!/^#[0-9a-f]{6}$/i.test(bg))return;
  if(document.querySelector('#sp:not(.out),#wl:not(.out),#ob,#lk.show'))return;
- const dark=isDarkNow(),tab=dark?'#17301f':'#ffffff',h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=h(navFade.c||(to?tab:bg)),Z=h(to?bg:tab),t0=performance.now(),D=360;
+ const dark=isDarkNow(),tab=dark?'#1b1a24':'#ffffff',h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=h(navFade.c||(to?tab:bg)),Z=h(to?bg:tab),t0=performance.now(),D=360;
  cancelAnimationFrame(navFade.q);navFade.on=1;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3),c='#'+A.map((a,i)=>Math.round(a+(Z[i]-a)*e).toString(16).padStart(2,'0')).join('');
   navFade.c=c;try{N.setBars(bg,c,dark)}catch(x){}if(k<1)navFade.q=requestAnimationFrame(step);else navFade.on=0};

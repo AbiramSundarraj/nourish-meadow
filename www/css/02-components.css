@@ -31,8 +31,8 @@
 
 /* ---- phase 3 ---- */
 :root{--g1:#8478dc;--g2:#f0b93a;--g3:#e5584c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#5fc483;--g2:#f2c94c;--g3:#ee7a6d}}
-:root[data-theme="dark"]{--g1:#5fc483;--g2:#f2c94c;--g3:#ee7a6d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#a79ee8;--g2:#f2c94c;--g3:#ee7a6d}}
+:root[data-theme="dark"]{--g1:#a79ee8;--g2:#f2c94c;--g3:#ee7a6d}
 /* macro bars: one solid colour per state (green on track, amber close to the target, red over it) */
 .mcol .bar,.mm .bar{height:6px;border-radius:6px}.mcol .bar i,.mm .bar i{border-radius:6px}
 /* option cards (activity / goal / pace) */
@@ -162,8 +162,8 @@ body.kb{padding-bottom:55vh}
 
 /* v3: tinted bottom bar, same colour as Android navigation bar (scripts/bars.py) */
 :root{--nv:#ffffff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv:#17301f}}
-:root[data-theme="dark"]{--nv:#17301f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv:#1b1a24}}
+:root[data-theme="dark"]{--nv:#1b1a24}
 nav{--sh:rgba(255,255,255,.42);--ed:rgba(255,255,255,.75);
 background:linear-gradient(to top,var(--nv) 0,var(--nv) 7px,transparent 26px),linear-gradient(115deg,transparent 38%,var(--sh) 50%,transparent 62%),radial-gradient(70px 46px at 12% 0%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 72%),radial-gradient(80px 50px at 52% 105%,color-mix(in srgb,var(--pr) 22%,transparent),transparent 72%),radial-gradient(64px 42px at 92% 15%,color-mix(in srgb,var(--cb) 22%,transparent),transparent 72%),linear-gradient(to bottom,color-mix(in srgb,var(--bg) 50%,transparent),color-mix(in srgb,var(--nv) 92%,transparent))!important;
 backdrop-filter:blur(24px) saturate(1.8)!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important;

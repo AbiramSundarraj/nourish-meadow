@@ -85,7 +85,7 @@ const weightText=w=>Number(w).toFixed(2);
 /* calorie balance colour, by kcal left: above +400 the normal colour; +400 down to -100 a warning gradient that eases
    into yellow over the first 150 kcal and stays yellow; below -100 red */
 /* kcal left: above +400 normal green; +400 to +250 blends to yellow; +250 to -100 solid yellow; below -100 red */
-function balCol(left){const G='#8ee06b',Y='#ffd23f',R='#ff6b5a';
+function balCol(left){const G='#7b6be0',Y='#ffd23f',R='#ff6b5a';
  return left>400?G:left<-100?R:Y}
 /* days in a row with food logged; today only counts once something is logged, so it does not reset in the morning */
 function logStreak(){const has=d=>((S.logs||{})[d]||[]).length>0;let d=has(todayS)?todayS:shift(todayS,-1),n=0;while(has(d)&&n<3650){n++;d=shift(d,-1)}return n}
@@ -94,7 +94,7 @@ function mChips(t,T){const H=(S.habits||[]).filter(h=>hsch(h,day)),n=logStreak()
  /* chip: background, big emoji, number, label (the emoji changes with progress so the row feels alive) */
  c.push(['#ffe5bd',n>=30?'🏆':n>=7?'🚀':n>0?'🔥':'🌱',n,'day streak',n>0?'fire':'']);
  if(w){const g=hv(w,day),full=w.target>0&&g>=w.target;c.push(['#d3ebf2',full?'🌊':'💧',g+'/'+w.target,'glasses',full?'':'drop'])}
- if(H.length){const d=H.filter(h=>hdone(h,day)).length;c.push(['#c6e77a',d===H.length?'🎉':'🎯',d+'/'+H.length,'habits',d===H.length?'pop':''])}
+ if(H.length){const d=H.filter(h=>hdone(h,day)).length;c.push(['#897ae7',d===H.length?'🎉':'🎯',d+'/'+H.length,'habits',d===H.length?'pop':''])}
  const HI=hlth().items;if(HI.length){const g=HI.filter(x=>hAns(day,x.id)===(x.bad?0:1)).length;c.push(['#f7d8e6',g===HI.length?'💖':'🩺',g+'/'+HI.length,'health good',g===HI.length?'pop':''])}
  return `<div class="mch">${c.map(x=>`<span style="background:${x[0]}"><i class="me ${x[4]}" aria-hidden="true">${x[1]}</i><em><b>${x[2]}</b><small>${x[3]}</small></em></span>`).join('')}</div>`}
 function vToday(){const T=targets(day);if(!T)return'';const t=totals(),budget=T.cal+t.b,left=budget-t.cal,p=S.profile;

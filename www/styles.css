@@ -33,7 +33,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg
 nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:16px 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;box-shadow:none;transition:color .25s}nav button.on{color:var(--ac)}
 nav button.on::after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--ac);margin:5px auto 0;animation:pop .3s both}
 .pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:500;color:#fff;animation:pop .5s both .3s}
-.gauge{position:relative;height:6px;border-radius:6px;background:linear-gradient(90deg,#6aa5e8 0 14%,#5cc99a 14% 40%,#eab463 40% 60%,#e57c6c 60%);opacity:.9;margin:22px 0 8px}
+.gauge{position:relative;height:6px;border-radius:6px;background:linear-gradient(90deg,#6aa5e8 0 14%,#6b5cc9 14% 40%,#eab463 40% 60%,#e57c6c 60%);opacity:.9;margin:22px 0 8px}
 .gauge b{position:absolute;top:-5px;width:4px;height:16px;border-radius:2px;background:var(--tx);animation:slide 1s cubic-bezier(.2,.7,.2,1) both .2s}
 .ring{position:relative;width:200px;margin:6px auto 0}.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .rg{animation:ring 1.2s cubic-bezier(.2,.7,.2,1) both .1s}.ln{stroke-dasharray:1;animation:draw 1.2s ease both .2s}
@@ -100,7 +100,7 @@ header{position:sticky;top:0;height:48px;z-index:16;padding:8px 18px 0;backgroun
 
 .mini{max-height:0;opacity:0;overflow:hidden;transition:max-height .25s,opacity .25s,margin .25s;font-size:13px}body.sc .mini{max-height:44px;opacity:1;margin-top:6px}.mini .bar i{animation:grow2 .7s cubic-bezier(.4,0,.2,1) both!important}
 
-:root{--bg:#fdfefc;--sf:#f3f6f1}
+:root{--bg:#fcfcfe;--sf:#f2f1f6}
 body{background:radial-gradient(110% 38% at 50% 0,color-mix(in srgb,var(--ac) 17%,transparent),transparent 72%) no-repeat,radial-gradient(70% 30% at 100% 10%,color-mix(in srgb,var(--pr) 12%,transparent),transparent 70%) no-repeat,var(--bg);padding-bottom:150px}
 nav{height:54px}nav button{height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #ib{position:fixed;left:0;right:0;bottom:54px;z-index:17;padding:8px 18px 6px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln)}
@@ -734,9 +734,9 @@ header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-bac
 #dock .dkc{max-width:464px;margin:0 auto;background:var(--cd)}
 
 /* fiber */
-:root{--fbc:#6da544;--sgc:#d2578f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fbc:#9dd36f;--sgc:#f08cb8}}
-:root[data-theme="dark"]{--fbc:#9dd36f;--sgc:#f08cb8}
+:root{--fbc:#5144a5;--sgc:#d2578f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fbc:#7c6fd3;--sgc:#f08cb8}}
+:root[data-theme="dark"]{--fbc:#7c6fd3;--sgc:#f08cb8}
 .tri.mm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 .mm .mu{overflow:hidden;text-overflow:ellipsis}
 

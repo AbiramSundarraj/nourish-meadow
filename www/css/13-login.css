@@ -3,26 +3,26 @@
 #ob .obw.wel.lg{display:flex;flex-direction:column;width:100%!important;max-width:none!important;min-height:100dvh;margin:0!important;padding:0;position:relative;overflow:hidden;color:var(--tx)}
 .lg .lxh{position:relative;flex:1 1 auto;min-height:300px;display:flex;flex-direction:column;align-items:center;
  padding-top:calc(env(safe-area-inset-top,0px) + 44px)}
-.lg .lxbg{position:absolute;top:0;bottom:0;left:-2px;right:-2px;background:#12513a;border-radius:0 0 48px 48px;overflow:hidden}
+.lg .lxbg{position:absolute;top:0;bottom:0;left:-2px;right:-2px;background:#5a4fb8;border-radius:0 0 48px 48px;overflow:hidden}
 .lg .lxd{position:absolute;border-radius:50%}
-.lg .lxd1{left:-60px;top:-50px;width:200px;height:200px;background:#1d6a50}
+.lg .lxd1{left:-60px;top:-50px;width:200px;height:200px;background:#6c61c8}
 .lg .lxd2{right:-40px;top:23%;width:120px;height:120px;background:#ffd23f}
-.lg .lxd3{left:30px;top:60%;width:46px;height:46px;background:#c6e77a}
-.lg .lxd4{right:14%;top:6%;width:34px;height:34px;background:#c6e77a}
-.lg .lxd5{left:-30px;top:36%;width:90px;height:90px;background:#1d6a50}
-.lg .lxd6{right:-70px;bottom:-20px;width:190px;height:190px;background:#1d6a50}
+.lg .lxd3{left:30px;top:60%;width:46px;height:46px;background:#897ae7}
+.lg .lxd4{right:14%;top:6%;width:34px;height:34px;background:#897ae7}
+.lg .lxd5{left:-30px;top:36%;width:90px;height:90px;background:#6c61c8}
+.lg .lxd6{right:-70px;bottom:-20px;width:190px;height:190px;background:#6c61c8}
 .lg .lxd7{left:42%;bottom:6%;width:22px;height:22px;background:#ffd23f}
-.lg .lxd8{right:22%;top:52%;width:14px;height:14px;background:#d6f0df;opacity:.8}
-.lg .lxd9{left:16%;bottom:-26px;width:80px;height:80px;background:#2a7d5c}
+.lg .lxd8{right:22%;top:52%;width:14px;height:14px;background:#ece9fb;opacity:.8}
+.lg .lxd9{left:16%;bottom:-26px;width:80px;height:80px;background:#8d83de}
 .lg .lxt{position:relative;z-index:1;margin:0;padding:0;color:#fff;font:800 26px/1.2 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-align:center}
 .lg .lxl{position:relative;z-index:1;flex:1;display:flex;align-items:flex-start;justify-content:center;width:100%;padding:36px 0 28px}
-.lg .lxc{width:clamp(150px,min(60vw,27dvh),230px);aspect-ratio:1;border-radius:50%;background:#d6f0df;display:flex;align-items:center;justify-content:center}
+.lg .lxc{width:clamp(150px,min(60vw,27dvh),230px);aspect-ratio:1;border-radius:50%;background:#ece9fb;display:flex;align-items:center;justify-content:center}
 .lg .lxc svg{width:74%;height:auto;display:block;overflow:visible}
 .lg .lxb{flex:none;padding:28px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
 .lg .lxb h2{margin:0;font:800 30px/1.1 'Baloo 2','Nunito',sans-serif;letter-spacing:0;text-transform:none;color:var(--tx)}
-.lg .lxb p{margin:10px 0 0;color:#61776a;font-size:14px;font-weight:700;line-height:1.4}
+.lg .lxb p{margin:10px 0 0;color:#6f6e7d;font-size:14px;font-weight:700;line-height:1.4}
 :root[data-theme=dark] .lg .lxb p{color:var(--mu)}
-.lg .wgo{display:block;width:100%;margin:26px 0 0;padding:15px;border:0;border-radius:99px;background:#ffd23f;color:#17301f;
+.lg .wgo{display:block;width:100%;margin:26px 0 0;padding:15px;border:0;border-radius:99px;background:#ffd23f;color:#1b1a24;
  box-shadow:0 4px 0 rgba(0,0,0,.22)!important;font:800 18px 'Baloo 2','Nunito',sans-serif;text-align:center}
 .lg .wgo:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 rgba(0,0,0,.22)!important}
 .lg .wgo:disabled{opacity:.5}
@@ -35,7 +35,7 @@
 #ob .lg .gbtn:disabled{opacity:.6}
 #ob .lg .gbtn:disabled .glg{animation:lgspin .9s linear infinite}
 @keyframes lgspin{to{transform:rotate(360deg)}}
-#ob .lg .wlk{display:block;width:100%;margin:14px 0 0;padding:4px;background:none;box-shadow:none;color:#61776a;font-size:13px;font-weight:800}
+#ob .lg .wlk{display:block;width:100%;margin:14px 0 0;padding:4px;background:none;box-shadow:none;color:#6f6e7d;font-size:13px;font-weight:800}
 :root[data-theme=dark] #ob .lg .wlk{color:var(--mu)}
 #ob .lg .wlk:disabled{opacity:.4}
 #ob .lg #obsy{text-align:center;margin-top:8px;font-size:12px;min-height:0;line-height:1.4}

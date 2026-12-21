@@ -3,7 +3,7 @@ r='android/app/src/main/res'
 os.makedirs(r+'/values-night',exist_ok=True)
 # barBg is the page background (--bg), navBg the bottom tab bar
 def w(p,c,l,n):open(p,'w').write('<?xml version="1.0" encoding="utf-8"?><resources><color name="barBg">%s</color><color name="navBg">%s</color><bool name="lightBars">%s</bool></resources>'%(c,n,l))
-w(r+'/values/bars.xml','#FDFEFC','true','#ffffff');w(r+'/values-night/bars.xml','#0f1f17','false','#17301f')
+w(r+'/values/bars.xml','#fcfcfe','true','#ffffff');w(r+'/values-night/bars.xml','#16151d','false','#1b1a24')
 p=r+'/values/styles.xml';s=open(p).read()
 it='<item name="android:statusBarColor">@color/barBg</item><item name="android:navigationBarColor">@color/navBg</item><item name="android:windowLightStatusBar">@bool/lightBars</item><item name="android:windowLightNavigationBar">@bool/lightBars</item>'
 n=re.sub(r'(<style name="AppTheme\.NoActionBar"[^>]*>)',lambda m:m.group(1)+it,s,count=1)

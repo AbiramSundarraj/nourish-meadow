@@ -11,7 +11,7 @@ function curW(d){const all=Object.keys(S.weights).sort().filter(x=>S.weights[x]>
  if(k.length)return S.weights[k[k.length-1]];
  return all.length?S.weights[all[0]]:(S.profile?S.profile.w:0)}
 function bmi(d){const p=S.profile;if(!p)return null;const h=p.h/100;return curW(d)/(h*h)}
-function bmiCat(b){return b<18.5?['Underweight','#4a90d9']:b<25?['Normal','#3fae6a']:b<30?['Overweight','#d9822b']:['Obese','#d2553f']}
+function bmiCat(b){return b<18.5?['Underweight','#4a90d9']:b<25?['Normal','#4e3fae']:b<30?['Overweight','#d9822b']:['Obese','#d2553f']}
 function targets(d){const p=S.profile;if(!p)return null;const w=curW(d);
  const bmr=10*w+6.25*p.h-5*p.a+(p.sex==='m'?5:-161),tdee=bmr*p.act;
  const adj=p.goal==='lose'?-p.pace*1100:p.goal==='gain'?p.pace*1100:0;

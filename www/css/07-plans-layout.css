@@ -243,8 +243,8 @@ body[data-tab=profile] .sgl{background:none}
 #tour .trb .trk{background:none;box-shadow:none;border:0;color:var(--mu);padding:8px 2px;font-size:12px}
 #tour .trb .trp{background:none;color:var(--tx);box-shadow:none;border:1px solid var(--ln)}
 #tour .trb .trx{background:var(--ac);color:var(--cd);border:0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tour .trb .trx{color:#0f1f17}}
-:root[data-theme="dark"] #tour .trb .trx{color:#0f1f17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tour .trb .trx{color:#16151d}}
+:root[data-theme="dark"] #tour .trb .trx{color:#16151d}
 body.nomo #tour .trs,body.nomo #tour .trc,body.nomo #tour .trn i b{transition:none!important}
 @media (prefers-reduced-motion:reduce){#tour .trs,#tour .trc,#tour .trn i b{transition:none!important}}
 /* ---- the tour card never outgrows the screen ----
