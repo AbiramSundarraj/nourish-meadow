@@ -262,10 +262,6 @@ html body.set-root main#app .acch{width:calc(100% + 20px)!important;margin:0 -10
 
 /* folded calorie bar: narrower, and a rectangle with soft corners */
 #gsk{--pill-r:12px}
-#gsk.fold:not(.pull):not(.drv) .gcd .gcl{margin-left:24px!important;margin-right:24px!important}
-#gsk.fold.pull .gcd .gcl{margin-left:calc(24px*(1 - var(--open)))!important;margin-right:calc(24px*(1 - var(--open)))!important}
-#gsk.drv .gcd .gcl{left:calc(24px*var(--fp,0))!important;right:calc(24px*var(--fp,0))!important}
-#gsk.drv .gcd .gtop{margin-left:calc(24px*var(--fp,0));margin-right:calc(24px*var(--fp,0))}
 #gsk .gcd .gci{padding-left:18px;padding-right:18px}
 
 /* typing in the entry bar: sit right on the keyboard (the !important dock offset above was leaving a gap) */
@@ -310,6 +306,20 @@ header #lt[data-i="0"] button[data-u=log],header #lt[data-i="1"] button[data-u=t
 .hwc>.row{min-height:28px;align-items:center}
 
 /* folded calorie bar: as wide as the journal entry bar */
-#gsk .gcd .gcl,#gsk.fold .gcd .gcl,#gsk.fold.pull .gcd .gcl,#gsk.drv .gcd .gtop{margin-left:0!important;margin-right:0!important}
-#gsk.drv .gcd .gcl{left:0!important;right:0!important}
 @media (prefers-reduced-motion:reduce){.ck.upk{animation:none}}
+
+/* calendar button: the icon sits dead centre (the button's hidden text and 4px gap were nudging it) */
+:root:root #tt>.stw .tb{gap:0!important}
+:root:root #tt>.stw .tb::after{position:absolute;inset:0;margin:auto}
+
+/* current weight: more air above and below the divider */
+:root:root #app .wxc .wxtg{margin-top:16px;padding-top:16px}
+
+/* bigger "Body progress" title.
+   The goal card's .wpt rule was also shrinking the "Body progress" title. */
+:root:root main h1.wpt{display:block;font-size:24px;line-height:1.1;color:var(--tx)}
+
+/* page background: half as green (light: halfway to white; dark: halfway to neutral) */
+:root:root{--bg:#f9fbf5}
+@media (prefers-color-scheme:dark){:root:root:not([data-theme="light"]){--bg:#141c18}}
+:root:root[data-theme="dark"]{--bg:#141c18}

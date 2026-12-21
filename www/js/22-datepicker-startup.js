@@ -39,13 +39,15 @@ gListen();backListen();notifListen();render(true);notify();gResume();resumeAI();
  const mk=(id,html)=>{const d=document.createElement('div');d.id=id;d.innerHTML=html;document.body.appendChild(d);return d};
  const fade=(d,ms)=>{d.classList.add('out');applyTheme();setTimeout(()=>d.remove(),ms||380)};
  /* with app lock on, the lock screen is the startup screen (same logo, picture and name), so there is only one */
- if(S.profile&&!(LK.on&&cap())){
+ if(S.profile){
    const d=mk('sp','<div class="lg gp"><div class="lxbg"><i class="lxd lxd1"></i><i class="lxd lxd2"></i><i class="lxd lxd3"></i><i class="lxd lxd4"></i><i class="lxd lxd5"></i><i class="lxd lxd6"></i><i class="lxd lxd7"></i><i class="lxd lxd8"></i><i class="lxd lxd9"></i></div><div class="lxt">Nourish</div><div class="spu"></div></div><div class="tgl">'+TAGLINE+'</div><div class="spt">'+greetMsg()+'</div><div class="spb"><i></i><i></i><i></i></div>');
    {const u=S.user||{},nm=(S.profile.name||u.name||'').trim(),box=d.querySelector('.spu'),
     ini=nm?nm.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():'N';
     box.innerHTML='<div class="spav">'+esc(ini)+'</div>'+(nm?'<b>'+esc(nm)+'</b>':'');
     const im=box.querySelector('img');if(im)im.onerror=()=>{im.parentNode.textContent=ini}}
-   applyTheme();setTimeout(()=>fade(d,330),3170)}
+   const go=()=>{applyTheme();setTimeout(()=>fade(d,330),3170)};
+   /* with app lock on it waits under the lock screen, then plays from the start once you authenticate */
+   if(LK.on&&cap())window.spGo=()=>{window.spGo=null;document.body.appendChild(d);go()};else go()}
 })();
 
 /* the widgets' "Add" button opens nourish://log */

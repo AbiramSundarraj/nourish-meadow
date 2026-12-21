@@ -86,8 +86,7 @@ const weightText=w=>Number(w).toFixed(2);
    into yellow over the first 150 kcal and stays yellow; below -100 red */
 /* kcal left: above +400 normal green; +400 to +250 blends to yellow; +250 to -100 solid yellow; below -100 red */
 function balCol(left){const G='#8ee06b',Y='#ffd23f',R='#ff6b5a';
- if(left>400)return G;if(left<-100)return R;if(left<=250)return Y;
- return `color-mix(in srgb,${Y} ${Math.round((400-left)/150*100)}%,${G})`}
+ return left>400?G:left<-100?R:Y}
 /* days in a row with food logged; today only counts once something is logged, so it does not reset in the morning */
 function logStreak(){const has=d=>((S.logs||{})[d]||[]).length>0;let d=has(todayS)?todayS:shift(todayS,-1),n=0;while(has(d)&&n<3650){n++;d=shift(d,-1)}return n}
 /* streak, water and habit chips plus one tip, as in the Meadow design */

@@ -48,5 +48,5 @@ function lkFill(){const nm=((S.profile||{}).name||(S.user||{}).name||'').trim(),
  const l=document.getElementById('lkl');if(l&&!l.firstChild)l.innerHTML='<i>'+(typeof OBLOGO==='string'?OBLOGO:'')+'</i><span class="spn" aria-label="Nourish">Nourish</span><div class="tgl">'+TAGLINE+'</div>'}
 function lockUI(show,msg){const l=document.getElementById('lk');if(show){lkFill();
  /* a confirm pop-up (Log out, Delete backup, ...) must not outlive the lock: it sits above the cover and would show on unlock */
- document.querySelectorAll('.dlg').forEach(d=>{d.remove()});}l.classList.toggle('show',show);document.getElementById('lkt').textContent=msg||'';applyTheme()}
+ document.querySelectorAll('.dlg').forEach(d=>{d.remove()});}l.classList.toggle('show',show);if(!show&&window.spGo)window.spGo();document.getElementById('lkt').textContent=msg||'';applyTheme()}
 async function unlock(){if(LK.busy)return;const r=await authNow('Log in to Nourish');if(r==='fail')lockUI(true,'Could not verify it is you. Try again.');else lockUI(false)}
