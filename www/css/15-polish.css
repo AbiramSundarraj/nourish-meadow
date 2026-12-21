@@ -166,3 +166,93 @@ header .stw .strip .dy{flex:0 0 calc((100% - 12px)/7)!important;width:auto!impor
 /* ---- weight card: "Current weight" and "Target weight" use one label style (same font, size, weight and case) ---- */
 .wxc .wxl,.wxc .wxtt span{font:inherit;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--mu)}
 .wxc .wxtt span{display:block;margin-bottom:0}
+
+/* Habits list, as in the Meadow design */
+.mttl.htt{display:flex;align-items:center;justify-content:space-between}
+.hadd{width:44px;height:44px;border-radius:16px;border:0;padding:11px;background:var(--ac);color:#fff}
+.hadd svg{width:22px;height:22px;display:block}
+.hc .hct{gap:12px;align-items:center}.hc .hct .he{margin:0}
+.hci{flex:1;min-width:0}.hci b{font:800 19px/1.1 'Baloo 2',sans-serif}
+.hc>.bar{height:8px;border-radius:8px;margin-top:14px}
+.hwc .hwr{display:flex;justify-content:space-between;margin-top:12px}
+.hwn{background:#ffe5bd;color:#17301f;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800}
+.hwk{text-align:center;font-size:11px;font-weight:800;color:var(--mu)}
+.hwk i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ln);color:#fff;margin-bottom:6px}
+.hwk.on i{background:var(--ac)}.hwk i svg{width:18px;height:18px}.hwk.td{color:var(--tx)}
+main .hsec,main .hsec span{text-transform:none;letter-spacing:0}
+:root:root #hnew{background:var(--ac);color:#fff}
+:root:root .hc .dh .he{display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.hc>.hcf{margin-top:8px;gap:8px}
+.hc .hcf .hds{display:flex;gap:6px}
+:root:root .hc .hcf .ib2 .ic::after{content:"";position:absolute;inset:-6px -4px;width:auto;height:auto;min-width:0;min-height:0;transform:none}
+
+/* Health, as in the Meadow design */
+.hkh{display:flex;align-items:center;gap:14px;background:#12513a;color:#fff;border-radius:28px;padding:16px;margin-bottom:14px;font-size:13px}
+.hkh h2{margin:0 0 2px;color:#fff;font:800 20px/1.15 'Baloo 2',sans-serif}
+.hkg{width:78px;height:78px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#12513a 76%,transparent 78%),conic-gradient(#ffd23f var(--p),#1d6a50 0)}
+.hkg b{font:800 22px 'Baloo 2',sans-serif}
+main .card.hkw{border-radius:26px;box-shadow:0 4px 0 var(--ln);padding:16px;margin:0 0 10px}
+.hkw .hkr{padding:0;border:0}.hkw .hkn{font-size:16px;font-weight:800}
+.hkw .hpr{display:flex;align-items:center;gap:12px;padding:12px 0 0;border:0}
+.hkw .hpv{flex:1;justify-content:flex-start;text-align:left;font-size:12px}
+.hkw .hpr{display:block}.hkw .hpv{margin-top:6px;display:block}
+/* one bordered square per row, in the square's own colour; today's until another is touched */
+.hkw .hpc i.pc,.hkw .hpc i.pk{outline:1.5px solid var(--mu);outline-offset:1px}
+.hkw .hpc i.pg:is(.pc,.pk){outline-color:var(--pr)}
+.hkw .hpc i.pb:is(.pc,.pk){outline-color:color-mix(in srgb,var(--rd) 70%,transparent)}
+.hkw .hpc:has(i.pk) i.pc:not(.pk){outline:none}
+/* Settings root, as in the Meadow design (rectangle controls, not pills) */
+.set-root #tt>.ttl{font:800 32px/1 'Baloo 2',sans-serif;padding:8px 0}
+:root:root .set-root main .acch{display:flex;width:100%;align-items:center;gap:14px;background:#12513a;color:#fff;border:0;border-radius:28px;padding:16px;margin:0 0 12px;text-align:left}
+:root:root .set-root main .acch :is(b,span){color:#fff}
+.set-root main .acch b{font:800 22px/1.1 'Baloo 2',sans-serif}
+:root:root .set-root main .acch .acav{width:56px;height:56px;flex:none;background:#ffd23f;color:#17301f;font:800 20px 'Baloo 2',sans-serif}
+:root:root .set-root main :is(.sgl,.slist){background:var(--cd);border:0;border-radius:26px;box-shadow:0 4px 0 var(--ln);padding:8px 14px;margin:0 0 12px}
+:root:root .set-root main :is(.sgr,.srow){border:0;padding:10px 4px;background:none}
+:root:root .set-root main .sic{width:40px;height:40px;flex:none;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;background:#d3ebf2;color:#17301f}
+.set-root main .sic svg{width:21px;height:21px}
+:root:root .set-root #tgL,:root:root .set-root #tgL i{border-radius:8px}
+:root:root .set-root #tgL i{border-radius:6px}
+:root:root .set-root main .sgr:nth-child(2) .sic{background:#ffe5bd}
+:root:root .set-root main .sgr:nth-child(3) .sic{background:#c6e77a}
+:root:root .set-root main [data-sec="ai"] .sic{background:#f7d8e6}
+:root:root .set-root main [data-sec="log"] .sic{background:#d6f0df}
+:root:root .set-root :is(#thm,#thm button,#thm .tgi,#wga){border-radius:8px}
+:root:root .set-root main .slist:has(#gsi){background:none;box-shadow:none;padding:0}
+:root:root .set-root #gsi{display:flex;justify-content:center;gap:10px;width:100%;height:50px;padding:0;border:1px solid #9aa0a6;border-radius:12px;background:#e3e5e8}
+.set-root #gsi .sic,.set-root #gsi .sch{display:none!important}
+.set-root #gsi .stx{flex:none;display:flex;gap:10px;align-items:center}
+.set-root #gsi .stx::before{content:"G";color:#4285f4;font-weight:800;font-size:18px}
+:root:root .set-root #gsi b{color:#1f1f1f;font-weight:800;font-size:15px}
+html body.set-root main#app .acch{background:#12513a!important}
+html body.set-root main#app :is(.sgl,.slist:not(:has(#gsi))){background:#fff!important}
+html body.set-root header #tt>.ttl{font:800 32px/1 'Baloo 2',sans-serif!important}
+html body.set-root main#app #gsi{height:50px!important;min-height:0!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body.set-root main#app :is(.sgl,.slist:not(:has(#gsi))){background:#17301f!important;box-shadow:none!important}}
+html[data-theme="dark"] body.set-root main#app :is(.sgl,.slist:not(:has(#gsi))){background:#17301f!important;box-shadow:none!important}
+html body.set-root main#app .acch{border-radius:28px!important;margin:0 0 12px!important;padding:16px!important}
+html body.set-root main#app .acch{width:100%!important;box-sizing:border-box!important}
+html body.set-root main#app .acch{width:calc(100% + 20px)!important;margin:0 -10px 12px!important}
+/* Health headings in normal weight */
+:root:root .hkw .hkr .hkn,:root:root main .hkh h2{font-weight:400}
+.hkh~.hsec,.hkh~.hsec span{font-weight:400}
+
+/* widget offer: a sheet from the bottom with a home-screen preview */
+.dlg.wgs{align-items:flex-end;padding:0}
+:root:root .dlg.wgs .dlgb{max-width:480px;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));text-align:center}
+.wgh{display:block;width:40px;height:4px;border-radius:2px;background:var(--ln);margin:0 auto 12px}
+.wph{background:linear-gradient(160deg,#12513a,#2e9d5b);border-radius:22px;padding:18px 14px 14px;margin:12px 0}
+.wpw{--wt:#ddebcf;background:#f1f8e9;color:#17301f;border-radius:24px;padding:12px 14px;text-align:left}
+.wpw.yellow{background:#fff8e3;--wt:#f6eac0}.wpw.red{background:#ffefea;--wt:#f6d6cc}
+.wpt{display:flex;justify-content:space-between;font-size:11px;color:#61776a}
+.wpt em{font-style:normal;font-weight:800;background:#ffd23f;color:#17301f;border-radius:99px;padding:2px 10px}
+.wpg{display:flex;gap:14px;margin-top:8px}.wpl{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}.wpx{flex:1.35}
+.wpr{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#f1f8e9 87%,transparent 89%),conic-gradient(#2e9d5b var(--p),var(--wt) 0)}
+.wpw.yellow .wpr{background:radial-gradient(closest-side,#fff8e3 87%,transparent 89%),conic-gradient(#d9a400 var(--p),var(--wt) 0)}
+.wpw.red .wpr{background:radial-gradient(closest-side,#ffefea 87%,transparent 89%),conic-gradient(#d13b3b var(--p),var(--wt) 0)}
+.wpr b{font:800 20px/1 'Baloo 2',sans-serif}.wpr span{font-size:10px;color:#61776a}
+.wpadd{align-self:stretch;text-align:center;background:#ffd23f;border-radius:12px;font-size:12px;font-weight:800;padding:4px}
+.wpm{display:flex;justify-content:space-between;font-size:11px;line-height:1.9}.wpm i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.wpa{display:flex;justify-content:space-around;margin-top:16px}.wpa i{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.28)}
+.wpv{height:4px;border-radius:2px;background:var(--wt);overflow:hidden;margin:0 0 4px}.wpv u{display:block;height:100%;border-radius:2px}
+.wpx .wpm{line-height:1.6}

@@ -52,7 +52,7 @@ const fmt=d=>d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]+'-'+d.slice(2,4);
 function strip(mini){const dn=Math.round((new Date(todayS+'T12:00:00')-new Date(day+'T12:00:00'))/864e5),back=Math.max(90,dn+6);let h='';
  for(let n=back;n>=0;n--){const d=shift(todayS,-n),dt=new Date(d+'T12:00:00');h+=`<button class="dy${d===day?' sel':''}${d===todayS?' td':''}" data-d="${d}"><span>${dt.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${dt.getDate()}</b></button>`}
  let hi='';if(tab==='today'){const n=((S.profile&&S.profile.name)||(S.user&&S.user.name)||'').trim().split(/\s+/)[0]||'there';hi=`<div class="mhi${day!==todayS&&!mini?' wt':''}"><span class="mav">${esc(n[0].toUpperCase())}</span><div><b>Hi, ${esc(n)}</b><small>${new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:day!==todayS&&!mini?undefined:'long',day:'numeric',month:'short'})}</small></div></div>`}
- if(tab==='weight'||tab==='habits')hi=`<div class="mttl">${tab==='weight'?'Weight':'Habits'}</div>`;
+ if(tab==='weight'||tab==='habits'||tab==='health')hi=`<div class="mttl">${tab==='weight'?'Weight':tab==='habits'?'Habits':'Health'}</div>`;
  return `${hi}<div class="stw"><button class="tb" id="ct">Today${calTab()?`<span class="ar${calOpen?' up':''}">▾</span>`:''}</button><div class="sw"><div class="strip">${h}</div></div></div>${mini||''}`}
 const mcol=r=>r>1?'var(--g3)':r>=.8?'var(--g2)':'var(--g1)';
 /* fiber is a minimum to reach (more is good), so it never turns red */

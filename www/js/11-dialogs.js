@@ -113,14 +113,20 @@ function warnDlg(title,msg,ok,fn){if(document.querySelector('.dlg:not(.out)'))re
 /* a short note at the bottom that goes away by itself */
 function noteToast(msg){let u=document.getElementById('ut');if(!u){u=document.createElement('div');u.id='ut';document.body.appendChild(u)}
  clearTimeout(undoToast.t);u.style.bottom='70px';u.textContent=msg;u.setAttribute('role','status');u.classList.add('msg','show');undoToast.t=setTimeout(()=>u.classList.remove('show'),4000)}
+/* a picture of the 4x2 widget on a home screen, filled with today's figures (dashes if they are not ready) */
+function widgetPreview(){let T=null,t={};try{T=targets(todayS);t=totals(todayS)||{}}catch(e){}
+ const left=T?Math.round(T.cal+(t.b||0)-(t.cal||0)):null,state=left===null||left>400?'':left<-100?' red':' yellow',pct=T&&T.cal?Math.min(100,Math.max(0,(t.cal||0)/(T.cal+(t.b||0))*100)):0;
+ const G=T||{},rows=[['Protein',t.p,G.pr,'var(--pr)'],['Carbs',t.c,G.carb,'var(--cb)'],['Fat',t.f,G.fat,'var(--ft)'],['Fiber',t.fb,G.fb,'var(--fbc)'],['Sugar',t.su,G.su,'#d9579a']].map(x=>{const v=Math.round(+x[1]||0),g=Math.round(+x[2]||0),w=g?Math.min(100,v/g*100):0;return '<div class="wpm"><span><i style="background:'+x[3]+'"></i>'+x[0]+'</span><b>'+v+(g?' / '+g:'')+' g</b></div><div class="wpv"><u style="width:'+w+'%;background:'+x[3]+'"></u></div>'}).join('');
+ const apps='<div class="wpa"><i></i><i></i><i></i><i></i></div>';
+ return '<div class="wph" aria-hidden="true"><div class="wpw'+state+'"><div class="wpt"><em>'+(state===' red'?'Over your goal':state?'Near your goal':'On track')+'</em><span>Today</span></div><div class="wpg"><div class="wpl"><div class="wpr" style="--p:'+pct+'%"><b>'+(left===null?'--':Math.abs(left).toLocaleString('en-US'))+'</b><span>kcal '+(left<0?'over':'left')+'</span></div><div class="wpadd">+ Add</div></div><div class="wpx">'+rows+'</div></div></div>'+apps+'</div>'}
 /* first-run offer to add the home-screen widget; Not now (or back, or a tap outside) declines */
-function widgetDlg(accept,decline){if(document.querySelector('.dlg:not(.out)'))return false;const m=document.createElement('div');m.className='dlg';
- m.innerHTML='<div class="dlgb wgp" role="dialog" aria-modal="true" aria-labelledby="wgt"><div class="wgi" aria-hidden="true">'+SICO.widget+'</div><h2 id="wgt">Add the calorie widget</h2><p class="wgx">See what is left of today\u2019s calories and macros right on your home screen. Android will ask you to confirm.</p><div class="row wgb"><button type="button" class="x" data-dc>Not now</button><button type="button" class="sv" data-dok>Add widget</button></div></div>';
+function widgetDlg(accept,decline){if(document.querySelector('.dlg:not(.out)'))return false;const m=document.createElement('div');m.className='dlg wgs wa';
+ m.innerHTML='<div class="dlgb wgp" role="dialog" aria-modal="true" aria-labelledby="wgt"><i class="wgh" aria-hidden="true"></i><h2 id="wgt">Add the calorie widget</h2><p class="wgx">This is how it looks on your home screen. Android will ask you to confirm.</p>'+widgetPreview()+'<div class="row wgb"><button type="button" class="x" data-dc>Not now</button><button type="button" class="sv" data-dok>Add widget</button></div></div>';
  const close=done=>closeDlg(m,done),no=()=>{close(()=>noteToast('You can add the widget later in Settings.'));decline()};
  m.onclick=e=>{if(e.target===m)no()};
  m.querySelector('[data-dc]').onclick=no;
  m.querySelector('[data-dok]').onclick=()=>{close();accept()};
- document.body.appendChild(m);m.querySelector('[data-dok]').focus({preventScroll:true});return true}
+ document.body.appendChild(m);const sh=m.querySelector('.dlgb');if(AN&&sh.animate)sh.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});m.querySelector('[data-dok]').focus({preventScroll:true});return true}
 function nameDlg(title,val,fn){if(document.querySelector('.dlg:not(.out)'))return;const m=document.createElement('div');m.className='dlg hnd';
  m.innerHTML=`<div class="dlgb" role="dialog" aria-modal="true"><h2>${esc(title)}</h2><input id="ndi" maxlength="40" value="${esc(val)}" aria-label="Name"><div class="row" style="justify-content:flex-end"><button class="x" data-dc>Cancel</button><button class="sv" data-dok>Save</button></div></div>`;
  const i=m.querySelector('input'),close=()=>closeDlg(m),
