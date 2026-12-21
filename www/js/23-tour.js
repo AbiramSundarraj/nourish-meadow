@@ -12,7 +12,7 @@ const TOUR=[
  {tab:'today',sub:'log',sel:'#ib .sb',t:'Type food in plain words',b:'<em>145 g rice plus 60 g egg burji plus fish curry</em> becomes three entries, each with its own calories. Exercise goes in the same box — “walk 30 min” — and is added to your budget.'},
  {tab:'today',sub:'log',sel:'#gsk .wact',t:'Search, Plan and Weight',b:'<em>Search</em> looks up a food before you eat it, or compares two. <em>Plan</em> builds a named day you can apply to any date. <em>+ Weight</em> records a weigh-in without touching earlier days.'},
  {tab:'today',sub:'trends',sel:'.seg',t:'Trends',b:'The same tab, switched to graphs: calories against your goal, macros, fiber, sugar and weight over 7 or 30 days. Drag across any graph to read a single day.'},
- {tab:'habits',sel:'#hnew',t:'Habits and Health',b:'Habits keeps a streak and a month of squares for anything you do daily. The <em>Health</em> tab is a yes/no check-in on how you feel, with thirty days of history so patterns show up. Everything works offline — <em>Settings</em> has your profile, backup and the app settings.'},
+ {tab:'habits',sel:'.hadd',t:'Habits and Health',b:'Habits keeps a streak and a month of squares for anything you do daily. The <em>Health</em> tab is a yes/no check-in on how you feel, with thirty days of history so patterns show up. Everything works offline — <em>Settings</em> has your profile, backup and the app settings.'},
 ];
 let TR=null;
 const trSeen=()=>{try{return !!S.tourSeen||localStorage.getItem('ct1tour')==='1'}catch(e){return true}};

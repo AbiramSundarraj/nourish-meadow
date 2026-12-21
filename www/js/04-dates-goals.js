@@ -38,11 +38,15 @@ function goalPills(y,m){if(!targets())return'';const nd=new Date(y,m+1,0).getDat
   cells.push(`<i class="g${g||'n'}${ds===todayS?' gt':''}" title="${fmt(ds)}"></i>`)}
  const cs=goalStreak(),ms=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
  return `<div class="gsv"><div class="gsh"><span>Under your calorie goal · ${ms}</span><b>${ok}<small> of ${lg} logged day${lg===1?'':'s'}</small></b></div><div class="gpr" aria-label="One box per day, filled means a day under goal"><span class="gpw" style="grid-template-columns:repeat(${nd},minmax(0,1fr))">${cells.join('')}</span></div><div class="hlg2 glg"><span><i class="gok"></i>Under goal</span><span><i class="gov"></i>Over</span><span><i></i>Not logged</span></div><div class="gsf"><span>🔥 ${cs}-day streak</span><span>Best this month · ${best}</span></div></div>`}
-/* put a freshly drawn strip where it was (or on today, at the right end, the first time) and glide to the open day if it is out of view */
-function stripFit(old){const st=document.querySelector('header .strip');if(!st)return;st.scrollLeft=old==null?st.scrollWidth:old;
- const sel=st.querySelector('.dy.sel');if(!sel)return;const l=sel.offsetLeft,vw=st.clientWidth;/* the strip is position:relative, so offsetLeft is within it */
- if(old==null||l<st.scrollLeft||l+sel.offsetWidth>st.scrollLeft+vw){const to=Math.max(0,Math.min(st.scrollWidth-vw,l-(vw-sel.offsetWidth)/2));
-  if(old==null)st.scrollLeft=to;else if(st.scrollTo)st.scrollTo({left:to,behavior:'smooth'});else st.scrollLeft=to}}
+/* Put a freshly drawn strip exactly where the old one was, with no animation (a new strip starts at its left end), then
+   move only if the open day is out of view, and only far enough to show it, so the marker never travels via the centre. */
+function stripFit(old){const st=document.querySelector('header .strip');if(!st)return;
+ const sel=st.querySelector('.dy.sel'),vw=st.clientWidth,max=Math.max(0,st.scrollWidth-vw),l=sel?sel.offsetLeft:0,w=sel?sel.offsetWidth:0;
+ const clamp=x=>Math.max(0,Math.min(max,x)),base=old!=null?old:sel?clamp(l-(vw-w)/2):max;
+ const to=!sel?base:l<base?clamp(l):l+w>base+vw?clamp(l+w-vw):base;
+ st.style.scrollBehavior='auto';st.style.scrollSnapType='none';st.scrollLeft=base;
+ requestAnimationFrame(()=>{st.scrollLeft=base;st.style.scrollSnapType='';
+  if(to===base)return;if(st.scrollTo)st.scrollTo({left:to,behavior:AN?'smooth':'auto'});else st.scrollLeft=to})}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtS=d=>+d.slice(8,10)+' '+MON[+d.slice(5,7)-1];
 const fmt=d=>d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]+'-'+d.slice(2,4);

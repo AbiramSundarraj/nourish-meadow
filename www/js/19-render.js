@@ -5,10 +5,22 @@ function armLabel(t,text,warn){if(!AN){t.textContent=text;t.style.color=warn?'va
  setTimeout(()=>{if(!t.isConnected)return;t.textContent=text;t.style.color=warn?'var(--rd)':'';t.style.opacity='1'},220)}
 /* the Today chip is one persistent button in the header. render() only flips its state, so it fades and scales in and out,
    and glides between its places when the tab changes, instead of being rebuilt (and replaying an entrance) on every render */
+/* Daily check-in ring: render() rebuilds it, so sweep from the last drawn value to the new one */
+let hkP=null,hkRaf=0;
+function hkSync(){cancelAnimationFrame(hkRaf);const g=document.querySelector('.hkg');if(!g)return;
+ const to=parseFloat(g.style.getPropertyValue('--p'))||0,from=hkP;
+ if(from==null||from===to||!AN||matchMedia('(prefers-reduced-motion: reduce)').matches){hkP=to;return}
+ const t0=performance.now(),step=now=>{const x=Math.max(0,Math.min(1,(now-t0)/500));hkP=from+(to-from)*(1-Math.pow(1-x,3));
+  g.style.setProperty('--p',hkP+'%');if(x<1)hkRaf=requestAnimationFrame(step)};
+ g.style.setProperty('--p',from+'%');hkRaf=requestAnimationFrame(step)}
 function tdySync(want){const b=document.getElementById('tdy');if(!b)return;
  b.dataset.pos=document.body.classList.contains('calorie-log')?'log':'std';
  if(want){b.dataset.dir=day>todayS?'fut':'past';if(!b.classList.contains('show')){void b.offsetWidth;b.classList.add('show')}}
- else b.classList.remove('show')}
+ else b.classList.remove('show');
+ /* Habits and Health have a + in the title row: the chip sits to its left */
+ b.style.right=b.style.top='';const a=want&&document.querySelector('#tt .hadd');
+ if(a){const h=b.offsetParent.getBoundingClientRect(),p=a.getBoundingClientRect();
+  b.style.right=(h.right-p.left+8)+'px';b.style.top=(p.top-h.top+(p.height-b.offsetHeight)/2)+'px'}}
 function qtText(){const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),ti=['today','weight','habits','profile'].indexOf(tab)+1,k=(n+ti*11+(tab==='today'&&sub==='trends'?5:0))%QUOTES.length;return'\u201c'+QUOTES[k]+'\u201d'}
 function render(f){if(!isF(document.activeElement))document.body.classList.remove('kb','kbi');document.body.classList.toggle('na',!f);document.body.classList.toggle('nomo',!AN);
  document.body.classList.toggle('calorie-log',tab==='today'&&sub==='log');
@@ -28,6 +40,7 @@ function render(f){if(!isF(document.activeElement))document.body.classList.remov
  if(!nd){$('tt').innerHTML=strip('');stripFit(oSL)}
  {const t=(tab==='health'||tab==='habits'&&!hd&&!hf)&&document.querySelector('#tt .mttl');if(t){t.classList.add('htt');t.insertAdjacentHTML('beforeend','<button type="button" class="hadd" aria-label="'+(tab==='health'?'Add something to track':'New habit')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>');t.lastChild.onclick=tab==='health'?()=>{hEdit=!hEdit;render();if(hEdit&&$('hkin')){$('hkin').scrollIntoView({block:'center'});$('hkin').focus({preventScroll:true})}}:()=>$('hnew').click()}}
  tdySync(!nd&&day!==todayS);
+ hkSync();
  {const bg=a.querySelector('.big'),tv=bg?parseFloat(bg.textContent):0;if(bg)countUp(bg,f?0:(PV.big[tab]||0));PV.big[tab]=tv;if(NV.b){PV.r=NV.r;PV.b=NV.b;NV.b=null}Object.assign(PB,NB);NB={};tkId=null}
  q('[data-s]').forEach(b=>b.onclick=()=>{day=shift(day,+b.dataset.s);render()});
  q('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;calOpen=false;render()});
